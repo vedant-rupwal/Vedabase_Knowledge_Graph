@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.vedabase-kg/schemas/entity.schema.json",
+  "title": "Typed graph entity",
+  "type": "object",
+  "required": ["id", "type", "label"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^entity:|^work:|^edition:|^passage:|^reference:|^event:"},
+    "type": {"type": "string", "enum": ["Work", "Edition", "Chapter", "Verse", "Passage", "TextSection", "Personality", "DivineManifestation", "PhilosophicalConcept", "SpiritualPractice", "Place", "Event", "Lineage", "SacredObject", "Term", "Teaching", "Evidence", "Reference"]},
+    "label": {"type": "string", "minLength": 1},
+    "canonical_name": {"type": "string"},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"type": "string"},
+    "verification_status": {"type": "string"},
+    "provenance": {"type": "array"}
+  },
+  "additionalProperties": true
+}

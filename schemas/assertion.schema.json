@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.vedabase-kg/schemas/assertion.schema.json",
+  "title": "Evidence-backed graph assertion",
+  "type": "object",
+  "required": ["id", "subject", "predicate", "object", "evidence_class", "review_status", "extraction_method", "source_passage_id", "evidence"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "subject": {"type": "string", "minLength": 1},
+    "predicate": {"type": "string", "minLength": 1},
+    "object": {},
+    "evidence_class": {"type": "string", "enum": ["deterministic_structure", "direct_textual_statement", "attributed_commentary", "reported_speech", "deterministic_inference", "model_generated_hypothesis", "direct_textual_reference", "structured_source_reference"]},
+    "review_status": {"type": "string"},
+    "extraction_method": {"type": "string"},
+    "source_passage_id": {"type": "string", "minLength": 1},
+    "evidence": {"oneOf": [{"type": "object"}, {"type": "array", "items": {"type": "object"}}]},
+    "qualifiers": {"type": "object"},
+    "speaker": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"]}
+  },
+  "additionalProperties": true
+}

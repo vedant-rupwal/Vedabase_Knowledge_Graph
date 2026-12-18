@@ -1,0 +1,32 @@
+{
+  "version": "source-policy-v1",
+  "scope": "authorized Vedabase English-language book collection",
+  "catalog_url": "https://vedabase.io/en/library/",
+  "allowed_hosts": ["vedabase.io"],
+  "excluded_prefixes": ["/en/library/transcripts/", "/en/library/letters/"],
+  "acquisition_order": ["authorized_export", "official_api", "respectful_site_ingestion", "existing_local_authorized_data"],
+  "crawl_policy": {
+    "robots_required": true,
+    "minimum_delay_seconds": 10,
+    "request_timeout_seconds": 30,
+    "max_attempts": 3,
+    "bounded_batches": true,
+    "append_delta_checkpointing": true
+  },
+  "rights_policy": "local_only_scope_unconfirmed",
+  "external_transmission": {
+    "canonical_text_default": false,
+    "requires_explicit_owner_authorization": true,
+    "provider_terms_must_be_verified": true
+  },
+  "distribution": {
+    "canonical_source_text": "controlled_access",
+    "credentials": "never_commit",
+    "model_requests": "deny_by_default"
+  },
+  "notes": [
+    "Owner-provided BBT permission is recorded as project scope; edition and redistribution rights remain explicit fields.",
+    "This policy does not infer permission for third-party archives or external model providers.",
+    "Missing or malformed source records remain in checkpoints and review reports rather than being fabricated."
+  ]
+}

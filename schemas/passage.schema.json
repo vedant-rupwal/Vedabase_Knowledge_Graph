@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.vedabase-kg/schemas/passage.schema.json",
+  "title": "Canonical Vedabase source passage",
+  "type": "object",
+  "required": ["id", "work_id", "edition_id", "section_type", "url", "content", "text_sha256"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "work_id": {"type": "string", "pattern": "^work:vedabase:"},
+    "edition_id": {"type": "string", "pattern": "^edition:vedabase:"},
+    "edition_status": {"type": "string"},
+    "section_type": {"type": "string", "enum": ["original", "transliteration", "synonyms", "translation", "purport", "prose", "chapter_summary", "metadata"]},
+    "language": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "title": {"type": "string"},
+    "reference": {"type": "string"},
+    "hierarchy": {"type": "array", "items": {"type": "string"}},
+    "source_order": {"type": "integer", "minimum": 0},
+    "anchor": {"type": ["string", "null"]},
+    "content": {"type": "string"},
+    "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "raw_sha256": {"type": ["string", "null"]},
+    "parser_version": {"type": "string"},
+    "ingested_at": {"type": "string"},
+    "status": {"type": "string"},
+    "rights_policy": {"type": "string"},
+    "missing_fields": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

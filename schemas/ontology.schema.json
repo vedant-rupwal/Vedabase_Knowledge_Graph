@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.vedabase-kg/schemas/ontology.schema.json",
+  "title": "Versioned Vaiṣṇava graph ontology",
+  "type": "object",
+  "required": ["version", "namespace", "node_types", "predicates", "epistemic_classes", "review_boundary"],
+  "properties": {
+    "version": {"type": "string"},
+    "namespace": {"type": "string"},
+    "node_types": {"type": "object", "minProperties": 1},
+    "predicates": {"type": "object", "minProperties": 1},
+    "predicate_aliases": {"type": "object"},
+    "epistemic_classes": {"type": "object", "minProperties": 1},
+    "review_boundary": {"type": "object", "minProperties": 1}
+  },
+  "additionalProperties": true
+}

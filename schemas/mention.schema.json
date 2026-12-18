@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.vedabase-kg/schemas/mention.schema.json",
+  "title": "Source-linked entity mention",
+  "type": "object",
+  "required": ["id", "passage_id", "surface", "normalized", "span", "status"],
+  "properties": {
+    "id": {"type": "string"},
+    "entity_id": {"type": ["string", "null"]},
+    "candidate_entity_ids": {"type": "array", "items": {"type": "string"}},
+    "passage_id": {"type": "string"},
+    "surface": {"type": "string"},
+    "normalized": {"type": "string"},
+    "span": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}], "minItems": 2, "maxItems": 2},
+    "status": {"type": "string"},
+    "resolution": {"type": "string"},
+    "resolution_evidence": {"type": "object"}
+  },
+  "additionalProperties": true
+}

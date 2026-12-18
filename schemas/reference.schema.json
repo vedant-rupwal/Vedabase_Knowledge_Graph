@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.vedabase-kg/schemas/reference.schema.json",
+  "title": "Textual cross-reference",
+  "type": "object",
+  "required": ["id", "source_passage_id", "resolution_status", "method"],
+  "properties": {
+    "id": {"type": "string"},
+    "source_passage_id": {"type": "string"},
+    "target_work_id": {"type": ["string", "null"]},
+    "target_edition_id": {"type": ["string", "null"]},
+    "target_reference": {"type": "string"},
+    "reference_text": {"type": "string"},
+    "span": {"type": "array"},
+    "resolution_status": {"type": "string"},
+    "method": {"type": "string"}
+  },
+  "additionalProperties": true
+}

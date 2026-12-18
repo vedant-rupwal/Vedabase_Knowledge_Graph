@@ -1,0 +1,280 @@
+{
+  "conceptual_directories": {
+    "config": true,
+    "docs": true,
+    "ontology": false,
+    "pipeline": false,
+    "schemas": true
+  },
+  "current_state": {
+    "accepted_assertions": 255266,
+    "candidate_assertions": 22255,
+    "corpus_graph_hash_match": true,
+    "corpus_passages": 125292,
+    "graph_passages_checked": 125292,
+    "inventory_status_counts": {
+      "imported": 25,
+      "pending": 2
+    },
+    "inventory_works": 27,
+    "queue_stats": {
+      "completed": 2923,
+      "failed": 0,
+      "last_batch_pages": 100,
+      "pending": 23302
+    },
+    "semantic_evaluation_status": "provisional_unadjudicated",
+    "validation_failures": 0
+  },
+  "gates": [
+    {
+      "evidence": {
+        "readme": true,
+        "tracker": true
+      },
+      "id": "phase0_repository_audit",
+      "requirement": "Actionable architecture and implementation tracker grounded in repository",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "chroma_missing_inventory_slugs": [
+          "bs",
+          "cabh",
+          "cat",
+          "cc",
+          "kb",
+          "lob",
+          "mbk",
+          "pop",
+          "rkd",
+          "spl"
+        ],
+        "navigation_pages": 2923,
+        "status_counts": {
+          "imported": 25,
+          "pending": 2
+        },
+        "works": 27,
+        "works_fully_processed": 0
+      },
+      "id": "inventory_catalog",
+      "next_action": "Close the resumable source queue and mark each work outcome explicitly.",
+      "requirement": "Reconciled complete authorized book inventory with explicit statuses",
+      "status": "incomplete"
+    },
+    {
+      "evidence": {
+        "checkpoint": {
+          "crawl_persistence": {
+            "persist_interval": 20,
+            "recovered_delta": {
+              "hierarchy": 0,
+              "malformed": 0,
+              "passages": 0,
+              "records": 0
+            },
+            "staging_path": "corpus/.crawl_delta.jsonl",
+            "version": "append-delta-v1"
+          },
+          "last_crawl": "2026-12-17T00:05:53.038169+00:00",
+          "page_count": 2923,
+          "parser_version": "0.1.0",
+          "passage_count": 125292,
+          "queue_stats": {
+            "completed": 2923,
+            "failed": 0,
+            "last_batch_pages": 100,
+            "pending": 23302
+          }
+        },
+        "checkpoint_passage_count_matches": true,
+        "graph_snapshot_passage_count": 125292,
+        "graph_source_hash_matches_current_corpus": true,
+        "graph_validation_status": "passed_published_snapshot",
+        "passage_count": 125292,
+        "queue_failed_pages": 0
+      },
+      "id": "canonical_corpus",
+      "next_action": "Recompile after acquisition reaches a stable checkpoint and report malformed/missing records.",
+      "requirement": "Canonical passages preserve stable IDs, hashes, hierarchy and source metadata",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "assertions_checked": 255266,
+        "failure_count": 0,
+        "invalid_assertions": 0,
+        "validation_status": "passed_published_snapshot"
+      },
+      "id": "graph_hard_validation",
+      "requirement": "All accepted assertions pass schema, reference and evidence integrity gates",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "accepted_assertions": 255266,
+        "candidate_assertions": 22255,
+        "candidate_dir": true,
+        "review_dir": true
+      },
+      "id": "candidate_review_boundary",
+      "requirement": "Accepted, candidate and review artifacts remain separable",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "human_reviewed": false,
+        "metrics": {
+          "by_predicate": {
+            "DEVOTEE_OF": {
+              "evidence_valid": 10,
+              "total": 10
+            },
+            "DISCIPLE_OF": {
+              "evidence_valid": 1,
+              "total": 1
+            },
+            "INSTRUCTS": {
+              "evidence_valid": 11,
+              "total": 11
+            },
+            "PARENT_OF": {
+              "evidence_valid": 73,
+              "total": 73
+            },
+            "PARTICIPATES_IN": {
+              "evidence_valid": 2,
+              "total": 2
+            },
+            "TEACHER_OF": {
+              "evidence_valid": 3,
+              "total": 3
+            }
+          },
+          "by_section_type": {
+            "chapter_summary": {
+              "evidence_valid": 10,
+              "total": 10
+            },
+            "prose": {
+              "evidence_valid": 22,
+              "total": 22
+            },
+            "purport": {
+              "evidence_valid": 31,
+              "total": 31
+            },
+            "synonyms": {
+              "evidence_valid": 30,
+              "total": 30
+            },
+            "translation": {
+              "evidence_valid": 7,
+              "total": 7
+            }
+          },
+          "counts": {
+            "evidence_valid": 100,
+            "preliminary_negative": 20,
+            "total": 100,
+            "unlabeled": 80
+          },
+          "evidence_support_accuracy": 1.0,
+          "passage_level_evaluation": {
+            "endpoint_identity_accuracy": null,
+            "entity_precision": null,
+            "entity_recall": null,
+            "event_extraction_correctness": null,
+            "exact_evidence_validity": null,
+            "interpretation": "inventory coverage only; no independent precision/recall claim",
+            "label_status": "awaiting_qualified_passage_annotation",
+            "negation_modality_accuracy": null,
+            "passages": 100,
+            "relationship_precision": null,
+            "relationship_recall": null,
+            "structured_output_compliance": null
+          },
+          "preliminary_label_agreement": {
+            "f1": null,
+            "interpretation": "selection-biased preliminary agreement; not a quality estimate",
+            "precision": 0.0,
+            "recall": null
+          },
+          "qualified_f1": null,
+          "qualified_precision": null,
+          "qualified_recall": null
+        },
+        "passage_evaluation_independent": false,
+        "status": "provisional_unadjudicated"
+      },
+      "id": "semantic_evaluation",
+      "next_action": "Create independently annotated development and held-out sets and measure entity/link/relation/evidence metrics.",
+      "requirement": "Reviewed development/held-out semantic quality metrics exist",
+      "status": "incomplete"
+    },
+    {
+      "evidence": {
+        "equivalent": true,
+        "runtime_seconds": 566.842,
+        "status": "graph_clean_and_incremental_equivalent"
+      },
+      "id": "incremental_reproducibility",
+      "requirement": "Fixed-input incremental and clean builds are equivalent",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "graph_outcomes": true,
+        "pipeline": true
+      },
+      "id": "local_traversal",
+      "requirement": "Local tools expose evidence-backed traversal and evidence lookup",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "artifact_count": 11,
+        "export_manifest": "complete",
+        "graph_manifest": true,
+        "manifest_version": 1,
+        "rights_policy": "local_only_scope_unconfirmed"
+      },
+      "id": "portable_export",
+      "requirement": "Portable versioned graph/export artifacts preserve provenance",
+      "status": "complete"
+    },
+    {
+      "evidence": {
+        "unmet_gate_ids": [
+          "inventory_catalog",
+          "semantic_evaluation"
+        ]
+      },
+      "id": "goal_definition_of_done",
+      "next_action": "Do not declare completion while source coverage and mandatory semantic review remain incomplete.",
+      "requirement": "Standalone graph meets catalog, semantic review, quality and reproducibility gates",
+      "status": "incomplete"
+    }
+  ],
+  "goals_bytes": 30523,
+  "goals_path": "D:\\Gauḍīya Vaiṣṇava Knowledge Graph\\goals.md",
+  "goals_sha256": "7a11868de319f05464cebc49e5663c11210eee4bb4c266910c8700997fcb22dc",
+  "required_directories": {
+    "corpus": true,
+    "graph": true,
+    "registry": true,
+    "reports": true,
+    "tests": true
+  },
+  "status": "incomplete",
+  "summary": {
+    "complete_gate_count": 7,
+    "gate_counts": {
+      "complete": 7,
+      "incomplete": 3
+    },
+    "unmet_gate_count": 3
+  },
+  "version": "goals-compliance-audit-v1"
+}
