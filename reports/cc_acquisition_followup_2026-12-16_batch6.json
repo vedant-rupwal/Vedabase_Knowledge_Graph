@@ -1,0 +1,79 @@
+{
+  "version": "cc-acquisition-followup-v3",
+  "work": "cc",
+  "started_from_checkpoint": {
+    "completed_pages": 2723,
+    "pending_pages": 23502,
+    "passages": 124503
+  },
+  "crawl": {
+    "processed_pages": 100,
+    "new_navigation_items": 0,
+    "passages_added": 332,
+    "failed_pages": 0,
+    "recovered_in_progress": 0,
+    "recovered_delta": {
+      "records": 0,
+      "passages": 0,
+      "hierarchy": 0,
+      "malformed": 0
+    },
+    "elapsed_seconds": 1000.25
+  },
+  "ending_checkpoint": {
+    "completed_pages": 2823,
+    "pending_pages": 23402,
+    "passages": 124835,
+    "failed_pages": 0
+  },
+  "discovery": {
+    "selected_new_passages": 332,
+    "delta_records": 361,
+    "new_candidate_records": 16,
+    "evidence_checked": 1246,
+    "evidence_valid": 1246,
+    "matcher": "Aho-Corasick",
+    "candidate_only": true,
+    "merge_status": "merged_candidate_delta"
+  },
+  "registry": {
+    "normalized_candidates": 25859,
+    "accepted_semantic_identities": 116,
+    "review_required": 8878,
+    "evidence_checked": 112198,
+    "evidence_invalid": 0,
+    "duplicate_candidate_ids": 0,
+    "identity_review_groups": 5,
+    "identity_review_mentions": 3869,
+    "promotion_authorized": false
+  },
+  "graph": {
+    "snapshot_id": "build-40bfc4bc6211fa90",
+    "corpus_sha256": "3dd786d86ee40350ca367d68c8fcd3aa8d3cb8c60a6aaf749bc89a751d2261e2",
+    "passages": 124835,
+    "entities": 125005,
+    "mentions": 336625,
+    "accepted_assertions": 254350,
+    "candidate_assertions": 22229,
+    "events": 142,
+    "semantic_relationship_candidates": 370,
+    "semantic_relationship_accepted": 35,
+    "validation_status": "passed",
+    "validation_failures": 0,
+    "candidate_only_semantic_expansion": true
+  },
+  "derived_artifacts": {
+    "coverage": "reports/coverage.json",
+    "export_manifest": "reports/graph_export_manifest.json",
+    "production_checkpoint": "reports/semantic_production_checkpoint.json",
+    "semantic_evaluation": "reports/semantic_evaluation.json",
+    "goals_audit": "reports/goals_compliance_audit.json"
+  },
+  "status": "complete",
+  "notes": [
+    "Only the changed CC source delta was discovered and compiled.",
+    "No semantic extraction or automatic promotion was performed.",
+    "CC remains partial because its work-filtered queue is open and strict catalog denominators remain unresolved.",
+    "The semantic evaluation remains provisional and unadjudicated; no precision or recall claim is made."
+  ]
+}

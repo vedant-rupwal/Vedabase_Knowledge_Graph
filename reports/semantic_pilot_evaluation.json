@@ -1,0 +1,19 @@
+{
+  "candidate_predicates": {
+    "CAUSES": 1,
+    "CHILD_OF": 2,
+    "DESCRIBES_PRACTICE": 5,
+    "DISCIPLE_OF": 2,
+    "EXPLAINS_CONCEPT": 183
+  },
+  "examples": 21,
+  "human_reviewed": false,
+  "limitations": [
+    "No independently labeled semantic gold set is available; precision and recall remain null.",
+    "Event sequence uses source order only; causality is emitted only for explicit causal markers.",
+    "The local-model provider is an unconfigured extension point and no source text leaves this repository."
+  ],
+  "precision": null,
+  "recall": null,
+  "status": "awaiting_independent_review"
+}

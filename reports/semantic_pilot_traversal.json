@@ -1,0 +1,6 @@
+{
+  "status": "no_two_hop_candidate_path",
+  "review_status": "pending_review",
+  "paths": [],
+  "basis": "candidate semantic assertions only"
+}

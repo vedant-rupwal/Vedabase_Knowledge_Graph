@@ -1,0 +1,70 @@
+{
+  "version": "cc-acquisition-followup-v2",
+  "work": "cc",
+  "started_from_checkpoint": {
+    "completed_pages": 2119,
+    "pending_pages": 24106,
+    "passages": 122144
+  },
+  "crawl": {
+    "processed_pages": 100,
+    "new_navigation_items": 0,
+    "passages_added": 318,
+    "failed_pages": 0,
+    "recovered_in_progress": 0,
+    "recovered_delta": {
+      "records": 0,
+      "passages": 0,
+      "hierarchy": 0,
+      "malformed": 0
+    },
+    "elapsed_seconds": 996.3
+  },
+  "ending_checkpoint": {
+    "completed_pages": 2219,
+    "pending_pages": 24006,
+    "passages": 122462,
+    "failed_pages": 0
+  },
+  "discovery": {
+    "selected_new_passages": 318,
+    "merged_candidate_rows": 333,
+    "new_candidate_identities": 34,
+    "evidence_checked": 1156,
+    "evidence_valid": 1156,
+    "matcher": "Aho-Corasick",
+    "candidate_only": true
+  },
+  "registry": {
+    "normalized_candidates": 25698,
+    "accepted_semantic_identities": 116,
+    "review_required": 8878,
+    "evidence_checked": 111384,
+    "evidence_invalid": 0,
+    "duplicate_candidate_ids": 0,
+    "identity_review_groups": 5,
+    "identity_review_mentions": 3835,
+    "promotion_authorized": false
+  },
+  "graph": {
+    "snapshot_id": "build-ebeb79d3ccd53e42",
+    "corpus_sha256": "186243af2e97f2656f450c2bee8e6178cc1d205c6b5d9c69407b613391e906e3",
+    "passages": 122462,
+    "entities": 122632,
+    "mentions": 333288,
+    "accepted_assertions": 249603,
+    "candidate_assertions": 22062,
+    "events": 142,
+    "semantic_relationship_candidates": 364,
+    "semantic_relationship_accepted": 35,
+    "validation_status": "passed",
+    "validation_failures": 0,
+    "candidate_only_semantic_expansion": true
+  },
+  "status": "complete",
+  "notes": [
+    "Only the changed CC source delta was discovered and compiled.",
+    "No semantic extraction or automatic promotion was performed.",
+    "CC remains partial because its work-filtered queue is open; SB remains partial and strict catalog denominators remain unresolved."
+  ]
+}

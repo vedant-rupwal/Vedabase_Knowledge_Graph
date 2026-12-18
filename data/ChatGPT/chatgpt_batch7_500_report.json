@@ -1,0 +1,64 @@
+{
+  "status": "complete_selected_subset",
+  "manifest_passages": 34952,
+  "selected_passages": 500,
+  "remaining_manifest_passages": 34452,
+  "selection": "First 500 Caitanya-caritāmṛta tasks in lexicographic passage ID order; coherent narrative slice. Other tasks not extracted.",
+  "ledger_passage_groups": 45164,
+  "ledger_completed_groups": 2212,
+  "prior_batch6_readings_still_claimed": 500,
+  "all_manifest_source_hash_mismatches": 0,
+  "all_manifest_linked_ledger_mismatches": 0,
+  "prior_reading_overlap": 0,
+  "selected_source_characters": 85285,
+  "counts": {
+    "entities": 964,
+    "relationships": 61,
+    "events": 58,
+    "proposals": 500
+  },
+  "relationship_predicates": {
+    "INSTRUCTS": 7,
+    "DESCRIBES_PRACTICE": 19,
+    "DISCIPLE_OF": 1,
+    "MANIFESTATION_OF": 8,
+    "DEVOTEE_OF": 1,
+    "PARENT_OF": 18,
+    "SPOUSE_OF": 4,
+    "SIBLING_OF": 3
+  },
+  "distinct_entity_surface_type_pairs": 370,
+  "chapters": {
+    "cc:adi.12": 58,
+    "cc:adi.13": 122,
+    "cc:adi.14": 97,
+    "cc:antya.10": 153,
+    "cc:antya.11": 70
+  },
+  "evidence_checks": 1583,
+  "validation_failures": [],
+  "ontology_sha256": "df998ab42395bc947d7d12ba87245c641f474113d21c534262bbb08f338b4cd1",
+  "upstream_hint_passages": 2,
+  "upstream_hypotheses_independently_reviewed": false,
+  "provider": "ChatGPT in-session extraction",
+  "model_id": "GPT-6.2",
+  "separate_api_requests": 0,
+  "elapsed_seconds": 313.223,
+  "passages_per_minute": 95.78,
+  "timing_scope": "session inspection, manual passage annotation, evidence checks and file creation; excludes repository ingestion",
+  "candidate_only": true,
+  "promotion_authorized": false,
+  "repository_ingestion_verified": false,
+  "semantic_quality_independently_verified": false,
+  "limitations": "Focused, non-exhaustive readings. Short verse translation body retained as evidence for contextual propositions; canonical identity resolution and independent adjudication pending. No modifications to task ledger.",
+  "files": {
+    "chatgpt_batch7_500_readings.jsonl": {
+      "bytes": 1817412,
+      "sha256": "5558b7fae288ad9bdb6a9973f23fe33dbb02085c63a8338ededaabc32dad1f1a"
+    },
+    "chatgpt_batch7_500_manifest.jsonl": {
+      "bytes": 824155,
+      "sha256": "d2ea3bde15c58c0886b756d2f251de0d5f5bd17c4a9286746e9f5d148ea8966f"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "actual_500_row_import": {
+    "profile": {
+      "candidate_materializer_call_count": 1,
+      "candidate_materializer_initialization_count": 1,
+      "candidate_rows_added": {
+        "entities": 1095,
+        "events": 78,
+        "relationships": 145
+      },
+      "corpus_load_seconds": 7.597,
+      "corpus_passage_load_count": 77701,
+      "logical_file_reads": 7,
+      "logical_file_writes": 5,
+      "ontology_fingerprint_calculation_count": 0,
+      "ontology_metrics_after": {
+        "ontology_definition_loads": 1,
+        "ontology_fingerprint_calculations": 0
+      },
+      "ontology_metrics_before": {
+        "ontology_definition_loads": 1,
+        "ontology_fingerprint_calculations": 0
+      },
+      "records_materialized": 500,
+      "records_seen": 500,
+      "records_validated": 500,
+      "registry_file_load_count": 2,
+      "registry_load_count": 1,
+      "stage_seconds": {
+        "candidate_persistence": 1.604,
+        "materialization": 1.244,
+        "result_ledger_persistence": 0.169,
+        "validation": 0.487
+      },
+      "time_per_processed_passage_seconds": 0.0295
+    },
+    "records_validated": 500,
+    "runtime_seconds": 14.753
+  },
+  "authority": {
+    "automatic_promotion": false,
+    "temporary_candidate_persistence_only": true,
+    "writes_to_authoritative_graph": false,
+    "writes_to_task_ledger": false
+  },
+  "batches": {
+    "10": {
+      "batch_size": 10,
+      "candidate_rows": {
+        "entities": 47,
+        "events": 4,
+        "relationships": 4
+      },
+      "candidate_rows_added_in_temp": {
+        "entities": 0,
+        "events": 0,
+        "relationships": 0
+      },
+      "elapsed_seconds_excluding_source_load": 2.822025,
+      "materializer_calls": 1,
+      "materializer_initializations": 1,
+      "new_triplets": 4,
+      "novel_triplets_against_existing": 0,
+      "passages_per_minute_excluding_source_load": 212.61,
+      "records_seen": 10,
+      "records_validated": 10,
+      "registry_loads": 1,
+      "timings_seconds": {
+        "ai_interpretation": 0.0,
+        "candidate_persistence": 1.096002,
+        "checkpoint_update": 0.005893,
+        "entity_resolution_and_materialization": 1.669391,
+        "evidence_validation": 0.002924,
+        "graph_compilation": null,
+        "novelty_comparison": 4e-05,
+        "regression_testing": null,
+        "result_serialization": 0.002633,
+        "retry_overhead": 0.0,
+        "task_selection": 6e-06
+      },
+      "validation_rejected": 0
+    },
+    "100": {
+      "batch_size": 100,
+      "candidate_rows": {
+        "entities": 223,
+        "events": 4,
+        "relationships": 37
+      },
+      "candidate_rows_added_in_temp": {
+        "entities": 0,
+        "events": 0,
+        "relationships": 0
+      },
+      "elapsed_seconds_excluding_source_load": 3.789238,
+      "materializer_calls": 1,
+      "materializer_initializations": 1,
+      "new_triplets": 37,
+      "novel_triplets_against_existing": 0,
+      "passages_per_minute_excluding_source_load": 1583.43,
+      "records_seen": 100,
+      "records_validated": 100,
+      "registry_loads": 1,
+      "timings_seconds": {
+        "ai_interpretation": 0.0,
+        "candidate_persistence": 1.255108,
+        "checkpoint_update": 0.006031,
+        "entity_resolution_and_materialization": 2.469977,
+        "evidence_validation": 0.009429,
+        "graph_compilation": null,
+        "novelty_comparison": 0.000123,
+        "regression_testing": null,
+        "result_serialization": 0.024382,
+        "retry_overhead": 0.0,
+        "task_selection": 5e-06
+      },
+      "validation_rejected": 0
+    },
+    "500": {
+      "batch_size": 500,
+      "candidate_rows": {
+        "entities": 1095,
+        "events": 78,
+        "relationships": 145
+      },
+      "candidate_rows_added_in_temp": {
+        "entities": 0,
+        "events": 0,
+        "relationships": 0
+      },
+      "elapsed_seconds_excluding_source_load": 4.207156,
+      "materializer_calls": 1,
+      "materializer_initializations": 1,
+      "new_triplets": 145,
+      "novel_triplets_against_existing": 0,
+      "passages_per_minute_excluding_source_load": 7130.71,
+      "records_seen": 500,
+      "records_validated": 500,
+      "registry_loads": 1,
+      "timings_seconds": {
+        "ai_interpretation": 0.0,
+        "candidate_persistence": 1.117155,
+        "checkpoint_update": 0.011156,
+        "entity_resolution_and_materialization": 2.836794,
+        "evidence_validation": 0.06474,
+        "graph_compilation": null,
+        "novelty_comparison": 0.000526,
+        "regression_testing": null,
+        "result_serialization": 0.136231,
+        "retry_overhead": 0.0,
+        "task_selection": 1e-05
+      },
+      "validation_rejected": 0
+    }
+  },
+  "not_run_by_design": {
+    "ai_interpretation": "0 seconds; existing ChatGPT readings only",
+    "graph_compilation": "not run; accepted graph and full compiler untouched",
+    "regression_testing": "not run in benchmark; targeted tests are separate",
+    "remote_inference": "not used"
+  },
+  "overall_runtime_seconds": 21.276823,
+  "source_loading": {
+    "loaded_once_for_all_batch_sizes": true,
+    "passage_count": 77701,
+    "seconds": 9.628633
+  },
+  "shared_context_replay": {
+    "description": "Production importer replay of the same 500 rows using a caller-supplied passage index, completed-task index and materialization context; no candidate/result rows were added.",
+    "runtime_seconds": 1.238,
+    "records_validated": 500,
+    "records_materialized": 500,
+    "corpus_load_reused": true,
+    "materializer_context_reused": true,
+    "candidate_rows_added": 0,
+    "logical_file_reads": 6,
+    "logical_file_writes": 1
+  },
+  "source_manifest": "data/ChatGPT/chatgpt_next_500_reconstructed_manifest.jsonl",
+  "source_readings": "data/ChatGPT/chatgpt_next_500_recovered_source_readings.jsonl",
+  "status": "complete",
+  "top_three_expensive_operations_for_500": [
+    {
+      "operation": "source_loading",
+      "seconds": 9.628633
+    },
+    {
+      "operation": "entity_resolution_and_materialization",
+      "seconds": 2.836794
+    },
+    {
+      "operation": "candidate_persistence",
+      "seconds": 1.117155
+    }
+  ],
+  "version": "chatgpt-ingestion-benchmark-v1"
+}

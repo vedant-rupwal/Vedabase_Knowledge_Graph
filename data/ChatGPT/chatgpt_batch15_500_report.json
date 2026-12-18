@@ -1,0 +1,57 @@
+{
+  "batch": 15,
+  "passages_processed": 500,
+  "manifest_passages": 500,
+  "chapter_counts": {
+    "cc:madhya.7": 94,
+    "cc:madhya.9": 361,
+    "cc:madhya.10": 45
+  },
+  "candidate_counts": {
+    "entities": 1149,
+    "relationships": 59,
+    "events": 133,
+    "proposals": 500
+  },
+  "distinct_entity_surface_type_pairs": 374,
+  "relationship_predicates": {
+    "DESCRIBES_PRACTICE": 21,
+    "INSTRUCTS": 3,
+    "EXPLAINS_CONCEPT": 20,
+    "PARENT_OF": 5,
+    "MANIFESTATION_OF": 2,
+    "DEVOTEE_OF": 4,
+    "DISCIPLE_OF": 1,
+    "SPOUSE_OF": 1,
+    "SIBLING_OF": 2
+  },
+  "exact_evidence_checks": 1841,
+  "source_hash_failures": 0,
+  "task_metadata_failures": 0,
+  "ontology_type_failures": 0,
+  "evidence_span_failures": 0,
+  "overlap_previous_readings": 0,
+  "source_characters": 88716,
+  "elapsed_seconds": 336.066,
+  "passages_per_minute": 89.27,
+  "source_manifest": "tasks(8).jsonl",
+  "task_ledger": "task_ledger(8).jsonl",
+  "ledger_snapshot_completed_passages": 2212,
+  "latest_repository_report_completed_passages": 6712,
+  "expected_completed_after_import": 7212,
+  "remaining_in_existing_manifest": 30452,
+  "candidate_only": true,
+  "promotion_authorized": false,
+  "repository_ingestion_performed": false,
+  "independent_semantic_review": false,
+  "separate_api_requests": 0,
+  "upstream_hints_in_selected_tasks": 7,
+  "limitations": [
+    "Latest repository reports confirm 6712 completed readings, but the accessible task ledger is older; prior exported reading IDs were also excluded. Live repository status and current corpus hashes must be checked at ingestion.",
+    "Exact evidence and ontology checks are structural, not independent theological adjudication.",
+    "Only the supplied passage text was read; chapter context and upstream hypothesis objectives have not been separately adjudicated."
+  ],
+  "selection_policy": "Next unprocessed Madhya-lila passages in numerical source order from the existing source-inclusive manifest.",
+  "readings_sha256": "5683f45b8120a6a231897978736576560bc6bd8a68cb320a03d92f3687ca1579",
+  "manifest_sha256": "eaec46bc7ab625294ae8126cd114ca8b926f13aa6d36d96544439dd539483824"
+}

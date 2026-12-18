@@ -1,0 +1,36 @@
+{
+  "version": "local-model-semantic-pilot-history-v1",
+  "model_provider": "local_causal_lm_gpt2_v1",
+  "model_revision": "c21e8586c1a802db05999e40b50e2292327b6dd744e45107b673f5b9ec38a067",
+  "model_path": "C:\\Users\\vedan\\.cache\\huggingface\\hub\\models--gpt2\\snapshots\\607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "external_transmission": false,
+  "records": [
+    {
+      "run_label": "local-gpt2-bounded-pilot",
+      "sample_size": 100,
+      "runtime_seconds": 263.559,
+      "model_load_runtime_seconds": 20.545,
+      "structured_model_outputs": 0,
+      "model_supported_candidates": 0,
+      "hybrid_provisionally_accepted": 0,
+      "actual_model_execution": true,
+      "memory_observed_mb": 1880.6,
+      "memory_measurement_method": "PowerShell Get-Process working-set observation during the completed run",
+      "hardware": "Windows 11 CPU-only"
+    },
+    {
+      "run_label": "hybrid-local-side",
+      "sample_size": 100,
+      "runtime_seconds": 276.619,
+      "model_load_runtime_seconds": 38.594,
+      "structured_model_outputs": 0,
+      "model_supported_candidates": 0,
+      "hybrid_provisionally_accepted": 0,
+      "actual_model_execution": true,
+      "memory_observed_mb": null,
+      "memory_measurement_method": "not captured by the run-time report",
+      "hardware": "Windows 11 CPU-only"
+    }
+  ],
+  "interpretation": "Both local executions are comparison artifacts only; no model output was promoted into the graph."
+}

@@ -1,0 +1,66 @@
+{
+  "accepted_assertion_count": 117317,
+  "assertions_by_evidence_class": {
+    "deterministic_structure": 116618,
+    "direct_textual_reference": 23,
+    "direct_textual_statement": 363,
+    "structured_source_reference": 313
+  },
+  "assertions_by_extraction_method": {
+    "exact_catalog_title_v1": 23,
+    "legacy_source_ref_v1": 313,
+    "page_hierarchy_v1": 116618,
+    "speaker_formula_v1": 363
+  },
+  "assertions_by_predicate": {
+    "BELONGS_TO_WORK": 58309,
+    "PART_OF": 58309,
+    "REFERS_TO": 336,
+    "SPOKEN_BY": 363
+  },
+  "assertions_by_section_type": {
+    "chapter_summary": 1832,
+    "original": 4,
+    "prose": 705,
+    "purport": 59725,
+    "synonyms": 27514,
+    "translation": 27533,
+    "transliteration": 4
+  },
+  "assertions_missing_subject_object_or_evidence": 0,
+  "baseline_version": "graph-manifest-v1",
+  "candidate_assertion_count": 11498,
+  "entity_count": 58465,
+  "evidence_records": 117317,
+  "evidence_with_locator": 116641,
+  "evidence_with_span": 699,
+  "graph_manifest": {
+    "assertion_count": 117317,
+    "candidate_assertion_count": 11498,
+    "entity_count": 58465,
+    "inventory_sha256": "47003e2aff68115b52bc2448b4447f1de9e8f8f7c55b068e3429afc1a176844f",
+    "mention_count": 221340,
+    "parser_version": "0.1.0",
+    "passages_sha256": "6126b05109fae10893d4e0ec50038dfab74ea3cb1e9cde9f4aa03f0a3b354bff",
+    "reference_count": 336,
+    "rights_policy": "local_only_scope_unconfirmed",
+    "semantic_entity_count": 102,
+    "unresolved_mention_count": 3272,
+    "version": 1
+  },
+  "mention_count": 221340,
+  "relationship_groups": {
+    "mention_attribution": 363,
+    "reference": 336,
+    "structural_bibliographic": 116618
+  },
+  "source_corpus_sha256": "6126b05109fae10893d4e0ec50038dfab74ea3cb1e9cde9f4aa03f0a3b354bff",
+  "status": "validated_baseline",
+  "unresolved_mention_count": 3272,
+  "validation_command": "python pipeline.py validate",
+  "validation_result": {
+    "assertions_checked": 117317,
+    "passages_checked": 58309,
+    "status": "passed"
+  }
+}

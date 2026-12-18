@@ -1,0 +1,53 @@
+{
+  "cache_hit_count": 0,
+  "cost_status": "unverified_zero_authorized_budget",
+  "created_at": "2026-12-15T14:44:12.100564+00:00",
+  "current_run": {
+    "cache_hits": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "request_attempts": 0,
+    "reserved_input_tokens": 0,
+    "reserved_output_tokens": 0,
+    "run_id": "run:02d8648850d95bc581f74de3",
+    "successful_requests": 0,
+    "total_tokens": 0
+  },
+  "daily": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "request_attempts": 1,
+    "reset_at": null,
+    "successful_requests": 0,
+    "total_tokens": 0,
+    "window_start": "2026-12-15T17:22:08.702757+00:00"
+  },
+  "estimated_cost_usd": 0.0,
+  "input_tokens": 12467,
+  "last_error": "BadRequestError",
+  "last_status": "request_failed",
+  "output_tokens": 5469,
+  "quota_exhausted": false,
+  "quota_reset_at": null,
+  "quota_windows": {
+    "requests": {},
+    "tokens": {}
+  },
+  "rate_limit_headers": {
+    "retry-after": "1",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "95",
+    "x-ratelimit-remaining-tokens": "3796",
+    "x-ratelimit-reset-requests": "1h12m0s",
+    "x-ratelimit-reset-tokens": "31.529s"
+  },
+  "rate_limited_until": null,
+  "reasoning_tokens": 1196,
+  "request_count": 6,
+  "total_tokens": 17936,
+  "updated_at": "2026-12-15T18:37:13.715723+00:00",
+  "version": "groq-quota-checkpoint-v2"
+}

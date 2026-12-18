@@ -1,0 +1,46 @@
+{
+  "batch": 13,
+  "passages": 500,
+  "source_characters": 101795,
+  "counts": {
+    "entities": 912,
+    "relationships": 42,
+    "events": 78,
+    "proposals": 500
+  },
+  "distinct_entity_surface_type_pairs": 205,
+  "relationship_distribution": {
+    "DESCRIBES_PRACTICE": 20,
+    "PARENT_OF": 6,
+    "EXPLAINS_CONCEPT": 10,
+    "MANIFESTATION_OF": 1,
+    "INSTRUCTS": 4,
+    "SIBLING_OF": 1
+  },
+  "by_chapter": {
+    "antya.17": 71,
+    "antya.18": 120,
+    "madhya.2": 95,
+    "madhya.3": 214
+  },
+  "evidence_checks": 1532,
+  "evidence_failures": 0,
+  "source_hash_failures": 0,
+  "ontology_domain_range_failures": 0,
+  "previous_passage_overlap": 0,
+  "selected_ledger_status": "claimed",
+  "remaining_manifest_passages": 31452,
+  "ledger_completed_passages": 2212,
+  "separate_api_requests": 0,
+  "elapsed_seconds": 314.871,
+  "candidate_only": true,
+  "repository_ingestion_verified": false,
+  "semantic_review": "pending",
+  "limitations": [
+    "Focused annotations, not exhaustive claim inventories.",
+    "Exact-span validation does not establish semantic entailment or canonical identity.",
+    "Latest uploaded ledger is a historical snapshot; local persistence after it is unverified.",
+    "Source text supplied in chat; no separate provider requests made.",
+    "Independent upstream hypothesis reviews not performed."
+  ]
+}

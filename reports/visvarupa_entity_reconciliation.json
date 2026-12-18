@@ -1,0 +1,49 @@
+{
+  "alias_match_algorithm": "Viśvarūpa translit.match_key MIT-attributed port; collisions remain ambiguous",
+  "alias_match_key_collision_count": 555,
+  "artifacts": {
+    "checkpoint": "reports/visvarupa_reuse_checkpoint.json",
+    "ontology_crosswalk": "reports/visvarupa_ontology_crosswalk.json",
+    "reconciliation_jsonl": "registry/upstream_reconciliation.jsonl",
+    "reuse_matrix": "reports/visvarupa_reuse_matrix.json",
+    "source_inventory": "reports/visvarupa_source_inventory.json"
+  },
+  "counts": {
+    "accepted_alias_overlap_corroborated": 47,
+    "aliases_examined": 10655,
+    "ambiguous_identity": 480,
+    "entities_matching_accepted_aliases": 163,
+    "entities_with_upstream_ambiguous_aliases": 326,
+    "new_corroborated_candidate": 1003,
+    "review_ready_for_human": 1050,
+    "unsupported_in_vedabase": 1895,
+    "upstream_entities_examined": 3425
+  },
+  "entity_type_counts": {
+    "Lineage": 133,
+    "Personality": 1611,
+    "PhilosophicalConcept": 598,
+    "Place": 193,
+    "SacredObject": 48,
+    "Term": 820,
+    "Work": 22
+  },
+  "pack_entity_counts": {
+    "ashtavakra-gita": 75,
+    "bhagavad-gita": 116,
+    "devi-mahatmya": 47,
+    "kashmiri-shaivism": 141,
+    "mahabharata": 864,
+    "ramayana": 204,
+    "upanishads": 120,
+    "vedas": 1833,
+    "yoga-sutras": 25
+  },
+  "promotion_policy": "No automatic promotion; review-ready means a human may inspect the local evidence, not that identity or theology is accepted.",
+  "status": "complete",
+  "upstream_alias_registry_files": 9,
+  "upstream_candidate_registry_count": 3122,
+  "upstream_relationships_imported": false,
+  "vedabase_evidence_authority": "registry/candidates.jsonl and classified_candidates.jsonl; exact spans/hashes remain required",
+  "version": "visvarupa-entity-reconciliation-v1"
+}

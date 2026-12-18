@@ -1,0 +1,387 @@
+{
+  "version": "semantic-snapshot-v1",
+  "status": "current_local_snapshot",
+  "generated_runtime_seconds": 11.411,
+  "canonical_source": {
+    "passages": 77701,
+    "passages_checked": 77701,
+    "source_corpus_sha256": "de6decca1a306732f3a0dbc9820d32630626e9099721c5bfa91214dbb2f6e6d0",
+    "rights_policy": "local_only_scope_unconfirmed"
+  },
+  "published_graph": {
+    "entities": 77871,
+    "accepted_assertions": 157652,
+    "accepted_structural_assertions": 155402,
+    "accepted_bibliographic_assertions": 2087,
+    "accepted_mention_attribution_assertions": 128,
+    "accepted_substantive_semantic_assertions": 35,
+    "validation_status": "passed_published_snapshot",
+    "validation_failures": 0
+  },
+  "candidate_semantics": {
+    "strict_relationship_candidates": 262,
+    "open_world_relationship_candidates": 26,
+    "open_world_entity_candidates": 20,
+    "deterministic_event_candidates": 142,
+    "in_agent_relationship_candidates": 76,
+    "in_agent_entity_candidates": 852,
+    "in_agent_event_candidates": 199,
+    "in_agent_run_count": 39,
+    "in_agent_source_read_passages": 257,
+    "unresolved_mentions": 2498,
+    "unique_subject_predicate_object_triplets": 10724,
+    "multiple_evidence_support_rows": 4480,
+    "multiple_evidence_occurrences": 73
+  },
+  "groq": {
+    "status": "blocked_credentials_not_inherited",
+    "model": "openai/gpt-oss-120b",
+    "prompt_version": "groq-oss-semantic-v2",
+    "request_count_lifetime": 6,
+    "total_tokens_lifetime": 17936,
+    "current_run": {
+      "cache_hits": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0,
+      "request_attempts": 0,
+      "reserved_input_tokens": 0,
+      "reserved_output_tokens": 0,
+      "run_id": "run:02d8648850d95bc581f74de3",
+      "successful_requests": 0,
+      "total_tokens": 0
+    },
+    "generated_relationship_candidates": 5,
+    "generated_entity_candidates": 0,
+    "generated_event_candidates": 0,
+    "reconciled_live_pilot_relationship_candidates": 13,
+    "reconciled_live_pilot_structurally_valid": 13,
+    "reconciled_live_pilot_missing_passage_rows": 1,
+    "external_transmission": true
+  },
+  "portable_task_exchange": {
+    "export": {
+      "created_at": 1797362334.8028011,
+      "local_authority": "local repository remains authoritative; imported results are candidates only",
+      "ontology_sha256": "df998ab42395bc947d7d12ba87245c641f474113d21c534262bbb08f338b4cd1",
+      "prompt_version": "groq-oss-semantic-v2",
+      "provider_schema_version": "groq-schema:c91e0ac63dfb76d0ca59d10f24b1be93de09f6c88f07ae448034bc8ed260cda9",
+      "remote_processing_authorized": false,
+      "schema_version": "portable-semantic-extraction-v1",
+      "skipped_processed": 4,
+      "source_text_included": false,
+      "status": "export_complete",
+      "task_count": 6,
+      "task_file": "cache\\task_exchange\\tasks.jsonl",
+      "task_file_sha256": "33c497e4877e31cbc9babd90262cefe83961acd2e14d27a143af46093c92028b",
+      "upstream_hint_count": 2,
+      "upstream_hint_version": "visvarupa-hints-v1",
+      "upstream_hinted_task_count": 1,
+      "version": "portable-task-manifest-v1"
+    },
+    "import": {
+      "accepted_graph_modified": false,
+      "candidate_outputs": {
+        "entities": "graph/candidates/in_agent_semantic_entities.jsonl",
+        "events": "graph/candidates/in_agent_semantic_events.jsonl",
+        "ledger": "cache\\task_exchange\\results.jsonl",
+        "relationships": "graph/candidates/in_agent_semantic_relationships.jsonl"
+      },
+      "counts": {
+        "entities": 160,
+        "events": 6,
+        "relationships": 66,
+        "valid": 93
+      },
+      "limitations": [
+        "Imported model output remains candidate-only and requires the existing review lifecycle."
+      ],
+      "profile": {
+        "candidate_materializer_call_count": 1,
+        "candidate_materializer_initialization_count": 1,
+        "candidate_rows_added": {
+          "entities": 160,
+          "events": 6,
+          "relationships": 66
+        },
+        "corpus_load_seconds": 9.09,
+        "corpus_passage_load_count": 77701,
+        "logical_file_reads": 7,
+        "logical_file_writes": 5,
+        "ontology_fingerprint_calculation_count": 0,
+        "ontology_metrics_after": {
+          "ontology_definition_loads": 1,
+          "ontology_fingerprint_calculations": 0
+        },
+        "ontology_metrics_before": {
+          "ontology_definition_loads": 1,
+          "ontology_fingerprint_calculations": 0
+        },
+        "records_materialized": 93,
+        "records_seen": 93,
+        "records_validated": 93,
+        "registry_file_load_count": 2,
+        "registry_load_count": 1,
+        "stage_seconds": {
+          "candidate_persistence": 1.118,
+          "materialization": 0.273,
+          "result_ledger_persistence": 0.119,
+          "validation": 0.068
+        },
+        "time_per_processed_passage_seconds": 0.1285
+      },
+      "promotion_authorized": false,
+      "result_path": "D:\\Gauḍīya Vaiṣṇava Knowledge Graph\\vedabase-knowledge-graph\\cache\\in_agent_semantic\\chatgpt_recovery\\results_008.jsonl",
+      "runtime_seconds": 11.947,
+      "status": "import_complete",
+      "task_manifest_path": "D:\\Gauḍīya Vaiṣṇava Knowledge Graph\\vedabase-knowledge-graph\\cache\\in_agent_semantic\\chatgpt_recovery\\manifest_008.jsonl",
+      "version": "portable-semantic-result-v1"
+    }
+  },
+  "quality": {
+    "semantic_evaluation_status": "provisional_unadjudicated",
+    "semantic_metrics": {
+      "counts": {
+        "total": 100,
+        "evidence_valid": 100,
+        "preliminary_positive": 20,
+        "preliminary_negative": 20,
+        "unlabeled": 60
+      },
+      "preliminary_label_agreement": {
+        "precision": 0.5,
+        "recall": null,
+        "f1": null,
+        "interpretation": "selection-biased preliminary agreement; not a quality estimate"
+      },
+      "evidence_support_accuracy": 1.0,
+      "by_predicate": {
+        "DEVOTEE_OF": {
+          "total": 15,
+          "evidence_valid": 15
+        },
+        "DISCIPLE_OF": {
+          "total": 3,
+          "evidence_valid": 3
+        },
+        "INSTRUCTS": {
+          "total": 9,
+          "evidence_valid": 9
+        },
+        "PARENT_OF": {
+          "total": 67,
+          "evidence_valid": 67
+        },
+        "PARTICIPATES_IN": {
+          "total": 2,
+          "evidence_valid": 2
+        },
+        "TEACHER_OF": {
+          "total": 4,
+          "evidence_valid": 4
+        }
+      },
+      "by_section_type": {
+        "chapter_summary": {
+          "total": 5,
+          "evidence_valid": 5
+        },
+        "prose": {
+          "total": 17,
+          "evidence_valid": 17
+        },
+        "purport": {
+          "total": 46,
+          "evidence_valid": 46
+        },
+        "synonyms": {
+          "total": 19,
+          "evidence_valid": 19
+        },
+        "translation": {
+          "total": 13,
+          "evidence_valid": 13
+        }
+      },
+      "qualified_precision": null,
+      "qualified_recall": null,
+      "qualified_f1": null,
+      "passage_level_evaluation": {
+        "passages": 100,
+        "structured_output_compliance": null,
+        "entity_precision": null,
+        "entity_recall": null,
+        "relationship_precision": null,
+        "relationship_recall": null,
+        "exact_evidence_validity": null,
+        "endpoint_identity_accuracy": null,
+        "negation_modality_accuracy": null,
+        "event_extraction_correctness": null,
+        "label_status": "awaiting_qualified_passage_annotation",
+        "interpretation": "inventory coverage only; no independent precision/recall claim"
+      }
+    },
+    "qualified_human_reviewed": false
+  },
+  "promotion_boundary": "model and portable-worker outputs remain candidate-only; no automatic promotion",
+  "seed_registry": {
+    "accepted_count": 116,
+    "candidate_count": 23550,
+    "unresolved_count": 7139,
+    "candidate_type_counts": {
+      "Event": 5,
+      "Lineage": 141,
+      "Personality": 2441,
+      "PhilosophicalConcept": 4783,
+      "Place": 237,
+      "SacredObject": 45,
+      "SpiritualPractice": 25,
+      "Term": 15763,
+      "Work": 110
+    },
+    "incremental_discovery": {
+      "allow_changed": false,
+      "candidate_only": true,
+      "changed_passages": 0,
+      "last_completed_delta": {
+        "allow_changed": false,
+        "candidate_only": true,
+        "candidate_records_merged": 0,
+        "changed_passages": 0,
+        "heuristic_below_recurrence": 6073,
+        "heuristic_candidate_records": 2527,
+        "manifest_passages_before": 0,
+        "matcher": {
+          "algorithm": "Aho-Corasick",
+          "pattern_count": 8664,
+          "trie_nodes": 52033
+        },
+        "merge_requested": false,
+        "method_hits": {
+          "capitalized_phrase": 53644,
+          "chapter_title": 77,
+          "explicit_definition": 2241,
+          "indic_script_term": 641,
+          "synonym_term": 1420,
+          "upstream_alias_match": 150307
+        },
+        "new_passages": 19349,
+        "outputs": {
+          "candidate_delta": "registry\\incremental_candidates.jsonl",
+          "manifest": "registry\\discovery_passage_manifest.jsonl",
+          "pending_delta": "registry\\incremental_pending.jsonl",
+          "raw_delta": "registry\\raw_discovery_incremental.jsonl"
+        },
+        "passages_total": 77701,
+        "run_id": "seed-delta:77c2061fb1fca607c9fa22db",
+        "runtime_seconds": 75.837,
+        "selected_passages": 19349,
+        "selection_basis": "direct_ingestion_after_prior_discovery_checkpoint",
+        "source_corpus_sha256": "de6decca1a306732f3a0dbc9820d32630626e9099721c5bfa91214dbb2f6e6d0",
+        "status": "candidate_delta_ready",
+        "upstream_alias_records": 861,
+        "version": "seed-discovery-delta-v1"
+      },
+      "manifest_passages_before": 77701,
+      "manifest_path": "registry\\discovery_passage_manifest.jsonl",
+      "merge_requested": false,
+      "new_passages": 0,
+      "passages_total": 77701,
+      "run_id": "seed-delta:a0680e6df71a74e1541fc5b0",
+      "runtime_seconds": 12.842,
+      "selected_passages": 0,
+      "selection_basis": "manifest_id_and_text_hash",
+      "source_corpus_sha256": "de6decca1a306732f3a0dbc9820d32630626e9099721c5bfa91214dbb2f6e6d0",
+      "status": "no_changes",
+      "version": "seed-discovery-delta-v1"
+    },
+    "classification": {
+      "candidate_count": 23550,
+      "classification_version": "0.1.0",
+      "eligible_auto_promotion_count": 648,
+      "evidence_checked_count": 99815,
+      "evidence_invalid_count": 0,
+      "evidence_valid_count": 99815,
+      "high_value_type_counts": {
+        "Event": 5,
+        "Lineage": 141,
+        "Personality": 2441,
+        "Place": 237,
+        "SacredObject": 45,
+        "SpiritualPractice": 25,
+        "Work": 110
+      },
+      "lexical_term_count": 15763,
+      "promotion_method": "category_specific_deterministic_ranking_pending_review",
+      "rejected_count": 122,
+      "review_required_count": 7139,
+      "score_warning": "ranking_score is a triage score, not a probability or scholarly validation",
+      "semantic_candidate_count": 7787,
+      "semantic_type_counts": {
+        "Event": 5,
+        "Lineage": 141,
+        "Personality": 2441,
+        "PhilosophicalConcept": 4783,
+        "Place": 237,
+        "SacredObject": 45,
+        "SpiritualPractice": 25,
+        "Work": 110
+      },
+      "status": "classification_complete",
+      "type_counts": {
+        "Event": 5,
+        "Lineage": 141,
+        "Personality": 2441,
+        "PhilosophicalConcept": 4783,
+        "Place": 237,
+        "SacredObject": 45,
+        "SpiritualPractice": 25,
+        "Term": 15763,
+        "Work": 110
+      }
+    },
+    "merge_count_repair": {
+      "candidate_only": true,
+      "delta_rows": 3388,
+      "evidence_subtracted": 187467,
+      "passages_subtracted": 118326,
+      "repaired_candidates": 3361,
+      "run_id": "seed-delta:77c2061fb1fca607c9fa22db",
+      "status": "complete",
+      "unresolved_delta_rows": 0,
+      "version": "seed-discovery-merge-count-repair-v1"
+    },
+    "candidate_evaluation": {
+      "category_counts": {
+        "Event": 5,
+        "Lineage": 23,
+        "Personality": 30,
+        "PhilosophicalConcept": 29,
+        "Place": 25,
+        "SacredObject": 15,
+        "SpiritualPractice": 14,
+        "Term": 39,
+        "Work": 20
+      },
+      "human_reviewed": false,
+      "limitations": [
+        "No independent human annotation is available.",
+        "This set cannot calibrate ranking scores or support precision/recall claims."
+      ],
+      "method_counts": {
+        "capitalized_phrase": 52,
+        "chapter_title": 2,
+        "explicit_definition": 36,
+        "indic_script_term": 7,
+        "none": 47,
+        "synonym_term": 9,
+        "upstream_alias_match": 47
+      },
+      "metrics": null,
+      "sample_size_created": 200,
+      "sample_size_requested": 200,
+      "status": "provisional_candidate_quality_set",
+      "strata_count": 37
+    }
+  }
+}

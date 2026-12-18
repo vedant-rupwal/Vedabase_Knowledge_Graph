@@ -1,0 +1,14 @@
+{
+  "version": "chatgpt-batches-15-24-manifest-removal-v1",
+  "status": "owner_removed",
+  "owner_directive": "The owner removed the batch-15–24 manifest files; do not restore them.",
+  "manifest_files_present": false,
+  "restoration_attempted": true,
+  "restoration_committed": false,
+  "temporary_restoration_scripts_removed": true,
+  "assignment_ledger_rows_retained": 5000,
+  "assignment_ledger_unique_passages_retained": 5000,
+  "reading_files_created": false,
+  "selection_changed": false,
+  "next_action": "Require a new explicit assignment-preparation request before creating replacement manifests or releasing reservations."
+}

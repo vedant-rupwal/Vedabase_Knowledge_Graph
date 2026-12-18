@@ -1,0 +1,20 @@
+{
+  "cache_output_sha256": "664eb231608429a70990cc2dbb25208942af5859641cdf7d74e0489a13f38adb",
+  "cache_record_count": 125550,
+  "cache_version": "passage-extraction-cache-v1",
+  "completed_at": 1797565000.2228343,
+  "dependencies": {
+    "entity_registry_sha256": "514e62fb63b555ab365e2bb045e8dcc0c4f6600c6a202837b8fd3eaaca0282e7",
+    "extraction_model_id": "deterministic",
+    "extraction_prompt_version": null,
+    "extraction_rule_version": "entity-mention-ac-v3-unicode-registry",
+    "matcher_algorithm": "Aho-Corasick",
+    "normalization_version": "registry-match-normalization-v3",
+    "ontology_sha256": "df998ab42395bc947d7d12ba87245c641f474113d21c534262bbb08f338b4cd1"
+  },
+  "mentions": 337536,
+  "passage_count": 125550,
+  "reprocessed_passages": 258,
+  "reused_passages": 125292,
+  "unresolved_mentions": 5176
+}

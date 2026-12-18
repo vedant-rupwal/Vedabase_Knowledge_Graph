@@ -1,0 +1,58 @@
+{
+  "alias_conflict_count": 4,
+  "cache_utilization": "targeted_persisted_unresolved_ids_and_registry_evidence; no corpus rescan",
+  "limitations": [
+    "Rules are deterministic engineering rules, not scholarly validation.",
+    "Mentions with mixed or insufficient context remain unresolved."
+  ],
+  "processing_seconds": 11.979,
+  "remaining_unresolved_mentions": 1751,
+  "resolved_by_alias": {
+    "absolute truth": 602,
+    "kuruksetra": 163,
+    "meditation": 358,
+    "renunciation": 178
+  },
+  "resolved_mentions": 1301,
+  "rule_counts": {
+    "absolute truth:absolute-truth": 378,
+    "absolute truth:brahman": 224,
+    "kuruksetra:battle-of-kuruksetra": 124,
+    "kuruksetra:kuruksetra": 39,
+    "meditation:meditation": 302,
+    "meditation:yoga": 56,
+    "renunciation:renunciation": 178
+  },
+  "source_alias_counts": {
+    "absolute truth": 1562,
+    "kuruksetra": 183,
+    "meditation": 797,
+    "renunciation": 510
+  },
+  "source_books": 22,
+  "source_mentions": 3052,
+  "source_path": "cache\\extraction\\entity_mentions.jsonl",
+  "status": "targeted_disambiguation_complete",
+  "target_passages": 2234,
+  "unknown_discovery": {
+    "candidate_aliases": 12972,
+    "candidate_entities": 5941,
+    "unknown_entity_ids": 5941,
+    "unknown_mentions": 58177
+  },
+  "open_world_discovery": {
+    "candidate_entities": 19,
+    "candidate_relationships": 22,
+    "accepted_entities": 0,
+    "accepted_relationships": 0,
+    "report_path": "reports/open_world_relationships.json",
+    "status": "pending_review"
+  },
+  "contextual_reclassification": {
+    "candidate_identity_rows": 77,
+    "distinct_candidate_ids": 77,
+    "valid_evidence_mentions": 416,
+    "promotion_authorized": false,
+    "report_path": "reports/contextual_reclassification.json"
+  }
+}

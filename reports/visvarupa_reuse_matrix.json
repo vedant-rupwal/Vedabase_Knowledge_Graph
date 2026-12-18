@@ -1,0 +1,203 @@
+{
+  "entries": [
+    {
+      "changes": [
+        "dependency-free local port for match_key",
+        "no upstream file edits",
+        "no automatic identity merge"
+      ],
+      "component": "Deterministic transliteration and matching",
+      "decision": "adapt-modify",
+      "dependencies": [
+        "indic-transliteration (only for Devanāgari↔IAST helpers)"
+      ],
+      "functions": [
+        "readable_fold",
+        "slugify",
+        "match_key",
+        "sa_norm",
+        "english_variants"
+      ],
+      "license": "MIT code; attribution retained in visvarupa_reuse.py",
+      "source": "visvarupa/pipeline/visvarupa/translit.py",
+      "target_integration": "upstream_match_key is used for spelling comparison in reconciliation; identity collisions remain ambiguous"
+    },
+    {
+      "changes": [
+        "map to passage IDs/text_sha256 rather than pack loci",
+        "retain Bengali/English section context",
+        "do not rewrite corpus"
+      ],
+      "component": "Source parser, spine and deterministic hub tagging",
+      "decision": "adapt",
+      "dependencies": [
+        "visvarupa.newpack",
+        "visvarupa.translit",
+        "visvarupa.util"
+      ],
+      "functions": [
+        "parse_source",
+        "parse_text",
+        "build_spine",
+        "speaker_name",
+        "tag_hubs",
+        "speaker_turns"
+      ],
+      "license": "MIT code; source text licences remain per manifest",
+      "source": "visvarupa/pipeline/visvarupa/newtext.py",
+      "target_integration": "parser and speaker heuristics are a reference for future Vedabase source adapters; existing canonical corpus is not reacquired"
+    },
+    {
+      "changes": [
+        "Unicode-aware Vedabase offsets",
+        "candidate-only ambiguity",
+        "map turns to target evidence schema"
+      ],
+      "component": "Inflection-aware alias matcher and discourse segments",
+      "decision": "adapt-modify",
+      "dependencies": [
+        "seed_aliases",
+        "DuckDB staged epic tables"
+      ],
+      "functions": [
+        "inflect",
+        "Matcher",
+        "english_index",
+        "build_segments",
+        "_refine_addressees"
+      ],
+      "license": "MIT code",
+      "source": "visvarupa/pipeline/visvarupa/itihasa/tag.py",
+      "target_integration": "local MultiPatternMatcher/Aho–Corasick and speaker/addressee candidate lifecycle; no pack-handle imports"
+    },
+    {
+      "changes": [
+        "canonical passage task manifests",
+        "provider-neutral result import",
+        "no raw workqueue reads in main session"
+      ],
+      "component": "Bounded in-agent extraction queue",
+      "decision": "adapt",
+      "dependencies": [
+        "DuckDB staging",
+        "claims.schema.json"
+      ],
+      "functions": [
+        "build_queues",
+        "claim",
+        "complete",
+        "batch_handles",
+        "_render"
+      ],
+      "license": "MIT code; specification is upstream project documentation",
+      "source": "visvarupa/pipeline/visvarupa/itihasa/workqueue.py + visvarupa/workqueue/EXTRACTION_SPEC.md",
+      "target_integration": "task_exchange.py, portable_worker.py and groq_semantic.py; source_hash/schema/prompt checkpoints remain authoritative"
+    },
+    {
+      "changes": [
+        "target uses passage_id/source_url/text_sha256/span",
+        "accepted graph remains separate from candidate registry"
+      ],
+      "component": "Pack contract, provenance and aliases",
+      "decision": "adapt",
+      "dependencies": [
+        "pydantic",
+        "visvarupa pack files"
+      ],
+      "functions": [
+        "Prov",
+        "Node",
+        "Edge",
+        "AliasRegistry",
+        "load_pack"
+      ],
+      "license": "MIT code; pack graph data CC BY 4.0 where stated",
+      "source": "visvarupa/pipeline/visvarupa/contract.py + visvarupa/pipeline/visvarupa/schemas/*.json",
+      "target_integration": "evidence/identity/review principles crosswalk to ontology_engine.py; no direct pack loader replacement"
+    },
+    {
+      "changes": [
+        "target graph has no Viśvarūpa web compile step",
+        "semantic assertions stay candidate-only until review"
+      ],
+      "component": "Validation gates and quote grounding",
+      "decision": "adapt-modify",
+      "dependencies": [
+        "pydantic pack contract",
+        "rapidfuzz",
+        "compiled pack layout"
+      ],
+      "functions": [
+        "SpineIndex",
+        "run_gates",
+        "validate_path",
+        "_passage_text"
+      ],
+      "license": "MIT code",
+      "source": "visvarupa/pipeline/visvarupa/gates.py",
+      "target_integration": "ontology_engine.py, graph validation and evidence validators already enforce target hashes/spans"
+    },
+    {
+      "changes": [
+        "none",
+        "do not copy web or runtime graph infrastructure"
+      ],
+      "component": "Compile/layout/topology and web bridge builders",
+      "decision": "unsuitable-for-current-scope",
+      "dependencies": [
+        "networkx",
+        "static web artifacts"
+      ],
+      "functions": [
+        "compile_pack",
+        "build_bridges",
+        "validate_bridges",
+        "topology"
+      ],
+      "license": "MIT code; authored graph data CC BY 4.0",
+      "source": "visvarupa/pipeline/visvarupa/compile.py, bridges.py, topology_metrics.py",
+      "target_integration": "audit/reference only; frontend, visualization and unrelated deployment are explicitly out of scope"
+    },
+    {
+      "changes": [
+        "no source passage import",
+        "no cross-tradition assertion promotion"
+      ],
+      "component": "Cross-text parallel finder",
+      "decision": "reference-only",
+      "dependencies": [
+        "committed pack corpora",
+        "optional DuckDB/VedaGraph read-only source"
+      ],
+      "functions": [
+        "load_corpora",
+        "find_parallels",
+        "run"
+      ],
+      "license": "MIT code; each source corpus licence applies",
+      "source": "visvarupa/pipeline/visvarupa/parallels.py",
+      "target_integration": "possible future REFERENCES_VERSE/REFERS_TO candidate generation after source authorization"
+    },
+    {
+      "changes": [
+        "no upstream assertion import",
+        "no homonym merge",
+        "Vedabase evidence required for review/promotion"
+      ],
+      "component": "Alias registries and upstream pack metadata",
+      "decision": "reusable-as-candidates",
+      "dependencies": [
+        "JSON/JSONL only"
+      ],
+      "functions": [
+        "AliasEntity/aliases metadata; manifest.sources licence declarations"
+      ],
+      "license": "Graph data CC BY 4.0 where declared; source-specific licences and redistribute flags are preserved",
+      "source": "visvarupa/packs/*/alias_registry.json + manifest.json",
+      "target_integration": "registry/upstream_candidates.jsonl and registry/upstream_reconciliation.jsonl with upstream_provenance"
+    }
+  ],
+  "upstream_license_policy": "MIT code may be reused with attribution; data and source licences are not broadened by this adapter.",
+  "upstream_root": "D:\\Gauḍīya Vaiṣṇava Knowledge Graph\\visvarupa",
+  "version": "visvarupa-reuse-matrix-v1"
+}

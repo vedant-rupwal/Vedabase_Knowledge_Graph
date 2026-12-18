@@ -1,0 +1,20 @@
+{
+  "candidate_entity_index_size": 9643,
+  "distinct_alias_count": 5,
+  "distinct_passage_count": 2998,
+  "evidence_unvalidated_count": 0,
+  "evidence_validated_count": 3870,
+  "graph_compilation": "not_run",
+  "group_count": 5,
+  "mention_count": 3870,
+  "multi_candidate_group_count": 5,
+  "output": "registry/contextual_identity_review_groups.jsonl",
+  "promotion_authorized": false,
+  "single_candidate_group_count": 0,
+  "source_files": [
+    "graph/review/unresolved_mentions.jsonl",
+    "graph/review/semantic_unresolved_identities.jsonl"
+  ],
+  "status": "complete",
+  "version": "contextual-identity-review-groups-v1"
+}

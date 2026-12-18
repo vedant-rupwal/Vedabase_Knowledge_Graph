@@ -1,0 +1,27 @@
+{
+  "version": "deterministic-contextual-reclassification-v1",
+  "status": "contextual_reclassification_candidates_ready",
+  "target_count": 12,
+  "groups_with_candidates": 12,
+  "candidate_identity_rows": 77,
+  "distinct_candidate_ids": 77,
+  "valid_evidence_mentions": 416,
+  "invalid_evidence_mentions": 0,
+  "type_conflict_counts": {
+    "PhilosophicalConcept": 41
+  },
+  "proposed_type_counts": {
+    "Personality": 11,
+    "Place": 1
+  },
+  "output_path": "registry\\contextual_reclassifications.jsonl",
+  "candidate_registry_sha256": "26259579876243f8519a290cc266322737b9e4831469c55a3dd19e5d2b4486d8",
+  "corpus_sha256": "6126b05109fae10893d4e0ec50038dfab74ea3cb1e9cde9f4aa03f0a3b354bff",
+  "runtime_seconds": 10.309,
+  "promotion_authorized": false,
+  "limitations": [
+    "The artifact proposes contextual types; it does not mutate accepted or candidate registries.",
+    "Shared surfaces, honorific variants and upstream records remain separate candidate identities until review.",
+    "Evidence validation checks exact local passage spans and hashes; it is not independent theological adjudication."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cache_output_sha256": "8c09df171ef0f80476dfc7322b51137c1ad7e2b76c0b9a5ff33d22458e63a728",
+  "cache_record_count": 125550,
+  "candidate_relationships": 370,
+  "dependencies": {
+    "corpus_sha256": "099a440dbcf0e7749deb2001382044168ba19562274ee848da7fb501809638f6",
+    "disambiguation_sha256": "25dca4d0ab4f5b7701b7fec1239c6d9f1aa99239d3d250bdefdce4e753949d6e",
+    "entity_registry_sha256": "514e62fb63b555ab365e2bb045e8dcc0c4f6600c6a202837b8fd3eaaca0282e7",
+    "extraction_cache_sha256": "664eb231608429a70990cc2dbb25208942af5859641cdf7d74e0489a13f38adb",
+    "ontology_sha256": "df998ab42395bc947d7d12ba87245c641f474113d21c534262bbb08f338b4cd1",
+    "relationship_rule_version": "contextual-pair-relationships-v2.2-local-typed"
+  }
+}

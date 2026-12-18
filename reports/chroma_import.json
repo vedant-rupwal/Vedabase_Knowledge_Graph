@@ -1,0 +1,486 @@
+{
+  "available_book_count": 17,
+  "book_counts": {
+    "bbd": 172,
+    "bg": 2035,
+    "bhakti": 48,
+    "iso": 245,
+    "josd": 1372,
+    "nod": 1676,
+    "noi": 229,
+    "owk": 222,
+    "poy": 140,
+    "pqpa": 615,
+    "rv": 313,
+    "sb": 31211,
+    "sc": 690,
+    "ssr": 1754,
+    "tlc": 1000,
+    "tlk": 907,
+    "tqk": 743
+  },
+  "book_reconciliation": {
+    "bbd": {
+      "checkpoint_reference_count": 5,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 172,
+      "raw_records": 172,
+      "status": "available",
+      "unique_canonical_references": 5,
+      "unique_individual_item_ids": 5
+    },
+    "bg": {
+      "checkpoint_reference_count": 700,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 2692,
+      "raw_records": 2035,
+      "status": "available",
+      "unique_canonical_references": 657,
+      "unique_individual_item_ids": 700
+    },
+    "bhakti": {
+      "checkpoint_reference_count": 8,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 48,
+      "raw_records": 48,
+      "status": "available",
+      "unique_canonical_references": 8,
+      "unique_individual_item_ids": 8
+    },
+    "bs": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "cabh": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "cat": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "cc": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "iso": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [
+        "iso-mantra-1",
+        "iso-mantra-10",
+        "iso-mantra-11",
+        "iso-mantra-12",
+        "iso-mantra-13",
+        "iso-mantra-14",
+        "iso-mantra-15",
+        "iso-mantra-16",
+        "iso-mantra-17",
+        "iso-mantra-18",
+        "iso-mantra-2",
+        "iso-mantra-3",
+        "iso-mantra-4",
+        "iso-mantra-5",
+        "iso-mantra-6",
+        "iso-mantra-7",
+        "iso-mantra-8",
+        "iso-mantra-9"
+      ],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 263,
+      "raw_records": 245,
+      "status": "available",
+      "unique_canonical_references": 18,
+      "unique_individual_item_ids": 18
+    },
+    "josd": {
+      "checkpoint_reference_count": 7,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 1372,
+      "raw_records": 1372,
+      "status": "available",
+      "unique_canonical_references": 7,
+      "unique_individual_item_ids": 7
+    },
+    "kb": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "lob": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "mbk": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "nod": {
+      "checkpoint_reference_count": 51,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 1676,
+      "raw_records": 1676,
+      "status": "available",
+      "unique_canonical_references": 51,
+      "unique_individual_item_ids": 51
+    },
+    "noi": {
+      "checkpoint_reference_count": 11,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 240,
+      "raw_records": 229,
+      "status": "available",
+      "unique_canonical_references": 11,
+      "unique_individual_item_ids": 11
+    },
+    "owk": {
+      "checkpoint_reference_count": 5,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 222,
+      "raw_records": 222,
+      "status": "available",
+      "unique_canonical_references": 5,
+      "unique_individual_item_ids": 5
+    },
+    "pop": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "poy": {
+      "checkpoint_reference_count": 8,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 140,
+      "raw_records": 140,
+      "status": "available",
+      "unique_canonical_references": 8,
+      "unique_individual_item_ids": 8
+    },
+    "pqpa": {
+      "checkpoint_reference_count": 8,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 615,
+      "raw_records": 615,
+      "status": "available",
+      "unique_canonical_references": 8,
+      "unique_individual_item_ids": 8
+    },
+    "rkd": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "rv": {
+      "checkpoint_reference_count": 8,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 313,
+      "raw_records": 313,
+      "status": "available",
+      "unique_canonical_references": 8,
+      "unique_individual_item_ids": 8
+    },
+    "sb": {
+      "checkpoint_reference_count": 14090,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 44211,
+      "raw_records": 31211,
+      "status": "available",
+      "unique_canonical_references": 13000,
+      "unique_individual_item_ids": 14090
+    },
+    "sc": {
+      "checkpoint_reference_count": 22,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 690,
+      "raw_records": 690,
+      "status": "available",
+      "unique_canonical_references": 22,
+      "unique_individual_item_ids": 22
+    },
+    "spl": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 0,
+      "raw_records": 0,
+      "status": "missing_from_chromadb",
+      "unique_canonical_references": 0,
+      "unique_individual_item_ids": 0
+    },
+    "ssr": {
+      "checkpoint_reference_count": 8,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 1754,
+      "raw_records": 1754,
+      "status": "available",
+      "unique_canonical_references": 8,
+      "unique_individual_item_ids": 8
+    },
+    "tlc": {
+      "checkpoint_reference_count": 32,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 1000,
+      "raw_records": 1000,
+      "status": "available",
+      "unique_canonical_references": 32,
+      "unique_individual_item_ids": 32
+    },
+    "tlk": {
+      "checkpoint_reference_count": 0,
+      "extra_import_ids": [
+        "tlk-ch1",
+        "tlk-ch10",
+        "tlk-ch11",
+        "tlk-ch12",
+        "tlk-ch13",
+        "tlk-ch14",
+        "tlk-ch15",
+        "tlk-ch16",
+        "tlk-ch17",
+        "tlk-ch18",
+        "tlk-ch2",
+        "tlk-ch3",
+        "tlk-ch4",
+        "tlk-ch5",
+        "tlk-ch6",
+        "tlk-ch7",
+        "tlk-ch8",
+        "tlk-ch9"
+      ],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 907,
+      "raw_records": 907,
+      "status": "available",
+      "unique_canonical_references": 18,
+      "unique_individual_item_ids": 18
+    },
+    "tqk": {
+      "checkpoint_reference_count": 26,
+      "extra_import_ids": [],
+      "missing_checkpoint_ids": [],
+      "normalized_sections": 743,
+      "raw_records": 743,
+      "status": "available",
+      "unique_canonical_references": 26,
+      "unique_individual_item_ids": 26
+    }
+  },
+  "checkpoint_counts": {
+    "bbd": 5,
+    "bg": 700,
+    "bhakti": 8,
+    "josd": 7,
+    "nod": 51,
+    "noi": 11,
+    "owk": 5,
+    "poy": 8,
+    "pqpa": 8,
+    "rv": 8,
+    "sb": 14090,
+    "sc": 22,
+    "ssr": 8,
+    "tlc": 32,
+    "tqk": 26
+  },
+  "checkpoint_path": "C:\\Users\\vedan\\Python\\GooglePlugin\\server\\scraped_verses.json",
+  "collection_count": 14,
+  "collection_counts": {
+    "bhagavad-gita": 2035,
+    "srimad-bhagavatam_canto_1": 1975,
+    "srimad-bhagavatam_canto_10": 7667,
+    "srimad-bhagavatam_canto_11": 3493,
+    "srimad-bhagavatam_canto_12": 759,
+    "srimad-bhagavatam_canto_2": 1334,
+    "srimad-bhagavatam_canto_3": 3209,
+    "srimad-bhagavatam_canto_4": 3895,
+    "srimad-bhagavatam_canto_5": 1878,
+    "srimad-bhagavatam_canto_6": 1945,
+    "srimad-bhagavatam_canto_7": 2011,
+    "srimad-bhagavatam_canto_8": 1638,
+    "srimad-bhagavatam_canto_9": 1407,
+    "supplementary_books": 10126
+  },
+  "collections": [
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "53987535-f995-405f-9f8a-f5d8e4f1256b",
+      "name": "bhagavad-gita"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "6d0acb07-9f5e-49fa-961d-ef134ae5fe2f",
+      "name": "srimad-bhagavatam_canto_1"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "110abd99-b68e-4c38-8412-f65ed2e97140",
+      "name": "srimad-bhagavatam_canto_10"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "23573bf3-3739-470a-9bad-7a62efc77214",
+      "name": "srimad-bhagavatam_canto_11"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "b998178f-bb03-4943-846c-e91e5a9107c9",
+      "name": "srimad-bhagavatam_canto_12"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "079a9314-a4fd-4cbc-a01b-787c6f721917",
+      "name": "srimad-bhagavatam_canto_2"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "8c6ea9d2-5284-40a9-b10b-d0655d36ac09",
+      "name": "srimad-bhagavatam_canto_3"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "787771e7-6c8f-4921-b5fd-400f0cfdb6cf",
+      "name": "srimad-bhagavatam_canto_4"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "4d893b5f-78e6-4c31-a797-009735844560",
+      "name": "srimad-bhagavatam_canto_5"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "66ce1f35-a6ee-4c22-a342-1ea7dbf9a141",
+      "name": "srimad-bhagavatam_canto_6"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "464095aa-7b6b-4948-8a1d-ac8ec4f6d15f",
+      "name": "srimad-bhagavatam_canto_7"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "84a993ed-3f3b-4cfc-a9af-9cb5427b8e82",
+      "name": "srimad-bhagavatam_canto_8"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "f52c66e2-a37c-430c-ba68-ece6fcd9b8b8",
+      "name": "srimad-bhagavatam_canto_9"
+    },
+    {
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "dimension": 384,
+      "id": "ac4383d7-5b53-4205-a266-46ab579a6306",
+      "name": "supplementary_books"
+    }
+  ],
+  "conflict_count": 0,
+  "conflicts": [],
+  "conflicts_with_existing": [],
+  "duplicate_count": 0,
+  "duplicate_records": [],
+  "import_version": "0.1.0",
+  "imported_at": "2026-12-14T18:05:44.724811+00:00",
+  "merged_passage_count": 57651,
+  "missing_inventory_slugs": [
+    "bs",
+    "cabh",
+    "cat",
+    "cc",
+    "kb",
+    "lob",
+    "mbk",
+    "pop",
+    "rkd",
+    "spl"
+  ],
+  "normalization_counts": {
+    "separated_context": 20034,
+    "separated_core_synonyms": 13686,
+    "separated_core_translation": 13686,
+    "unresolved_context_boundary": 9652
+  },
+  "normalized_passage_count": 57058,
+  "raw_record_count": 43372,
+  "source_database": "C:\\Users\\vedan\\Python\\GooglePlugin\\chroma_db\\chroma.sqlite3",
+  "source_database_sha256": "c8980a0a9d488eadb6097e4731e7d46ed59b5429b25a27058646c679dec59ff4",
+  "source_kind": "existing_chromadb_read_only",
+  "stored_record_count": 43372,
+  "unresolved_url_count": 0
+}

@@ -1,0 +1,60 @@
+{
+  "automated_integrity_failures": 0,
+  "candidate_id_invalid": 0,
+  "candidate_id_valid": 1301,
+  "current_cache_snapshot": {
+    "alias_counts": {
+      "absolute truth": 1562,
+      "kuruksetra": 183,
+      "meditation": 797,
+      "renunciation": 510
+    }
+  },
+  "evidence_failure_samples": [],
+  "incorrect_resolutions_detected": null,
+  "limitations": [
+    "Automated span and candidate checks do not establish theological correctness.",
+    "Incorrect resolution count remains null until an adjudicated evaluation set is reviewed."
+  ],
+  "remaining_unresolved_mentions": 1751,
+  "resolution_evidence_invalid": 0,
+  "resolution_evidence_records": 1301,
+  "resolution_evidence_valid": 1301,
+  "resolution_rule_counts": {
+    "absolute truth:absolute-truth": 378,
+    "absolute truth:brahman": 224,
+    "kuruksetra:battle-of-kuruksetra": 124,
+    "kuruksetra:kuruksetra": 39,
+    "meditation:meditation": 302,
+    "meditation:yoga": 56,
+    "renunciation:renunciation": 178
+  },
+  "resolved_by_alias": {
+    "absolute truth": 602,
+    "kuruksetra": 163,
+    "meditation": 358,
+    "renunciation": 178
+  },
+  "resolved_mentions": 1301,
+  "semantic_correctness_reviewed": false,
+  "source_mentions": 3052,
+  "status": "integrity_validated_semantic_review_pending",
+  "unresolved_by_alias": {
+    "absolute truth": 960,
+    "kuruksetra": 20,
+    "meditation": 439,
+    "renunciation": 332
+  },
+  "user_reported_snapshot": {
+    "affected_books": 17,
+    "affected_passages": 2386,
+    "alias_counts": {
+      "absolute truth": 1561,
+      "kuruksetra": 335,
+      "meditation": 851,
+      "renunciation": 508
+    },
+    "note": "Earlier snapshot supplied in execution directive; current cache lineage is reported separately.",
+    "unresolved_mentions": 3255
+  }
+}

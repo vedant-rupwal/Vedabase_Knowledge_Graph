@@ -1,0 +1,14 @@
+{
+  "accepted_rule_examples": 50,
+  "candidate_examples": 50,
+  "evidence_checks_passed": 100,
+  "human_reviewed": false,
+  "limitations": [
+    "No qualified theological reviewer has adjudicated these labels.",
+    "This file is a review queue and does not support precision/recall claims."
+  ],
+  "metrics": null,
+  "sample_size_created": 100,
+  "sample_size_requested": 100,
+  "status": "provisional_seed_not_gold_set"
+}

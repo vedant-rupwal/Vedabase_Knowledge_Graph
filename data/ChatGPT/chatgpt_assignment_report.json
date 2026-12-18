@@ -1,0 +1,118 @@
+{
+  "assignment_ledger": "data/ChatGPT/chatgpt_assignment_ledger.jsonl",
+  "assignment_ledger_rows_after": 3000,
+  "assignment_ledger_unique_passages": 3000,
+  "assignments": 5,
+  "batch_size": 500,
+  "corpus_passages": 77701,
+  "corpus_passages_current": 80001,
+  "current_source_hash_mismatches": 0,
+  "excluded_prior_passages": 42664,
+  "limitations": [
+    "Assignments are local and prepared only; no canonical text was transmitted.",
+    "Returned readings must preserve task IDs, source hashes, ontology and prompt versions.",
+    "Model-generated assertions remain candidate-only pending local validation and review."
+  ],
+  "manifest_reports": [
+    {
+      "assignment_id": "chatgpt-production-001",
+      "books": {
+        "bg": 250,
+        "sb": 250
+      },
+      "manifest": "data/ChatGPT/chatgpt_production_manifest_001.jsonl",
+      "manifest_sha256": "c8f8436c16d17cbdc7d44f9fd6388e3a5aaf0cf55637d9f177d1a64bf4c14bcc",
+      "passage_count": 500,
+      "passage_ids_sha256": "e0c9904d29f0fd961995bb3978ba9e66a2352fb10cfe301fb1c2c4c881bb2b25",
+      "section_types": {
+        "synonyms": 500
+      },
+      "task_count": 500
+    },
+    {
+      "assignment_id": "chatgpt-production-002",
+      "books": {
+        "bg": 250,
+        "sb": 250
+      },
+      "manifest": "data/ChatGPT/chatgpt_production_manifest_002.jsonl",
+      "manifest_sha256": "afa13d7e60a36d4635d3f0210667ca6acdb8457db8465e91958a54751752caac",
+      "passage_count": 500,
+      "passage_ids_sha256": "1e1eb734270421650c683fb33cbe849755a036af08047ed7c90fa34ce121fdac",
+      "section_types": {
+        "synonyms": 500
+      },
+      "task_count": 500
+    },
+    {
+      "assignment_id": "chatgpt-production-003",
+      "books": {
+        "bg": 250,
+        "sb": 250
+      },
+      "manifest": "data/ChatGPT/chatgpt_production_manifest_003.jsonl",
+      "manifest_sha256": "8ace07691a848d446b39a117653026747a0f86fddd808644f87cf502a750d5ee",
+      "passage_count": 500,
+      "passage_ids_sha256": "4223977265b9c7fcfbf3c6e0f78bff19193a79341db7d304f0c0105bcead2f63",
+      "section_types": {
+        "chapter_summary": 23,
+        "original": 50,
+        "synonyms": 407,
+        "transliteration": 20
+      },
+      "task_count": 500
+    },
+    {
+      "assignment_id": "chatgpt-production-004",
+      "books": {
+        "bg": 250,
+        "sb": 250
+      },
+      "manifest": "data/ChatGPT/chatgpt_production_manifest_004.jsonl",
+      "manifest_sha256": "b545c77c1a71b5858823962536a0a5b2f0ccdf8ddcbcc7ee1d41a5ed70619427",
+      "passage_count": 500,
+      "passage_ids_sha256": "6c0e669faa20a80254840881cb000e2838b76df8a8564f4bc0c976caf39af55d",
+      "section_types": {
+        "chapter_summary": 170,
+        "synonyms": 300,
+        "transliteration": 30
+      },
+      "task_count": 500
+    },
+    {
+      "assignment_id": "chatgpt-production-005",
+      "books": {
+        "bg": 250,
+        "sb": 250
+      },
+      "manifest": "data/ChatGPT/chatgpt_production_manifest_005.jsonl",
+      "manifest_sha256": "622b9df2501952bf8fe317b5c8f74f0b7103f0c12c79cbe6c3876bfa78550b2f",
+      "passage_count": 500,
+      "passage_ids_sha256": "a5a65b974ad716927cb4758167897c7490f2ae27698a32c4b0200166596aec06",
+      "section_types": {
+        "chapter_summary": 250,
+        "synonyms": 250
+      },
+      "task_count": 500
+    }
+  ],
+  "non_overlap_verified": true,
+  "registered_existing_assignments": [
+    {
+      "assignment_id": "chatgpt-existing-next500-002",
+      "manifest": "data/ChatGPT/chatgpt_next_500_manifest_2.jsonl",
+      "status": "prepared_existing",
+      "task_count": 500
+    }
+  ],
+  "remote_processing_authorized": false,
+  "runtime_seconds": 33.136,
+  "selected_passages": 2500,
+  "source_text_included": true,
+  "status": "prepared",
+  "task_ledger_rows_after": 225820,
+  "total_passages": 2500,
+  "unique_passage_ids": 2500,
+  "unique_task_ids": 2500,
+  "version": "chatgpt-assignment-ledger-v1"
+}

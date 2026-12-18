@@ -1,0 +1,160 @@
+{
+  "version": "semantic-evaluation-v2",
+  "status": "provisional_unadjudicated",
+  "sample_size_requested": 100,
+  "sample_size_created": 100,
+  "candidate_snapshot_sha256": "7d4656fb8416049381e2a154c997f2a504796d3759d8e29c22a132910cf0d5d8",
+  "source_corpus_sha256": "2660fffae7c85536dcae81082206dd2cfcdbff90036d13dc752f023369b5caa8",
+  "candidate_count_current_snapshot": 370,
+  "gold_set_path": "reports\\semantic_gold_set.jsonl",
+  "passage_evaluation_set_path": "reports\\semantic_passage_evaluation_set.jsonl",
+  "passage_evaluation_set_size": 100,
+  "passage_evaluation_independent": false,
+  "passage_inventory_status": "provisional_source_linked_not_gold",
+  "human_reviewed": false,
+  "qualified_reviewed": false,
+  "independent": false,
+  "metrics": {
+    "counts": {
+      "total": 100,
+      "evidence_valid": 100,
+      "preliminary_negative": 20,
+      "unlabeled": 80
+    },
+    "preliminary_label_agreement": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "interpretation": "selection-biased preliminary agreement; not a quality estimate"
+    },
+    "evidence_support_accuracy": 1.0,
+    "by_predicate": {
+      "DEVOTEE_OF": {
+        "total": 10,
+        "evidence_valid": 10
+      },
+      "DISCIPLE_OF": {
+        "total": 1,
+        "evidence_valid": 1
+      },
+      "INSTRUCTS": {
+        "total": 11,
+        "evidence_valid": 11
+      },
+      "PARENT_OF": {
+        "total": 73,
+        "evidence_valid": 73
+      },
+      "PARTICIPATES_IN": {
+        "total": 2,
+        "evidence_valid": 2
+      },
+      "TEACHER_OF": {
+        "total": 3,
+        "evidence_valid": 3
+      }
+    },
+    "by_section_type": {
+      "chapter_summary": {
+        "total": 10,
+        "evidence_valid": 10
+      },
+      "prose": {
+        "total": 22,
+        "evidence_valid": 22
+      },
+      "purport": {
+        "total": 31,
+        "evidence_valid": 31
+      },
+      "synonyms": {
+        "total": 30,
+        "evidence_valid": 30
+      },
+      "translation": {
+        "total": 7,
+        "evidence_valid": 7
+      }
+    },
+    "qualified_precision": null,
+    "qualified_recall": null,
+    "qualified_f1": null,
+    "passage_level_evaluation": {
+      "passages": 100,
+      "structured_output_compliance": null,
+      "entity_precision": null,
+      "entity_recall": null,
+      "relationship_precision": null,
+      "relationship_recall": null,
+      "exact_evidence_validity": null,
+      "endpoint_identity_accuracy": null,
+      "negation_modality_accuracy": null,
+      "event_extraction_correctness": null,
+      "label_status": "awaiting_qualified_passage_annotation",
+      "interpretation": "inventory coverage only; no independent precision/recall claim"
+    }
+  },
+  "coverage_matrix": {
+    "books": {
+      "source_books_in_intake": 11,
+      "label_status": "provisional_or_unlabeled"
+    },
+    "section_types": {
+      "chapter_summary": {
+        "count": 10,
+        "label_status": "provisional_or_unlabeled"
+      },
+      "prose": {
+        "count": 22,
+        "label_status": "provisional_or_unlabeled"
+      },
+      "purport": {
+        "count": 31,
+        "label_status": "provisional_or_unlabeled"
+      },
+      "synonyms": {
+        "count": 30,
+        "label_status": "provisional_or_unlabeled"
+      },
+      "translation": {
+        "count": 7,
+        "label_status": "provisional_or_unlabeled"
+      }
+    },
+    "ambiguous_entity_mentions": {
+      "available_for_review": 3870,
+      "labeled_in_this_intake": 0,
+      "label_status": "awaiting_qualified_review"
+    },
+    "negation_or_modality": {
+      "explicit_negated_relation_candidates": 0,
+      "label_status": "awaiting_qualified_review"
+    },
+    "speaker_attribution": {
+      "accepted_structural_examples_available": 172,
+      "labeled_in_this_intake": 0,
+      "label_status": "awaiting_qualified_review"
+    },
+    "cross_references": {
+      "accepted_reference_examples_available": 4475,
+      "labeled_in_this_intake": 0,
+      "label_status": "awaiting_qualified_review"
+    },
+    "events": {
+      "candidate_events_available": 142,
+      "labeled_in_this_intake": 0,
+      "label_status": "awaiting_qualified_review"
+    },
+    "multi_passage_relationship_context": {
+      "distinct_source_passages_in_intake": 100,
+      "label_status": "provisional_or_unlabeled"
+    }
+  },
+  "limitations": [
+    "Provisional positives come from the deterministic source-inspection review ledger.",
+    "Preliminary negatives come from assistant excerpt triage and are not qualified labels.",
+    "The holdout is intentionally unlabeled; qualified precision/recall/F1 remain null.",
+    "Evidence validity is an automated locator/hash check, not theological entailment.",
+    "Passage-level inventories are complete only for currently observed source-linked artifacts; qualified annotation is required to establish exhaustive expected entities and relationships and to measure recall."
+  ]
+}

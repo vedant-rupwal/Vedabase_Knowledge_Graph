@@ -1,0 +1,73 @@
+{
+  "accepted_relationships": 0,
+  "authorized_budget_usd": 0.0,
+  "base_url": "https://api.groq.com/openai/v1",
+  "batch_size": 3,
+  "cache_hits": 0,
+  "cost_status": "unverified_zero_authorized_budget",
+  "cumulative_extraction_rows": 34,
+  "current_run_usage": {
+    "cache_hits": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "request_attempts": 1,
+    "reserved_input_tokens": 3100,
+    "reserved_output_tokens": 2048,
+    "run_id": "run:3d406a704d7947ab2a4cd1f4",
+    "successful_requests": 0,
+    "total_tokens": 0
+  },
+  "entity_candidates": 0,
+  "event_candidates": 0,
+  "external_transmission": false,
+  "lifetime_usage": {
+    "cache_hit_count": 0,
+    "input_tokens": 12467,
+    "output_tokens": 5469,
+    "request_count": 6,
+    "total_tokens": 17936
+  },
+  "limitations": [
+    "Model output remains candidate-only and cannot enter accepted assertions without the existing review lifecycle.",
+    "Canonical text transmission requires explicit permission gate and inherited credentials.",
+    "Cost is not independently verified; only the explicit zero-authorized-budget gate and provider usage are recorded."
+  ],
+  "max_tokens": 2048,
+  "model": "openai/gpt-oss-120b",
+  "model_revision": null,
+  "new_successful_tasks": 0,
+  "outputs": {
+    "entities": "graph\\candidates\\groq_semantic_entities.jsonl",
+    "events": "graph\\candidates\\groq_semantic_events.jsonl",
+    "extractions": "graph\\candidates\\groq_semantic_extractions.jsonl",
+    "relationships": "graph\\candidates\\groq_semantic_relationships.jsonl",
+    "task_ledger": "cache\\groq\\task_ledger.jsonl"
+  },
+  "permission_gate_requested": true,
+  "permission_gate_satisfied": true,
+  "promotion_authorized": false,
+  "prompt_version": "groq-oss-semantic-v2",
+  "provider_id": "groq_openai_compatible_oss120b_v2",
+  "provisionally_accepted": 0,
+  "quota_exhausted": false,
+  "quota_reset_at": null,
+  "reasoning_effort": "low",
+  "relationship_candidates": 5,
+  "requested_passages": 3,
+  "review_status": "pending_review_all_model_candidates",
+  "rows": 3,
+  "runtime_seconds": 34.38,
+  "schema_sha256": "c91e0ac63dfb76d0ca59d10f24b1be93de09f6c88f07ae448034bc8ed260cda9",
+  "schema_version": "groq-oss-json-schema-v2",
+  "selected_passages": 3,
+  "status": "partial",
+  "structured_rows": 0,
+  "task_status_counts": {
+    "failed": 3
+  },
+  "valid_empty_rows": 0,
+  "version": "groq-semantic-batch-v2",
+  "zero_cost_confirmation_argument": true,
+  "zero_cost_gate_satisfied": true
+}

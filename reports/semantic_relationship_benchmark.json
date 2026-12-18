@@ -1,0 +1,17 @@
+{
+  "rule_version": "contextual-pair-relationships-v2.2-local-typed",
+  "passages": 58309,
+  "cold_run": {
+    "reprocessed_passages": 58309,
+    "reused_passages": 0,
+    "runtime_seconds": 54.087,
+    "candidate_relationships": 207
+  },
+  "incremental_run": {
+    "reprocessed_passages": 0,
+    "reused_passages": 58309,
+    "runtime_seconds": 22.349,
+    "candidate_relationships": 207
+  },
+  "status": "relationship_cache_reuse_verified"
+}

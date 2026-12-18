@@ -1,0 +1,103 @@
+{
+  "version": "sb-acquisition-followup-v3",
+  "work": "sb",
+  "started_from_checkpoint": {
+    "completed_pages": 2619,
+    "pending_pages": 23586,
+    "passages": 124036
+  },
+  "crawl": {
+    "requested_pages": 100,
+    "processed_pages": 100,
+    "new_navigation_items": 0,
+    "passages_added": 467,
+    "failed_pages": 0,
+    "recovered_in_progress": 1,
+    "recovered_delta": {
+      "records": 22,
+      "passages": 18,
+      "hierarchy": 4,
+      "malformed": 0
+    },
+    "segments": [
+      {
+        "processed_pages": 80,
+        "passages_added": 355,
+        "stopped_at": "queue_persist_interruption",
+        "failed_pages": 0
+      },
+      {
+        "processed_pages": 20,
+        "passages_added": 94,
+        "recovered_in_progress": 1,
+        "recovered_delta": {
+          "records": 22,
+          "passages": 18,
+          "hierarchy": 4,
+          "malformed": 0
+        },
+        "elapsed_seconds": 198.35,
+        "failed_pages": 0
+      }
+    ],
+    "elapsed_seconds_total": null
+  },
+  "ending_checkpoint": {
+    "completed_pages": 2723,
+    "pending_pages": 23502,
+    "passages": 124503,
+    "failed_pages": 0
+  },
+  "discovery": {
+    "selected_new_passages": 467,
+    "delta_records": 565,
+    "new_candidate_records": 0,
+    "evidence_checked": 2197,
+    "evidence_valid": 2197,
+    "idempotent_skips": 565,
+    "matcher": "Aho-Corasick",
+    "candidate_only": true,
+    "merge_status": "merged_candidate_delta"
+  },
+  "registry": {
+    "normalized_candidates": 25843,
+    "accepted_semantic_identities": 116,
+    "review_required": 8878,
+    "evidence_checked": 112095,
+    "evidence_invalid": 0,
+    "duplicate_candidate_ids": 0,
+    "identity_review_groups": 5,
+    "identity_review_mentions": 3864,
+    "promotion_authorized": false
+  },
+  "graph": {
+    "snapshot_id": "build-abd74949fe21e17b",
+    "corpus_sha256": "9bd8c7c2841fe3bdb4f14e6bab45886724867b9a93a6e34d36763beda23d8407",
+    "passages": 124503,
+    "entities": 124673,
+    "mentions": 336267,
+    "accepted_assertions": 253686,
+    "candidate_assertions": 22204,
+    "events": 142,
+    "semantic_relationship_candidates": 370,
+    "semantic_relationship_accepted": 35,
+    "validation_status": "passed",
+    "validation_failures": 0,
+    "candidate_only_semantic_expansion": true
+  },
+  "derived_artifacts": {
+    "coverage": "reports/coverage.json",
+    "export_manifest": "reports/graph_export_manifest.json",
+    "production_checkpoint": "reports/semantic_production_checkpoint.json",
+    "semantic_evaluation": "reports/semantic_evaluation.json",
+    "goals_audit": "reports/goals_compliance_audit.json"
+  },
+  "status": "complete",
+  "notes": [
+    "The first crawl segment persisted 80 pages before a queue-save interruption; the restart-safe queue was JSON-valid and the remaining 20 pages completed without duplication.",
+    "Only the changed SB source delta was discovered and compiled.",
+    "No semantic extraction or automatic promotion was performed.",
+    "SB remains partial because its work-filtered queue is open and strict catalog denominators remain unresolved.",
+    "The semantic evaluation remains provisional and unadjudicated; no precision or recall claim is made."
+  ]
+}

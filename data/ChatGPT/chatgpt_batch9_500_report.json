@@ -1,0 +1,37 @@
+{
+  "passages": 500,
+  "entities": 995,
+  "relationships": 52,
+  "events": 39,
+  "proposals": 500,
+  "distinct_entity_surface_type_pairs": 254,
+  "evidence_checks": 1586,
+  "evidence_failures": 0,
+  "source_hash_failures": 0,
+  "ontology_domain_range_failures": 0,
+  "manifest_source": "tasks(8).jsonl",
+  "ledger_source": "task_ledger(8).jsonl",
+  "previous_manifest_passages_excluded": 1000,
+  "remaining_manifest_passages": 33452,
+  "chapter_counts": {
+    "antya.1": 221,
+    "antya.2": 167,
+    "antya.3": 112
+  },
+  "relationship_counts": {
+    "PARENT_OF": 6,
+    "DESCRIBES_PRACTICE": 19,
+    "INSTRUCTS": 8,
+    "SIBLING_OF": 5,
+    "EXPLAINS_CONCEPT": 11,
+    "MANIFESTATION_OF": 1,
+    "DEVOTEE_OF": 2
+  },
+  "source_characters": 94475,
+  "elapsed_seconds": 319.486,
+  "candidate_only": true,
+  "repository_ingestion_verified": false,
+  "semantic_review_completed": false,
+  "upstream_hints_passages": 1,
+  "scope": "Focused direct readings; no new inference API calls, not exhaustive; exact evidence and schema checks are not semantic adjudication."
+}

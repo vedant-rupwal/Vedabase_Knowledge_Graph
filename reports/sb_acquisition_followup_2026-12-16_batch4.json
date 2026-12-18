@@ -1,0 +1,70 @@
+{
+  "version": "sb-acquisition-followup-v4",
+  "work": "sb",
+  "started_from_checkpoint": {
+    "completed_pages": 2419,
+    "pending_pages": 23806,
+    "passages": 123251
+  },
+  "crawl": {
+    "processed_pages": 100,
+    "new_navigation_items": 0,
+    "passages_added": 462,
+    "failed_pages": 0,
+    "recovered_in_progress": 0,
+    "recovered_delta": {
+      "records": 0,
+      "passages": 0,
+      "hierarchy": 0,
+      "malformed": 0
+    },
+    "elapsed_seconds": 1006.93
+  },
+  "ending_checkpoint": {
+    "completed_pages": 2519,
+    "pending_pages": 23706,
+    "passages": 123713,
+    "failed_pages": 0
+  },
+  "discovery": {
+    "selected_new_passages": 462,
+    "merged_candidate_rows": 604,
+    "new_candidate_identities": 29,
+    "evidence_checked": 2374,
+    "evidence_valid": 2374,
+    "matcher": "Aho-Corasick",
+    "candidate_only": true
+  },
+  "registry": {
+    "normalized_candidates": 25804,
+    "accepted_semantic_identities": 116,
+    "review_required": 8877,
+    "evidence_checked": 111856,
+    "evidence_invalid": 0,
+    "duplicate_candidate_ids": 0,
+    "identity_review_groups": 5,
+    "identity_review_mentions": 3849,
+    "promotion_authorized": false
+  },
+  "graph": {
+    "snapshot_id": "build-45be2ee131acf2ec",
+    "corpus_sha256": "1180dae28bc25cacad9c721c769a85ca24739c7a684621841a8afa7468d0991e",
+    "passages": 123713,
+    "entities": 123883,
+    "mentions": 335314,
+    "accepted_assertions": 252106,
+    "candidate_assertions": 22168,
+    "events": 142,
+    "semantic_relationship_candidates": 369,
+    "semantic_relationship_accepted": 35,
+    "validation_status": "passed",
+    "validation_failures": 0,
+    "candidate_only_semantic_expansion": true
+  },
+  "status": "complete",
+  "notes": [
+    "Only the changed SB source delta was discovered and compiled.",
+    "No semantic extraction or automatic promotion was performed.",
+    "SB and CC remain partial because their work-filtered queues are open and strict catalog denominators remain unresolved."
+  ]
+}

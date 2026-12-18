@@ -1,0 +1,42 @@
+{
+  "appended_recovery_decisions": 0,
+  "approval_materialization": {
+    "approved_unique_triplets": 35,
+    "decision_count_current_snapshot": 74,
+    "deduplicated_supporting_evidence": 38,
+    "invalidated_approvals": 0,
+    "invalidation_reasons": {},
+    "legacy_unbound_approvals": 0
+  },
+  "approved_path": "graph\\review\\accepted_relationships.jsonl",
+  "candidate_snapshot_path": "graph\\candidates\\semantic_relationships.jsonl",
+  "candidate_snapshot_sha256": "3abb8284c4d2dc24f6b7209be40a010d656803332cca27e9cc69735612868243",
+  "classification_counts": {
+    "supported_eligible": 29
+  },
+  "current_candidate_count": 262,
+  "current_review_decision_count": 443,
+  "decision_path": "graph\\review\\relationship_review_decisions.jsonl",
+  "details_path": "graph\\review\\historical_relationship_reconciliation.jsonl",
+  "historical_rows": 29,
+  "historical_rows_currently_published_before": 29,
+  "historical_rows_eligible": 29,
+  "historical_rows_materialized_after": 29,
+  "historical_rows_missing_from_pre_repair_snapshot": 29,
+  "historical_snapshot": "graph\\.previous\\build-447aad71c8f3576b",
+  "historical_snapshot_source": "graph_clean_compare.rollback_path",
+  "limitations": [
+    "Rows remain machine-verified provisional and are not scholarly approval.",
+    "Only current candidates with exact source evidence and current ontology eligibility can be restored.",
+    "Model-generated candidates and upstream relationships are not imported by this reconciliation."
+  ],
+  "pre_repair_published_graph_semantic_edges": 0,
+  "pre_repair_snapshot": "graph\\.previous\\build-4f4f870daadfb9a9",
+  "published_graph_semantic_edges_after_expected": 35,
+  "published_graph_semantic_edges_before": 35,
+  "status": "reconciled_and_materialized",
+  "unrelated_addition_dependency_checks": 29,
+  "unrelated_addition_dependency_unchanged": 29,
+  "unrelated_additions_do_not_remove_valid_approvals": true,
+  "version": "historical-relationship-reconciliation-v1"
+}

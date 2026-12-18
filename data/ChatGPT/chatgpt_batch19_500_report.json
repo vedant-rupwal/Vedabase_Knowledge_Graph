@@ -1,0 +1,62 @@
+{
+  "batch": 19,
+  "passages_completed": 500,
+  "entities": 1077,
+  "relationships": 185,
+  "events": 228,
+  "proposals": 500,
+  "distinct_entity_surface_type_pairs": 413,
+  "exact_evidence_checks": 1990,
+  "failed_evidence_checks": 0,
+  "ontology_failures": 0,
+  "source_hash_failures": 0,
+  "task_metadata_failures": 0,
+  "prior_reading_overlap": 0,
+  "chapter_counts": {
+    "cc:madhya.16": 148,
+    "cc:madhya.17": 231,
+    "sb:4": 121
+  },
+  "book_counts": {
+    "cc": 379,
+    "sb": 121
+  },
+  "predicate_counts": {
+    "INSTRUCTS": 2,
+    "PARENT_OF": 119,
+    "SIBLING_OF": 3,
+    "EXPLAINS_CONCEPT": 14,
+    "DESCRIBES_PRACTICE": 5,
+    "MANIFESTATION_OF": 9,
+    "SPOUSE_OF": 32,
+    "RECEIVES_CURSE": 1
+  },
+  "source_characters": 92732,
+  "elapsed_seconds": 483.589,
+  "passages_per_minute": 62.04,
+  "previous_repository_confirmed": 6712,
+  "previous_batches15_18_pending": 2000,
+  "projected_completed_after_all_imports": 9212,
+  "remaining_in_existing_manifest": 28452,
+  "manifest_file": "tasks(8).jsonl",
+  "ledger_file": "task_ledger(8).jsonl",
+  "ledger_completed_groups_at_export": 2212,
+  "ledger_freshness": "Older than current repository reports; all prior available exports excluded. Revalidate at import.",
+  "upstream_hint_count": 20,
+  "upstream_hypothesis_adjudication_complete": false,
+  "candidate_only": true,
+  "promotion_authorized": false,
+  "repository_ingestion_confirmed": false,
+  "independent_semantic_adjudication": false,
+  "separate_api_requests": 0,
+  "files": {
+    "chatgpt_batch19_500_readings.jsonl": {
+      "sha256": "401efd929baa1d7e382e9066de62de8f061e8037c032c4b136116a041983ac2d",
+      "bytes": 2241889
+    },
+    "chatgpt_batch19_500_manifest.jsonl": {
+      "sha256": "0bf5558938d372c7e351c6b2f65560e40dd848d3a196ee84336b8dafb7bac3b1",
+      "bytes": 861067
+    }
+  }
+}

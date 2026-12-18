@@ -1,0 +1,109 @@
+{
+  "accepted_graph_compilation": {
+    "assertions_checked": 255266,
+    "corpus_sha256": "2660fffae7c85536dcae81082206dd2cfcdbff90036d13dc752f023369b5caa8",
+    "invalid_assertions": 0,
+    "passages_checked": 125292,
+    "snapshot_id": "build-83039ac1ac70c4e8",
+    "status": "passed_published_snapshot",
+    "valid_assertions": 255266
+  },
+  "chatgpt_assignments": {
+    "assignment_ids": [
+      "chatgpt-batch-15",
+      "chatgpt-batch-16",
+      "chatgpt-batch-17",
+      "chatgpt-batch-18",
+      "chatgpt-batch-19",
+      "chatgpt-batch-20",
+      "chatgpt-batch-21",
+      "chatgpt-batch-22",
+      "chatgpt-batch-23",
+      "chatgpt-batch-24",
+      "chatgpt-existing-next500-002",
+      "chatgpt-production-001",
+      "chatgpt-production-002",
+      "chatgpt-production-003",
+      "chatgpt-production-004",
+      "chatgpt-production-005"
+    ],
+    "distinct_passages": 8000,
+    "ledger_rows": 8000,
+    "remote_processing_authorized": false,
+    "source_hash_mismatches": 0
+  },
+  "corpus": {
+    "crawl_checkpoint": {
+      "crawl_persistence": {
+        "persist_interval": 20,
+        "recovered_delta": {
+          "hierarchy": 0,
+          "malformed": 0,
+          "passages": 0,
+          "records": 0
+        },
+        "staging_path": "corpus/.crawl_delta.jsonl",
+        "version": "append-delta-v1"
+      },
+      "last_crawl": "2026-12-17T00:05:53.038169+00:00",
+      "page_count": 2923,
+      "parser_version": "0.1.0",
+      "passage_count": 125292,
+      "queue_stats": {
+        "completed": 2923,
+        "failed": 0,
+        "last_batch_pages": 100,
+        "pending": 23302
+      }
+    },
+    "passages_current": 125292,
+    "queue_stats": {
+      "completed": 2923,
+      "failed": 0,
+      "last_batch_pages": 100,
+      "pending": 23302
+    }
+  },
+  "identity_review": {
+    "candidate_entity_index_size": 9643,
+    "distinct_alias_count": 5,
+    "distinct_passage_count": 2998,
+    "evidence_unvalidated_count": 0,
+    "evidence_validated_count": 3870,
+    "graph_compilation": "not_run",
+    "group_count": 5,
+    "mention_count": 3870,
+    "multi_candidate_group_count": 5,
+    "output": "registry/contextual_identity_review_groups.jsonl",
+    "promotion_authorized": false,
+    "single_candidate_group_count": 0,
+    "source_files": [
+      "graph/review/unresolved_mentions.jsonl",
+      "graph/review/semantic_unresolved_identities.jsonl"
+    ],
+    "status": "complete",
+    "version": "contextual-identity-review-groups-v1"
+  },
+  "milestone": {
+    "current_completed_passage_groups": 6712,
+    "remaining_to_target": 0,
+    "target_distinct_validated_source_readings": 5000
+  },
+  "promotion_authorized": false,
+  "result_ledger": {
+    "rows": 6735,
+    "valid_completed_unique_tasks": 6712
+  },
+  "status": "checkpointed",
+  "task_ledger": {
+    "completed_passage_groups": 6712,
+    "distinct_passage_groups": 54839,
+    "rows": 274195,
+    "status_counts": {
+      "claimed": 228135,
+      "completed": 33560,
+      "retryable": 12500
+    }
+  },
+  "version": "semantic-production-checkpoint-v1"
+}

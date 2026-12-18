@@ -1,0 +1,47 @@
+{
+  "status": "recovery_prepared_not_imported",
+  "ledger_passages": 3200,
+  "ledger_status_counts": {
+    "claimed": 2958,
+    "completed": 206,
+    "retryable": 36
+  },
+  "matching_prior_readings": 1542,
+  "already_completed_prior_readings": 46,
+  "recovery_rows": 1496,
+  "recovery_counts": {
+    "evidence_checks": 4817,
+    "retryable": 36,
+    "entities": 2545,
+    "relationships": 618,
+    "events": 161,
+    "proposals": 1493,
+    "claimed": 1460
+  },
+  "prior_file_counts": {
+    "chatgpt_semantic_batch_50_readings.jsonl": {
+      "completed": 14,
+      "retryable": 36
+    },
+    "chatgpt_semantic_batch_500_readings.jsonl": {
+      "claimed": 500
+    },
+    "chatgpt_batch_1000_partial_370_readings.jsonl": {
+      "claimed": 370
+    },
+    "chatgpt_remaining_622_partial_406_readings.jsonl": {
+      "claimed": 406
+    },
+    "chatgpt_final_216_bg_purport_readings.jsonl": {
+      "claimed": 184,
+      "completed": 32
+    }
+  },
+  "excluded_legacy_readings_metadata_mismatch": 7,
+  "validation_errors": [],
+  "limitations": [
+    "Latest ledger status does not establish that candidate persistence failed; reconcile against local result and candidate artifacts before importing.",
+    "Original result rows are preserved without new extraction; matching hashes and evidence spans do not prove semantic entailment.",
+    "The recovery manifest includes user-supplied source text; retain local-only permissions."
+  ]
+}

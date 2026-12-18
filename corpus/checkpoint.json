@@ -1,0 +1,23 @@
+{
+  "crawl_persistence": {
+    "persist_interval": 20,
+    "recovered_delta": {
+      "hierarchy": 0,
+      "malformed": 0,
+      "passages": 0,
+      "records": 0
+    },
+    "staging_path": "corpus/.crawl_delta.jsonl",
+    "version": "append-delta-v1"
+  },
+  "last_crawl": "2026-12-17T02:14:51.291865+00:00",
+  "page_count": 3003,
+  "parser_version": "0.1.0",
+  "passage_count": 125550,
+  "queue_stats": {
+    "completed": 3003,
+    "failed": 0,
+    "last_batch_pages": 80,
+    "pending": 23222
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "configurations": [
+    {
+      "batch_size": 1,
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low"
+    },
+    {
+      "batch_size": 1,
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "medium"
+    },
+    {
+      "batch_size": 4,
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low"
+    },
+    {
+      "batch_size": 1,
+      "model": "openai/gpt-oss-20b",
+      "reasoning_effort": "low"
+    }
+  ],
+  "development_case_ids": [
+    "synthetic-1",
+    "synthetic-2",
+    "synthetic-3",
+    "synthetic-4"
+  ],
+  "external_transmission": true,
+  "held_out_case_ids": [
+    "synthetic-5",
+    "synthetic-6"
+  ],
+  "limitations": [
+    "The supplied benchmark is owner-reported prior evidence, not independently rerun in this process.",
+    "GPT-OSS-20B has no separate live benchmark result yet.",
+    "A live benchmark is opt-in and synthetic-only; it never sends canonical text."
+  ],
+  "live_requests": 5,
+  "owner_reported_prior_benchmark": {
+    "cases": 6,
+    "correct_outcomes": 5,
+    "emitted_relationships_correct": 3,
+    "expected_relationships": 4,
+    "expected_relationships_discovered": 3,
+    "false_positive_relationships": 0,
+    "missed_case": "Narada spoke to Vyasa, the son of Parashara.",
+    "total_tokens": 2189,
+    "valid_structured_json": 6
+  },
+  "precision": null,
+  "promotion_authorized": false,
+  "recall": null,
+  "results": [
+    {
+      "configuration": {
+        "batch_size": 1,
+        "model": "openai/gpt-oss-120b",
+        "reasoning_effort": "low"
+      },
+      "evidence_valid_relationships": 2,
+      "expected_relationships": 4,
+      "external_transmission": true,
+      "false_positive_relationships": 1,
+      "non_assertive_false_positive_relationships": 1,
+      "relationships_emitted": 2,
+      "status": "complete",
+      "structured_outputs": 4,
+      "tokens_per_correct_relationship": 3814.5,
+      "true_positive_relationships": 2,
+      "usage": {
+        "cache_hits": 0,
+        "input_tokens": 5169,
+        "output_tokens": 2460,
+        "reasoning_tokens": 1033,
+        "request_attempts": 5,
+        "reserved_input_tokens": 88,
+        "reserved_output_tokens": 1600,
+        "run_id": "run:6c4010d44d829a4cab2caa4b",
+        "successful_requests": 4,
+        "total_tokens": 7629
+      },
+      "valid_empty_outputs": 0
+    },
+    {
+      "configuration": {
+        "batch_size": 1,
+        "model": "openai/gpt-oss-120b",
+        "reasoning_effort": "medium"
+      },
+      "evidence_valid_relationships": 0,
+      "expected_relationships": 4,
+      "external_transmission": true,
+      "false_positive_relationships": 0,
+      "non_assertive_false_positive_relationships": 0,
+      "relationships_emitted": 0,
+      "status": "complete",
+      "structured_outputs": 0,
+      "tokens_per_correct_relationship": null,
+      "true_positive_relationships": 0,
+      "usage": {
+        "cache_hits": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_attempts": 0,
+        "reserved_output_tokens": 0,
+        "run_id": "run:fcd891f0edfe908ffc56ab79",
+        "successful_requests": 0,
+        "total_tokens": 0
+      },
+      "valid_empty_outputs": 0
+    },
+    {
+      "configuration": {
+        "batch_size": 4,
+        "model": "openai/gpt-oss-120b",
+        "reasoning_effort": "low"
+      },
+      "evidence_valid_relationships": 2,
+      "expected_relationships": 4,
+      "external_transmission": true,
+      "false_positive_relationships": 1,
+      "non_assertive_false_positive_relationships": 1,
+      "relationships_emitted": 2,
+      "status": "complete",
+      "structured_outputs": 4,
+      "tokens_per_correct_relationship": 0.0,
+      "true_positive_relationships": 2,
+      "usage": {
+        "cache_hits": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_attempts": 0,
+        "reserved_output_tokens": 0,
+        "run_id": "run:c483e51724b4793dd4dd553e",
+        "successful_requests": 0,
+        "total_tokens": 0
+      },
+      "valid_empty_outputs": 0
+    },
+    {
+      "configuration": {
+        "batch_size": 1,
+        "model": "openai/gpt-oss-20b",
+        "reasoning_effort": "low"
+      },
+      "evidence_valid_relationships": 0,
+      "expected_relationships": 4,
+      "external_transmission": true,
+      "false_positive_relationships": 0,
+      "non_assertive_false_positive_relationships": 0,
+      "relationships_emitted": 0,
+      "status": "complete",
+      "structured_outputs": 0,
+      "tokens_per_correct_relationship": null,
+      "true_positive_relationships": 0,
+      "usage": {
+        "cache_hits": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_attempts": 0,
+        "reserved_output_tokens": 0,
+        "run_id": "run:b4b21236354ccba34001e5d1",
+        "successful_requests": 0,
+        "total_tokens": 0
+      },
+      "valid_empty_outputs": 0
+    }
+  ],
+  "status": "live_synthetic_benchmark_complete",
+  "status_detail": {
+    "api_key_length": 56,
+    "api_key_present": true,
+    "base_url": "https://api.groq.com/openai/v1",
+    "checkpoint": {
+      "cache_hit_count": 0,
+      "cost_status": "unverified_zero_authorized_budget",
+      "created_at": "2026-12-15T14:44:12.100564+00:00",
+      "current_run": {
+        "cache_hits": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_attempts": 0,
+        "reserved_output_tokens": 0,
+        "run_id": "run:1607b5b6e2cb2b5253acbc62",
+        "successful_requests": 0,
+        "total_tokens": 0
+      },
+      "daily": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "request_attempts": 0,
+        "reset_at": null,
+        "successful_requests": 0,
+        "total_tokens": 0,
+        "window_start": null
+      },
+      "estimated_cost_usd": 0.0,
+      "input_tokens": 4058,
+      "last_error": null,
+      "last_status": "request_complete",
+      "output_tokens": 1600,
+      "quota_exhausted": false,
+      "quota_reset_at": null,
+      "rate_limit_headers": {},
+      "request_count": 1,
+      "total_tokens": 5658,
+      "updated_at": "2026-12-15T16:53:08.862386+00:00",
+      "version": "groq-quota-checkpoint-v2"
+    },
+    "checkpoint_path": "cache\\groq\\checkpoint.json",
+    "credentials_exposed": false,
+    "external_transmission": false,
+    "max_authorized_inference_usd": 0.0,
+    "max_requests_per_run": 0,
+    "max_tokens_per_run": 0,
+    "model": "openai/gpt-oss-120b",
+    "prompt_version": "groq-oss-semantic-v2",
+    "provider": "groq",
+    "reasoning_effort": "low",
+    "remote_canonical_text_gate": "requires --allow-remote-corpus, GROQ_REMOTE_PROCESSING_AUTHORIZED=true, GROQ_ZERO_COST_CONFIRMED=true and GROQ_MAX_AUTHORIZED_USD=0",
+    "remote_permission_env_present": true,
+    "remote_processing_authorized": true,
+    "request_ledger_path": "cache\\groq\\request_ledger.jsonl",
+    "schema_sha256": "c91e0ac63dfb76d0ca59d10f24b1be93de09f6c88f07ae448034bc8ed260cda9",
+    "schema_version": "groq-oss-json-schema-v2",
+    "sdk_available": true,
+    "sdk_version": "2.36.0",
+    "status": "ready_for_synthetic_only",
+    "task_ledger_path": "cache\\groq\\task_ledger.jsonl",
+    "zero_cost_confirmation_env_present": true,
+    "zero_cost_confirmed": true
+  },
+  "synthetic_cases": 6,
+  "tokens_per_correct_relationship": null,
+  "version": "groq-benchmark-v1",
+  "zero_cost_gate_satisfied": true
+}

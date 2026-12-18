@@ -1,0 +1,32 @@
+{
+  "candidate_registry_sha256": "341c9ed5f38486c030f4224db0454f7d317219baf0c02894440c73d82b8ec392",
+  "conflicting_duplicate_records": 0,
+  "distinct_evidence_span_loss": 0,
+  "duplicate_id_records_differing_only_method": 12,
+  "duplicate_records": 95174,
+  "exact_duplicate_records": 95162,
+  "idempotent_unique_constraint": "sqlite evidence.evidence_id PRIMARY KEY",
+  "input_records": 222446,
+  "normalized_input_records": 190359,
+  "notes": [
+    "The raw evidence ledger remains unchanged for audit.",
+    "Routine promotion validation should read evidence_normalized.jsonl; raw-only evidence remains in evidence_raw_only.jsonl.",
+    "Methods are merged into extraction_methods/method_provenance on one canonical row."
+  ],
+  "outputs": {
+    "evidence_conflicts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence_deduplicated": "3efe5a73a0ada15db810eabd439c4571cfc65c5c401ada2db5a657fee8b57701",
+    "evidence_normalized": "3dcebddfeec39a823edf941d05b60c0b93fdd368c5ee646c8745c823626d0bbb",
+    "evidence_raw_only": "71813c13857fd43821e6a8a9321d27ade59913abc12b1afada3dc020332a6a4e"
+  },
+  "raw_only_input_records": 32087,
+  "runtime_seconds": 52.151,
+  "source_evidence_sha256": "f868cf5ddd9c6d057c9f48e82229a0918be768a7aa6af03b476496516ccee0b1",
+  "source_path": "registry\\evidence.jsonl",
+  "sqlite_path": "cache\\evidence_dedup.sqlite3",
+  "status": "evidence_deduplication_complete",
+  "unique_evidence_ids": 127272,
+  "unique_normalized_evidence_ids": 95185,
+  "unique_raw_only_evidence_ids": 32087,
+  "version": "evidence-dedup-v1-sqlite"
+}

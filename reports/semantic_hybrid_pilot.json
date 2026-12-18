@@ -1,0 +1,24 @@
+{
+  "deterministic_candidate_assertions": 193,
+  "deterministic_report": "reports\\semantic_pilot.json",
+  "external_transmission": false,
+  "groq_entity_candidates": 0,
+  "groq_relationship_candidates": 0,
+  "groq_report": "reports/groq_semantic_batch.json",
+  "groq_structured_outputs": 0,
+  "hybrid_provisionally_accepted": 0,
+  "local_model_report_preserved": "reports\\local_model_semantic_pilot.json",
+  "pilot_size": 100,
+  "remote_configuration": {
+    "allow_remote_corpus": false,
+    "batch_size": 1,
+    "max_tokens": 1600,
+    "model": null,
+    "processing_limit": 2,
+    "reasoning_effort": null,
+    "zero_cost_confirmed_argument": null
+  },
+  "review_boundary": "Hybrid output combines deterministic and Groq candidate layers; no model row is added to graph/assertions.jsonl.",
+  "status": "hybrid_deterministic_complete_groq_blocked",
+  "version": "semantic-hybrid-groq-v1"
+}

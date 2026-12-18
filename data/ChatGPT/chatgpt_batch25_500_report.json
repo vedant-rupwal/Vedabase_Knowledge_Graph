@@ -1,0 +1,87 @@
+{
+  "batch": 25,
+  "passages": 500,
+  "source_range": [
+    "SB 7.5.4",
+    "SB 7.15.79"
+  ],
+  "by_chapter": {
+    "SB 7.5": 50,
+    "SB 7.6": 23,
+    "SB 7.7": 51,
+    "SB 7.8": 50,
+    "SB 7.9": 55,
+    "SB 7.10": 65,
+    "SB 7.11": 27,
+    "SB 7.12": 27,
+    "SB 7.13": 44,
+    "SB 7.14": 34,
+    "SB 7.15": 74
+  },
+  "source_characters": 169826,
+  "elapsed_seconds": 597.738,
+  "passages_per_minute": 50.19,
+  "entity_occurrences": 1047,
+  "relationships": 156,
+  "events": 76,
+  "proposals": 500,
+  "distinct_entity_surface_type_pairs": 403,
+  "predicate_counts": {
+    "PARENT_OF": 26,
+    "EXPLAINS_CONCEPT": 65,
+    "TEACHER_OF": 9,
+    "DESCRIBES_PRACTICE": 45,
+    "DEVOTEE_OF": 7,
+    "INSTRUCTS": 2,
+    "MANIFESTATION_OF": 2
+  },
+  "entity_type_counts": {
+    "Personality": 375,
+    "Place": 55,
+    "PhilosophicalConcept": 142,
+    "DivineManifestation": 169,
+    "SpiritualPractice": 95,
+    "Lineage": 36,
+    "Term": 154,
+    "Work": 13,
+    "SacredObject": 8
+  },
+  "proposal_modality_counts": {
+    "question": 19,
+    "reported_instruction": 104,
+    "reported_opinion": 20,
+    "reported_assertion": 260,
+    "reported_experience": 10,
+    "reported_intention": 6,
+    "hypothetical": 1,
+    "predicted": 7,
+    "prayer": 70,
+    "allegorical": 3
+  },
+  "exact_evidence_checks": 1779,
+  "validation_failures": 0,
+  "prior_export_overlap": 0,
+  "manifest_remaining": 25452,
+  "upstream_hints": 7,
+  "tasks_with_upstream_hints": 6,
+  "candidate_only": true,
+  "repository_import_confirmed": false,
+  "independent_semantic_review": false,
+  "source_ledger": "task_ledger(8).jsonl (historical; latest live repository ledger unavailable)",
+  "selection_note": "Next 500 numeric SB translations from existing source-inclusive manifest; excluded prior exports and completed ledger objectives. All five objective IDs per passage matched source and version metadata in historical ledger.",
+  "pre_export_corrections": [
+    "SB 7.6.4: removed 1 weaker relationship candidate(s); retained source interpretation.",
+    "SB 7.7.40: removed 1 weaker relationship candidate(s); retained source interpretation.",
+    "SB 7.7.49: removed 1 weaker relationship candidate(s); retained source interpretation.",
+    "SB 7.10.24: removed 1 weaker relationship candidate(s); retained source interpretation.",
+    "SB 7.12.25: removed 1 weaker relationship candidate(s); retained source interpretation.",
+    "SB 7.13.46: removed 1 weaker relationship candidate(s); retained source interpretation.",
+    "SB 7.9.9: corrected contextual endpoint typing of devotional service.",
+    "SB 7.12.1: corrected contextual endpoint typing of brahmacārī."
+  ],
+  "review_note": "Direct source reading with exact evidence and ontology types checked; no independent entailment review. Social and gendered prescriptions, allegory, cosmology, prayers and reincarnation narratives remain attributed. Upstream hint adjudication and canonical identity resolution are outstanding. No separate API requests.",
+  "file_sha256": {
+    "chatgpt_batch25_500_readings.jsonl": "74233f942f425cbf635eea27f18e9a0fc156c64b15c5a7b8c72de4dfb4392046",
+    "chatgpt_batch25_500_manifest.jsonl": "a2a65e50ade756428aebe9bdc85828b0a17e29575f364f9578b2b20fe5f08f42"
+  }
+}

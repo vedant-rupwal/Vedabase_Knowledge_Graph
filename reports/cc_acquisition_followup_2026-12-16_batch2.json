@@ -1,0 +1,38 @@
+{
+  "version": "cc-acquisition-followup-v1",
+  "work": "cc",
+  "started_from_checkpoint": {
+    "completed_pages": 1919,
+    "pending_pages": 23113,
+    "passages": 120156
+  },
+  "crawl": {
+    "processed_pages": 100,
+    "new_navigation_items": 0,
+    "passages_added": 307,
+    "failed_pages": 0,
+    "recovered_in_progress": 0,
+    "recovered_delta": {
+      "records": 0,
+      "passages": 0,
+      "hierarchy": 0,
+      "malformed": 0
+    },
+    "elapsed_seconds": 1017.58
+  },
+  "ending_checkpoint": {
+    "completed_pages": 2019,
+    "pending_pages": 23013,
+    "passages": 120463,
+    "failed_pages": 0
+  },
+  "graph_compilation": "deferred_until_source_delta_processing",
+  "assignment_preparation": {
+    "batches": "15-24",
+    "passages_prepared": 5000,
+    "new_sb_cc_passages_selected": 307,
+    "source_hash_mismatches": 0,
+    "promotion_authorized": false
+  },
+  "status": "complete_acquisition_checkpoint"
+}

@@ -1,0 +1,27 @@
+{
+  "cases": 8,
+  "comparison": {
+    "groq_owner_reported": {
+      "cases": 6,
+      "correct_outcomes": 5,
+      "expected_relationships": 4,
+      "expected_relationships_discovered": 3,
+      "false_positive_relationships": 0,
+      "total_tokens": 2189,
+      "valid_structured_json": 6
+    }
+  },
+  "external_transmission": false,
+  "latency_seconds": null,
+  "model": "Qwen/Qwen2.5-3B-Instruct-GGUF:qwen2.5-3b-instruct-q4_k_m.gguf",
+  "peak_memory_mb": null,
+  "precision": null,
+  "promotion_authorized": false,
+  "reason": "HF_SPACE_URL and HF_SPACE_API_KEY are required",
+  "recall": null,
+  "results": [],
+  "status": "blocked_space_not_configured",
+  "structured_output_success_rate": null,
+  "tokens_per_second": null,
+  "version": "hf-space-benchmark-v1"
+}

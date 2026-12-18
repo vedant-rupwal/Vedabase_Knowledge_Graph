@@ -1,0 +1,28 @@
+{
+  "accepted_graph_modified": false,
+  "candidate_only_boundary": true,
+  "candidate_paths": {
+    "entities": "graph\\candidates\\portable_cloud_entities.jsonl",
+    "events": "graph\\candidates\\portable_cloud_events.jsonl",
+    "relationships": "graph\\candidates\\portable_cloud_relationships.jsonl"
+  },
+  "compiled_manifest_counts": {
+    "entities": 0,
+    "events": 0,
+    "relationships": 0
+  },
+  "compiler": "pipeline.build / pipeline.build-incremental",
+  "counts_bound_to_manifest": true,
+  "imported_candidate_counts": {
+    "entities": 0,
+    "events": 0,
+    "relationships": 0
+  },
+  "limitations": [
+    "No portable worker result rows are present in this local snapshot.",
+    "This report does not promote or infer relationships from an empty exchange queue."
+  ],
+  "model_generated_rows_require_review": true,
+  "status": "ready_no_imported_rows",
+  "version": "portable-worker-compiler-integration-v1"
+}

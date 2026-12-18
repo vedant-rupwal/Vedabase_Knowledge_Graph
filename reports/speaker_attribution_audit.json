@@ -1,0 +1,21 @@
+{
+  "accepted_assertions": 172,
+  "candidate_assertions": 328,
+  "review_status": "named_formulas_deterministic; ambiguous_titles_pending_review",
+  "rules": [
+    "Only translation and synonyms sections are eligible.",
+    "Speaker formula must occur in the leading 96 characters outside nested quotation.",
+    "Purport authorship and quoted/reporting prose are excluded.",
+    "Supreme Personality of Godhead and The Lord remain unresolved titles unless an explicit named speaker formula resolves them."
+  ],
+  "stats": {
+    "accepted": 172,
+    "ambiguous_divine_title": 328,
+    "candidate": 328,
+    "examined": 505,
+    "rejected_negated_or_reported": 0,
+    "rejected_position": 5,
+    "rejected_section": 94398
+  },
+  "version": "speaker-formula-v2-leading-explicit-context"
+}

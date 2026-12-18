@@ -1,0 +1,46 @@
+{
+  "version": "chatgpt-batches-15-24-package-v1",
+  "status": "prepared_no_readings",
+  "batch_range": {
+    "first": 15,
+    "last": 24,
+    "batch_size": 500,
+    "total_passages": 5000
+  },
+  "baseline_valid_completed_readings": 6712,
+  "expected_cumulative_after_import": 11712,
+  "manifests": [
+    "data/ChatGPT/chatgpt_batch15_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch16_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch17_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch18_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch19_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch20_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch21_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch22_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch23_500_manifest.jsonl",
+    "data/ChatGPT/chatgpt_batch24_500_manifest.jsonl"
+  ],
+  "expected_readings_paths": [
+    "data/ChatGPT/chatgpt_batch15_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch16_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch17_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch18_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch19_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch20_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch21_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch22_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch23_500_readings.jsonl",
+    "data/ChatGPT/chatgpt_batch24_500_readings.jsonl"
+  ],
+  "readings_created": false,
+  "source_text_transmitted": false,
+  "remote_processing_authorized": false,
+  "automatic_promotion": false,
+  "import_contract": {
+    "batch_subsizes": [200, 200, 100],
+    "evidence_validation_before_persistence": true,
+    "task_close_after_candidate_persistence": true,
+    "candidate_only_until_review": true
+  }
+}

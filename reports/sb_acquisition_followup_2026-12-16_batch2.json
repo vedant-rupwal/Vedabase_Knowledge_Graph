@@ -1,0 +1,70 @@
+{
+  "version": "sb-acquisition-followup-v2",
+  "work": "sb",
+  "started_from_checkpoint": {
+    "completed_pages": 2019,
+    "pending_pages": 23013,
+    "passages": 120463
+  },
+  "crawl": {
+    "processed_pages": 100,
+    "new_navigation_items": 1193,
+    "passages_added": 1681,
+    "failed_pages": 0,
+    "recovered_in_progress": 0,
+    "recovered_delta": {
+      "records": 0,
+      "passages": 0,
+      "hierarchy": 0,
+      "malformed": 0
+    },
+    "elapsed_seconds": 1005.87
+  },
+  "ending_checkpoint": {
+    "completed_pages": 2119,
+    "pending_pages": 24106,
+    "passages": 122144,
+    "failed_pages": 0
+  },
+  "discovery": {
+    "selected_new_passages": 1681,
+    "merged_candidate_rows": 970,
+    "new_candidate_identities": 35,
+    "evidence_checked": 4068,
+    "evidence_valid": 4068,
+    "matcher": "Aho-Corasick",
+    "candidate_only": true
+  },
+  "registry": {
+    "normalized_candidates": 25664,
+    "accepted_semantic_identities": 116,
+    "review_required": 8877,
+    "evidence_checked": 111212,
+    "evidence_invalid": 0,
+    "duplicate_candidate_ids": 0,
+    "identity_review_groups": 5,
+    "identity_review_mentions": 3791,
+    "promotion_authorized": false
+  },
+  "graph": {
+    "snapshot_id": "build-62e9d007751e93f9",
+    "corpus_sha256": "cd76613a4f14a61c4fbcd5835b265e6c0b6adb6b32d308b673163122e07b58c3",
+    "passages": 122144,
+    "entities": 122314,
+    "mentions": 332983,
+    "accepted_assertions": 248967,
+    "candidate_assertions": 22051,
+    "events": 142,
+    "semantic_relationship_candidates": 364,
+    "semantic_relationship_accepted": 35,
+    "validation_status": "passed",
+    "validation_failures": 0,
+    "candidate_only_semantic_expansion": true
+  },
+  "status": "complete",
+  "notes": [
+    "Only the changed SB source delta was discovered and compiled.",
+    "No semantic extraction or automatic promotion was performed.",
+    "SB remains partial because navigation discovery expanded the queue; CC remains open and strict catalog denominators remain unresolved."
+  ]
+}

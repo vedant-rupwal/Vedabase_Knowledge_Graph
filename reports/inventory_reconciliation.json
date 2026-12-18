@@ -1,0 +1,370 @@
+{
+  "chroma_available_books": [
+    "bbd",
+    "bg",
+    "bhakti",
+    "iso",
+    "josd",
+    "nod",
+    "noi",
+    "owk",
+    "poy",
+    "pqpa",
+    "rv",
+    "sb",
+    "sc",
+    "ssr",
+    "tlc",
+    "tlk",
+    "tqk"
+  ],
+  "completion_policy": "queue closure and source evidence are required; a nonzero passage count is not proof of completeness",
+  "corpus_passages": 125292,
+  "coverage_status_counts": {
+    "complete_candidate": 25,
+    "partial": 2
+  },
+  "hierarchy_pages": 2923,
+  "inventory": "inventory.json",
+  "outcomes": [
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 681,
+      "passages": 6782,
+      "queue": {
+        "completed": 681
+      },
+      "slug": "bg",
+      "status": "imported",
+      "work_id": "work:vedabase:bg"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "partial",
+      "navigation_pages": 825,
+      "passages": 60596,
+      "queue": {
+        "completed": 825,
+        "pending": 12530
+      },
+      "slug": "sb",
+      "status": "pending",
+      "work_id": "work:vedabase:sb"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "partial",
+      "navigation_pages": 657,
+      "passages": 13468,
+      "queue": {
+        "completed": 657,
+        "pending": 10772
+      },
+      "slug": "cc",
+      "status": "pending",
+      "work_id": "work:vedabase:cc"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 13,
+      "passages": 316,
+      "queue": {
+        "completed": 13
+      },
+      "slug": "noi",
+      "status": "imported",
+      "work_id": "work:vedabase:noi"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 96,
+      "passages": 2095,
+      "queue": {
+        "completed": 96
+      },
+      "slug": "kb",
+      "status": "imported",
+      "work_id": "work:vedabase:kb"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 56,
+      "passages": 3343,
+      "queue": {
+        "completed": 56
+      },
+      "slug": "nod",
+      "status": "imported",
+      "work_id": "work:vedabase:nod"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 21,
+      "passages": 375,
+      "queue": {
+        "completed": 21
+      },
+      "slug": "iso",
+      "status": "imported",
+      "work_id": "work:vedabase:iso"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 13,
+      "passages": 3538,
+      "queue": {
+        "completed": 13
+      },
+      "slug": "ssr",
+      "status": "imported",
+      "work_id": "work:vedabase:ssr"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 6,
+      "passages": 339,
+      "queue": {
+        "completed": 6
+      },
+      "slug": "bbd",
+      "status": "imported",
+      "work_id": "work:vedabase:bbd"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 10,
+      "passages": 98,
+      "queue": {
+        "completed": 10
+      },
+      "slug": "bhakti",
+      "status": "imported",
+      "work_id": "work:vedabase:bhakti"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 65,
+      "passages": 322,
+      "queue": {
+        "completed": 65
+      },
+      "slug": "bs",
+      "status": "imported",
+      "work_id": "work:vedabase:bs"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 15,
+      "passages": 324,
+      "queue": {
+        "completed": 15
+      },
+      "slug": "cat",
+      "status": "imported",
+      "work_id": "work:vedabase:cat"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 9,
+      "passages": 2763,
+      "queue": {
+        "completed": 9
+      },
+      "slug": "josd",
+      "status": "imported",
+      "work_id": "work:vedabase:josd"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 6,
+      "passages": 440,
+      "queue": {
+        "completed": 6
+      },
+      "slug": "owk",
+      "status": "imported",
+      "work_id": "work:vedabase:owk"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 12,
+      "passages": 539,
+      "queue": {
+        "completed": 12
+      },
+      "slug": "pop",
+      "status": "imported",
+      "work_id": "work:vedabase:pop"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 9,
+      "passages": 275,
+      "queue": {
+        "completed": 9
+      },
+      "slug": "poy",
+      "status": "imported",
+      "work_id": "work:vedabase:poy"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 13,
+      "passages": 1317,
+      "queue": {
+        "completed": 13
+      },
+      "slug": "pqpa",
+      "status": "imported",
+      "work_id": "work:vedabase:pqpa"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 9,
+      "passages": 618,
+      "queue": {
+        "completed": 9
+      },
+      "slug": "rv",
+      "status": "imported",
+      "work_id": "work:vedabase:rv"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 24,
+      "passages": 1376,
+      "queue": {
+        "completed": 24
+      },
+      "slug": "sc",
+      "status": "imported",
+      "work_id": "work:vedabase:sc"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 39,
+      "passages": 2106,
+      "queue": {
+        "completed": 39
+      },
+      "slug": "tlc",
+      "status": "imported",
+      "work_id": "work:vedabase:tlc"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 20,
+      "passages": 1808,
+      "queue": {
+        "completed": 20
+      },
+      "slug": "tlk",
+      "status": "imported",
+      "work_id": "work:vedabase:tlk"
+    },
+    {
+      "chroma_available": true,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 28,
+      "passages": 1486,
+      "queue": {
+        "completed": 28
+      },
+      "slug": "tqk",
+      "status": "imported",
+      "work_id": "work:vedabase:tqk"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 50,
+      "passages": 213,
+      "queue": {
+        "completed": 50
+      },
+      "slug": "lob",
+      "status": "imported",
+      "work_id": "work:vedabase:lob"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 15,
+      "passages": 668,
+      "queue": {
+        "completed": 15
+      },
+      "slug": "cabh",
+      "status": "imported",
+      "work_id": "work:vedabase:cabh"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 87,
+      "passages": 12080,
+      "queue": {
+        "completed": 87
+      },
+      "slug": "spl",
+      "status": "imported",
+      "work_id": "work:vedabase:spl"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 51,
+      "passages": 2689,
+      "queue": {
+        "completed": 51
+      },
+      "slug": "rkd",
+      "status": "imported",
+      "work_id": "work:vedabase:rkd"
+    },
+    {
+      "chroma_available": false,
+      "coverage_status": "complete_candidate",
+      "navigation_pages": 93,
+      "passages": 5318,
+      "queue": {
+        "completed": 93
+      },
+      "slug": "mbk",
+      "status": "imported",
+      "work_id": "work:vedabase:mbk"
+    }
+  ],
+  "queue_stats": {
+    "completed": 2923,
+    "failed": 0,
+    "last_batch_pages": 100,
+    "pending": 23302
+  },
+  "status": "reconciled",
+  "status_counts": {
+    "imported": 25,
+    "pending": 2
+  },
+  "version": "inventory-reconciliation-v1",
+  "works": 27
+}

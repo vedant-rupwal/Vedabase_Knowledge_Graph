@@ -1,0 +1,68 @@
+{
+  "status": "500_focused_readings_complete_pending_repository_import",
+  "source": "Earlier uploaded Chroma SQLite database (read-only); exact passage IDs and SHA-256 hashes from latest ledger",
+  "input_manifest_passages": 1,
+  "input_manifest_pending_passages": 0,
+  "ledger_distinct_passages": 3664,
+  "ledger_completed_passages": 226,
+  "ledger_claimed_passages": 3438,
+  "claimed_passages_with_prior_readings": 1486,
+  "claimed_passages_without_prior_readings": 1952,
+  "recoverable_exact_source_matches": 1303,
+  "new_readings": 500,
+  "recoverable_remaining_after_this_batch": 803,
+  "selected_passage_ids_sha256": "68371e911ff1ffeb12e3a170b7cd16592f63499818cea68ad37e9f8eb5f5bc3b",
+  "overlap_prior_readings": 0,
+  "source_hash_mismatches": 0,
+  "ontology_fingerprint_matches": 500,
+  "counts": {
+    "entities": 963,
+    "evidence_checks": 1689,
+    "relationships": 145,
+    "events": 78,
+    "proposals": 503,
+    "domain_range_checks": 145
+  },
+  "by_book": {
+    "bg": {
+      "passages": 124,
+      "entities": 237,
+      "relationships": 37,
+      "events": 8,
+      "proposals": 124
+    },
+    "sb": {
+      "passages": 376,
+      "entities": 726,
+      "relationships": 108,
+      "events": 70,
+      "proposals": 379
+    }
+  },
+  "predicate_counts": {
+    "PARENT_OF": 16,
+    "EXPLAINS_CONCEPT": 50,
+    "DESCRIBES_PRACTICE": 65,
+    "INSTRUCTS": 6,
+    "SPOUSE_OF": 3,
+    "DEVOTEE_OF": 2,
+    "SIBLING_OF": 1,
+    "MANIFESTATION_OF": 2
+  },
+  "direct_entity_relationships": 30,
+  "unique_entity_surface_type_pairs": 395,
+  "elapsed_seconds_observed": 412.755,
+  "passages_per_minute": 72.68,
+  "timing_scope": "From initial Python file inspection through semantic annotation and output checks/writes; excludes local ingestion and review.",
+  "readings_sha256": "9f5e41cde6598d1553590d32423ab2c1197a8da925507e6af39278b7877f999b",
+  "manifest_sha256": "a6c0f397cb56e0f6652ce82bea30c6b1f9fb5fbf5deda7e1846a5b56880036fa",
+  "limitations": [
+    "Original uploaded manifest contains only a completed passage. Reconstructed batch uses open_world_passage_extraction tasks already claimed in ledger, from multiple claim runs.",
+    "Original CC source text, original upstream hints, and complete chapter context not recovered for this batch; no CC passages processed.",
+    "No upstream relationship hypothesis objective marked reviewed; no automatic promotion; no repository changes.",
+    "Focused source reading, not exhaustive extraction or independent semantic accuracy evaluation. Most contextual propositions use the complete short verse because their scope is the verse. Direct entity relationships carry explicit supporting clauses.",
+    "Repository importer and full candidate materializer not executed; confirm compatibility and objective completion independently."
+  ],
+  "provider": "ChatGPT GPT-6.2",
+  "separate_api_requests": 0
+}

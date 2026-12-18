@@ -1,0 +1,42 @@
+{
+  "version": "hf-space-eligibility-v1",
+  "account": "vedantrupwal",
+  "authenticated": true,
+  "is_pro": false,
+  "can_pay_field_returned": false,
+  "requested_space": "vedantrupwal/vedabase-kg-inference",
+  "requested_sdk": "docker",
+  "requested_hardware": "cpu-basic",
+  "requested_visibility": "private",
+  "maximum_authorized_expenditure_usd": 0.0,
+  "hardware_listing": {
+    "cpu_basic": "2 vCPU / 16 GB RAM / no hourly charge"
+  },
+  "eligibility": "blocked",
+  "reason": "Hugging Face states that new Docker or Gradio Spaces running on compute require a paid plan; this account reports isPro=false.",
+  "existing_space_inspected": "vedantrupwal/Ask-The-Pandit",
+  "existing_space_runtime": {
+    "stage": "RUNNING",
+    "hardware": "cpu-basic",
+    "sdk": "docker",
+    "sha_before": "2c730f307bd28950c7fadc49134c408925ce4afa",
+    "sha_after": "2c730f307bd28950c7fadc49134c408925ce4afa",
+    "current_application_preserved": true
+  },
+  "deployment_attempted": true,
+  "deployment_attempt": {
+    "operation": "duplicate_existing_space_to_requested_private_space",
+    "source": "vedantrupwal/Ask-The-Pandit",
+    "target": "vedantrupwal/vedabase-kg-inference",
+    "hardware": "cpu-basic",
+    "result": "403_forbidden",
+    "request_id_recorded": true,
+    "subscription_or_payment_action": false
+  },
+  "deployment_target_modified": false,
+  "canonical_corpus_uploaded": false,
+  "canonical_text_transmitted": false,
+  "official_instructions": "https://huggingface.co/new-space/agents.md",
+  "official_spaces_docs": "https://huggingface.co/docs/hub/en/spaces-overview",
+  "status": "local_artifacts_ready_remote_deployment_blocked"
+}

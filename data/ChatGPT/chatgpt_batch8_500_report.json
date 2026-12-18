@@ -1,0 +1,41 @@
+{
+  "manifest_passages": 34952,
+  "ledger_groups": 45164,
+  "ledger_completed_groups": 2212,
+  "manifest_prior_extraction_overlap": 500,
+  "selected_passages": 500,
+  "remaining_unextracted_in_manifest": 33952,
+  "counts": {
+    "entities": 996,
+    "relationships": 44,
+    "events": 35,
+    "proposals": 500
+  },
+  "predicates": {
+    "DESCRIBES_PRACTICE": 17,
+    "PARENT_OF": 3,
+    "INSTRUCTS": 9,
+    "SPOUSE_OF": 1,
+    "EXPLAINS_CONCEPT": 12,
+    "DEVOTEE_OF": 2
+  },
+  "chapters": {
+    "cc:antya.11": 36,
+    "cc:antya.12": 154,
+    "cc:antya.13": 138,
+    "cc:antya.14": 122,
+    "cc:antya.15": 50
+  },
+  "distinct_entity_surface_type_pairs": 192,
+  "exact_evidence_checks": 1575,
+  "evidence_failures": 0,
+  "manifest_hash_or_link_failures": 0,
+  "source_characters": 82122,
+  "passages_with_upstream_hints": 2,
+  "elapsed_seconds": 267.13,
+  "candidate_only": true,
+  "repository_import_performed": false,
+  "independent_semantic_review_performed": false,
+  "upstream_hypothesis_review_completed": false,
+  "notes": "Focused source readings; exact spans and relationship domain/range checks are structural, not qualified semantic review. No separate API used. Previously extracted overlaps were skipped; original source and task metadata preserved."
+}

@@ -1,0 +1,51 @@
+{
+  "batch": 12,
+  "processed": 500,
+  "counts": {
+    "entities": 820,
+    "relationships": 51,
+    "events": 28,
+    "proposals": 500
+  },
+  "distinct_entity_surface_type_pairs": 170,
+  "predicate_counts": {
+    "DESCRIBES_PRACTICE": 22,
+    "DEVOTEE_OF": 5,
+    "DISCIPLE_OF": 1,
+    "TEACHER_OF": 1,
+    "RECEIVES_BOON": 1,
+    "EXPLAINS_CONCEPT": 9,
+    "INSTRUCTS": 6,
+    "PARENT_OF": 4,
+    "SIBLING_OF": 2
+  },
+  "chapter_counts": {
+    "antya.7": 47,
+    "antya.8": 100,
+    "antya.9": 153,
+    "antya.15": 49,
+    "antya.16": 149,
+    "antya.17": 2
+  },
+  "source_characters": 90029,
+  "exact_evidence_checks": 1399,
+  "exact_evidence_failures": 0,
+  "selected_source_hash_failures": 0,
+  "selected_task_metadata_failures": 0,
+  "relationship_domain_range_failures": 0,
+  "overlap_with_prior_readings": 0,
+  "source_manifest": "tasks(8).jsonl",
+  "ledger_snapshot": "task_ledger(8).jsonl",
+  "repository_completed_at_snapshot": 2212,
+  "remaining_manifest_after_batch": 31952,
+  "elapsed_seconds_from_selection_script_creation": 295.835,
+  "timing_scope": "Wall-clock interval from creation of selection script through annotation and export; excludes earlier setup and repository ingestion.",
+  "provider": "ChatGPT in-session extraction",
+  "separate_api_requests": 0,
+  "independent_semantic_review": false,
+  "repository_import_performed": false,
+  "upstream_hint_passages": 0,
+  "notes": "Focused source readings; not exhaustive. Exact-span and type validation do not establish entailment or canonical identity. All candidates pending review.",
+  "readings_sha256": "a00b3f7030a103e5a33b50ad4f94f033fcb08dfacd710e6eb8f5b3853884cca3",
+  "manifest_sha256": "e465a2ea0685137963b04697d93e0ad185e65f65ecc5e798b0b5daecce132e77"
+}

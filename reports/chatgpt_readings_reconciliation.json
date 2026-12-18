@@ -1,0 +1,104 @@
+{
+  "already_valid_completed": 6049,
+  "duplicate_rows_across_historical_bundles": 1496,
+  "eligible_missing_import": 0,
+  "file_stats": [
+    {
+      "file": "data/ChatGPT/chatgpt_batch10_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch11_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch12_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch14_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch6_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch7_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch8_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch9_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_batch_1000_partial_370_readings.jsonl",
+      "rows": 370,
+      "unique_task_ids": 370
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_claimed_batch_readings.jsonl",
+      "rows": 7,
+      "unique_task_ids": 7
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_final_216_bg_purport_readings.jsonl",
+      "rows": 216,
+      "unique_task_ids": 216
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_next_500_recovered_source_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_recovery_readings_1496.jsonl",
+      "rows": 1496,
+      "unique_task_ids": 1496
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_remaining_622_partial_406_readings.jsonl",
+      "rows": 406,
+      "unique_task_ids": 406
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_semantic_batch_500_readings.jsonl",
+      "rows": 500,
+      "unique_task_ids": 500
+    },
+    {
+      "file": "data/ChatGPT/chatgpt_semantic_batch_50_readings.jsonl",
+      "rows": 50,
+      "unique_task_ids": 50
+    }
+  ],
+  "graph_compilation": "not_run",
+  "import_action": "none_pending",
+  "limitations": [
+    "Historical duplicate bundles were not re-imported.",
+    "New assignments are prepared separately and have no readings yet."
+  ],
+  "missing_passage_ids": [],
+  "pending_task_ids": [],
+  "read_only": true,
+  "result_ledger_rows": 6235,
+  "result_ledger_valid_unique_tasks": 6212,
+  "runtime_seconds": 5.056,
+  "source_hash_mismatches": [],
+  "staged_rows_total": 7545,
+  "staged_unique_task_ids": 6049,
+  "status": "complete",
+  "version": "chatgpt-readings-reconciliation-v1"
+}

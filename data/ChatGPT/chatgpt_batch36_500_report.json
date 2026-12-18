@@ -1,0 +1,78 @@
+{
+  "batch": 36,
+  "passages": 500,
+  "source_range": [
+    "SB 10.85.22",
+    "SB 11.6.39"
+  ],
+  "by_chapter": {
+    "SB 10.85": 32,
+    "SB 10.86": 56,
+    "SB 10.87": 49,
+    "SB 10.88": 36,
+    "SB 10.89": 52,
+    "SB 10.90": 42,
+    "SB 11.1": 20,
+    "SB 11.2": 54,
+    "SB 11.3": 52,
+    "SB 11.4": 23,
+    "SB 11.5": 49,
+    "SB 11.6": 35
+  },
+  "source_characters": 150410,
+  "elapsed_seconds": 556.71,
+  "elapsed_scope": "Elapsed since local passage selection; file restoration and selection preparation excluded.",
+  "passages_per_minute": 53.89,
+  "entity_occurrences": 1659,
+  "relationships": 285,
+  "events": 151,
+  "proposals": 500,
+  "distinct_entity_surface_type_pairs": 787,
+  "predicate_counts": {
+    "EXPLAINS_CONCEPT": 113,
+    "DESCRIBES_PRACTICE": 136,
+    "SPOUSE_OF": 2,
+    "DEVOTEE_OF": 8,
+    "CHILD_OF": 16,
+    "MANIFESTATION_OF": 10
+  },
+  "entity_type_counts": {
+    "DivineManifestation": 429,
+    "Place": 86,
+    "Lineage": 91,
+    "PhilosophicalConcept": 373,
+    "Personality": 330,
+    "Term": 120,
+    "SpiritualPractice": 173,
+    "SacredObject": 26,
+    "Work": 31
+  },
+  "proposal_modality_counts": {
+    "reported_assertion": 300,
+    "allegorical": 23,
+    "prayer": 65,
+    "predicted": 9,
+    "reported_opinion": 29,
+    "question": 26,
+    "reported_instruction": 35,
+    "conditional": 13
+  },
+  "exact_evidence_checks": 2595,
+  "validation_failures": 0,
+  "prior_export_overlap": 0,
+  "prior_export_unique_passages_checked": 17049,
+  "manifest_remaining": 19952,
+  "linked_task_ids_verified": 2500,
+  "upstream_hints": 27,
+  "tasks_with_upstream_hints": 19,
+  "candidate_only": true,
+  "repository_import_confirmed": false,
+  "independent_semantic_review": false,
+  "source_ledger": "task_ledger(8).jsonl (historical; current repository ledger unavailable)",
+  "selection_note": "Next 500 numeric SB translations; 38 earlier reading exports and completed historical ledger objectives excluded. All five linked task IDs matched identity and source/version metadata at selection.",
+  "review_note": "Direct source review of every passage; exact evidence, source hashes, candidate flags and ontology domain/range checked. Not exhaustive recall or independent entailment review. Conservative candidate relationships; divine aliases, reported claims, figurative speech, theological propositions and predictions are not normalized or promoted. Upstream hint adjudication and repository import remain separate. No separate API requests.",
+  "file_sha256": {
+    "chatgpt_batch36_500_readings.jsonl": "beff100702315fe22c6f6802c655f0defe8827888b3ede1664a2d138f00af3de",
+    "chatgpt_batch36_500_manifest.jsonl": "8d2528b51ea64504f6264eac0ff52d47048181758414f8cef08ccfb5b42f6ca6"
+  }
+}

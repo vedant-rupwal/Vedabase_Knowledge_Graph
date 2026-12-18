@@ -1,0 +1,104 @@
+{
+  "corrected_endpoint_candidates": 37,
+  "endpoint_resolution_status_counts": {
+    "accepted_registry_identity": 28,
+    "ambiguous_candidate_identity": 13,
+    "existing_candidate_identity": 33
+  },
+  "entity_type_counts": {
+    "Personality": 19,
+    "PhilosophicalConcept": 3
+  },
+  "input_relationships": 370,
+  "limitations": [
+    "Endpoint pattern extraction is a correction candidate generator, not semantic approval.",
+    "Unknown and ambiguous endpoint identities remain unresolved; nearest recognized seeds are never substituted.",
+    "All rows retain the original candidate, exact source evidence and correction rule."
+  ],
+  "open_world_entity_candidates": 22,
+  "open_world_relationship_candidates": 37,
+  "output_entity_path": "graph\\candidates\\open_world_entities.jsonl",
+  "output_relationship_path": "graph\\candidates\\open_world_relationships.jsonl",
+  "predicate_counts": {
+    "DEVOTEE_OF": 7,
+    "PARENT_OF": 30
+  },
+  "promotion_authorized": false,
+  "review_status": "pending_review_all_open_world_candidates",
+  "sample_corrections": [
+    {
+      "evidence_quote": "Kṛṣṇa, the son of Devakī, having seen the departure of Lord Rāma",
+      "id": "candidate-openworld-relationship:012f7a77c9118596383b1ffc",
+      "object_surface": "Kṛṣṇa",
+      "original_candidate_id": "candidate-relationship:9b266d7c257556432311dc26",
+      "predicate": "PARENT_OF",
+      "source_passage_id": "passage:chroma:sb:sb-11-30-27:translation:1",
+      "subject_surface": "Devakī"
+    },
+    {
+      "evidence_quote": "Arjuna was a great devotee of Lord Kṛṣṇa",
+      "id": "candidate-openworld-relationship:03852545540bffe09186a2fa",
+      "object_surface": "Lord Kṛṣṇa",
+      "original_candidate_id": "candidate-relationship:d5c21ca320d4bf46c7124dce",
+      "predicate": "DEVOTEE_OF",
+      "source_passage_id": "passage:vedabase:kb:58:p0011",
+      "subject_surface": "Arjuna"
+    },
+    {
+      "evidence_quote": "Kṛṣṇa is Nārāyaṇa, the father of Brahmā",
+      "id": "candidate-openworld-relationship:0443d6e76b2ab0969a9d22f5",
+      "object_surface": "Brahmā",
+      "original_candidate_id": "candidate-relationship:8eb4e6296a6d8dab9aebbb0d",
+      "predicate": "PARENT_OF",
+      "source_passage_id": "passage:chroma:sb:sb-10-14-14:purport:1",
+      "subject_surface": "Nārāyaṇa"
+    },
+    {
+      "evidence_quote": "Arjuna installed Vajra, the son of Kṛṣṇa",
+      "id": "candidate-openworld-relationship:17723f3aa983ee3efc83efb5",
+      "object_surface": "Vajra",
+      "original_candidate_id": "candidate-relationship:60683edd6bbbdd69e3a1fe25",
+      "predicate": "PARENT_OF",
+      "source_passage_id": "passage:vedabase:mbk:2.35:p0039",
+      "subject_surface": "Kṛṣṇa"
+    },
+    {
+      "evidence_quote": "Nārada Muni is a pure devotee of Lord Kṛṣṇa",
+      "id": "candidate-openworld-relationship:1f9a26c9e956cf2e12c52ac2",
+      "object_surface": "Lord Kṛṣṇa",
+      "original_candidate_id": "candidate-relationship:314162b7e72eec0a09adf575",
+      "predicate": "DEVOTEE_OF",
+      "source_passage_id": "passage:chroma:sb:sb-10-69-18:purport:1",
+      "subject_surface": "Nārada Muni"
+    },
+    {
+      "evidence_quote": "Uttara, the son of King Virāṭa",
+      "id": "candidate-openworld-relationship:24c7c204699977da193b5072",
+      "object_surface": "Uttara",
+      "original_candidate_id": "candidate-relationship:a503283b2bfbe490d5918ff4",
+      "predicate": "PARENT_OF",
+      "source_passage_id": "passage:chroma:sb:sb-1-12-21:purport:7",
+      "subject_surface": "King Virāṭa"
+    },
+    {
+      "evidence_quote": "Arjuna, son of Pṛthā (Kuntī",
+      "id": "candidate-openworld-relationship:2afe9d945f3fc0bf116cc206",
+      "object_surface": "Arjuna",
+      "original_candidate_id": "candidate-relationship:148ea88344aeedaa7479495e",
+      "predicate": "PARENT_OF",
+      "source_passage_id": "passage:chroma:sb:sb-1-9-35:synonyms:2",
+      "subject_surface": "Pṛthā"
+    },
+    {
+      "evidence_quote": "Aśvatthāmā, the son of Droṇācārya, unceremoniously attacked Kṛṣṇa",
+      "id": "candidate-openworld-relationship:32d4f185e12ac3797db479d2",
+      "object_surface": "Aśvatthāmā",
+      "original_candidate_id": "candidate-relationship:4222950714a3c7452fd60fb0",
+      "predicate": "PARENT_OF",
+      "source_passage_id": "passage:chroma:nod:nod-chapter-42:purport:27",
+      "subject_surface": "Droṇācārya"
+    }
+  ],
+  "status": "open_world_candidates_extracted",
+  "version": "open-world-relationship-endpoint-v1"
+}

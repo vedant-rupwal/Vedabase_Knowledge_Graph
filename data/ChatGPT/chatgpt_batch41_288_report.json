@@ -1,0 +1,75 @@
+{
+  "batch": 41,
+  "passages": 288,
+  "source_range": [
+    "SB 11.11.33",
+    "SB 11.19.6"
+  ],
+  "by_chapter": {
+    "SB 11.11": 8,
+    "SB 11.12": 18,
+    "SB 11.13": 41,
+    "SB 11.14": 37,
+    "SB 11.15": 33,
+    "SB 11.16": 44,
+    "SB 11.17": 54,
+    "SB 11.18": 47,
+    "SB 11.19": 6
+  },
+  "source_characters": 84528,
+  "elapsed_seconds": 139.192,
+  "elapsed_scope": "Elapsed since local passage selection; file restoration and selection preparation excluded.",
+  "passages_per_minute": 124.15,
+  "entity_occurrences": 1107,
+  "relationships": 0,
+  "events": 22,
+  "proposals": 288,
+  "distinct_entity_surface_type_pairs": 257,
+  "predicate_counts": {},
+  "entity_type_counts": {
+    "SpiritualPractice": 176,
+    "PhilosophicalConcept": 570,
+    "Personality": 80,
+    "Work": 18,
+    "DivineManifestation": 108,
+    "Term": 116,
+    "SacredObject": 17,
+    "Lineage": 1,
+    "Place": 21
+  },
+  "proposal_modality_counts": {
+    "reported_opinion": 171,
+    "reported_instruction": 83,
+    "reported_assertion": 22,
+    "question": 12
+  },
+  "exact_evidence_checks": 1417,
+  "validation_failures": 0,
+  "prior_export_overlap": 0,
+  "prior_export_unique_passages_checked": 19549,
+  "manifest_remaining": 27339,
+  "remaining_eligible_sb_translations": 989,
+  "ledger_fully_completed_passages": 6712,
+  "prior_export_ledger_overlap": 6549,
+  "projected_unique_covered_before": 19712,
+  "projected_unique_covered_after": 20000,
+  "ledger_status_counts": {
+    "claimed": 228135,
+    "completed": 33560,
+    "retryable": 12500
+  },
+  "linked_task_ids_verified": 1440,
+  "upstream_hints": 14,
+  "tasks_with_upstream_hints": 7,
+  "candidate_only": true,
+  "repository_import_confirmed": false,
+  "independent_semantic_review": false,
+  "source_ledger": "upload/task_ledger(1).jsonl (user-supplied updated snapshot)",
+  "selection_note": "Next 288 eligible SB translations in numeric order from the updated task manifest; previous exports and fully completed ledger passages excluded. Earlier missing passages are filled before later ones. All five linked task IDs matched identity, source/version metadata and uncompleted status at selection.",
+  "review_note": "Passage summaries reviewed against source; entity candidates selected by exact matching against a prior glossary and additional terms. exact evidence, source hashes, candidate flags and ontology domain/range checked. Not exhaustive recall or independent entailment review. No relationship extraction performed in this batch. divine aliases, reported claims, figurative speech, theological propositions and predictions are not normalized or promoted. Upstream hint adjudication and repository import remain separate. No separate API requests.",
+  "file_sha256": {
+    "chatgpt_batch41_288_readings.jsonl": "5a8ee478a8f0222242447bc6d229cde0d8c3c49d17b8bfaec93aa039ab053cf7",
+    "chatgpt_batch41_288_manifest.jsonl": "6003d00807725dc924ce8d0346ecf95bcdd497a16f2431664048d834c7760757"
+  },
+  "method_note": "Summaries prepared from source passages. Entity candidates use glossary matching and require contextual review. Relationship extraction was not performed. Event classifications are preliminary."
+}
