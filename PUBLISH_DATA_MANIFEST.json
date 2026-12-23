@@ -13,7 +13,7 @@
     "archive_format": "tar.gz",
     "archive_sha256": "d8daf87a8ae4c01b904d107c4fcefcad246da0a886bc82cc95ecfb261cbf8d92",
     "archive_bytes": 929589510,
-    "uncompressed_source_bytes": 4652640000,
+    "uncompressed_source_bytes": 4947253201,
     "source_roots": ["cache", "registry", "data", "graph", "corpus", "reports"],
     "part_directory": "published_bundles",
     "part_prefix": "generated-data.tar.gz.part",
