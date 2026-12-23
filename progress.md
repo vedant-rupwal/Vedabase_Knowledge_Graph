@@ -1,5 +1,1158 @@
 # Progress log
 
+### Phase 6 current production checkpoint - 2026-12-22
+
+The authoritative Phase 5B ledger now records 480 newly completed passages in
+the 1,000-passage contextual expansion. Packages 001-026, 029-051 have been
+read and imported (the package order is intentionally non-sequential to avoid
+idle leases). The expansion has added 8,700 exact evidence links relative to
+the completed 500-passage checkpoint, with zero source-hash, task-identity,
+ontology, or evidence-span failures; 520 tasks remain claimed and none are
+invalidated. All results are candidate-only and
+have not been graph-compiled or promoted.
+
+### Phase 6 contextual semantic production checkpoint - 2026-12-22
+
+The first 30 of 50 bounded expansion packages have been read, validated and
+imported through the transactional Phase 5B importer. The authoritative ledger
+now records 300/500 expansion passages completed, 200 active leases and no
+invalidated tasks. Packages 001-030 contain 300 unique result rows and the
+independent `reports/phase6_batch_500_results.json` audit records 4,506 exact
+evidence-span checks, zero source-hash/task-identity/candidate-only failures,
+3,249 entity candidates, 596 relationship candidates, 179 event candidates,
+465 teaching candidates and 17 unresolved relationship proposals. Packages
+031-033 are dispatched for the next bounded reading round. All outputs remain
+candidate-only; no graph compilation, source mutation or semantic promotion has
+occurred.
+
+Packages 031–035 were subsequently imported: the authoritative ledger now
+records 350/500 expansion passages completed, 150 active leases and zero
+invalidated tasks. The independent report records 350 unique result rows, 5,388
+exact evidence-span checks, zero source-hash/task-identity/candidate-only
+failures, 3,872 entity candidates, 750 relationship candidates, 241 event
+candidates and 508 teaching candidates. Packages 036–038 are the next reader
+round; all outputs remain candidate-only.
+
+The complete 500-passage contextual expansion is now imported. Packages 001–050
+contain 500 unique rows, all accepted after exact source/task/evidence checks;
+the authoritative ledger has zero active or invalidated expansion tasks. The
+independent `reports/phase6_batch_500_results.json` report records 7,444 exact
+evidence-span checks with zero failures, 5,332 entity candidates, 1,033
+relationship candidates, 373 event candidates, 675 teaching candidates and 31
+unresolved relationship proposals. Work distribution is 125 passages each from
+Bhagavad-gītā, Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and *Beyond Birth and
+Death* prose. Re-importing package 049 was idempotent (`already_completed: 10`)
+with no ledger or evidence changes. All contextual outputs remain candidate-only;
+no graph compilation, promotion or source mutation occurred.
+
+### Phase 6 1,000-passage contextual expansion - prepared 2026-12-22
+
+The next independent expansion is prepared from the same frozen source ledger:
+`reports/phase6_batch_1000_packages.json` records 1,000 unique canonical tasks in
+100 ten-passage packages, with 250 passages each from Bhagavad-gītā,
+Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and other prose. All 1,000 tasks are
+claimed under the Phase 6 configuration, with zero overlap against the pilot or
+completed 500-passage batch. Packages 001–003 are dispatched for contextual
+reading; results will remain candidate-only and will be imported transactionally
+after exact evidence validation.
+
+Packages 001–011 of the 1,000-passage expansion have now been read and imported:
+250/1,000 new passages are complete, 750 remain claimed, and no imports are
+rejected or invalidated. The ledger contains 3,969 additional evidence links
+relative to the completed 500-passage checkpoint. The 20-row contextual-versus-
+deterministic evaluation package is fully reviewed by three independent agents:
+20/20 rows, zero malformed labels and zero source mismatches. Among labeled
+claims, contextual relationship precision is 0.856 (89/104 supported) versus
+deterministic 0.344 (11/32); contextual entity precision is 0.988 versus
+deterministic 0.879. Recall remains null without an exhaustive expected-claim
+universe, and no semantic promotion is authorized.
+
+### Phase 5 scalable semantic extraction architecture - 2026-12-22
+
+The Phase 4 entry gate passed in `reports/phase5_phase4_acceptance.json`:
+restoration replay, ordered reconstruction parity for all 218,625 passages,
+cache metadata exception handling, semantic artifact integrity, catalog
+verification and ChatGPT batches 6-43 reconciliation all passed. The 18,777
+ChatGPT readings have zero current-source hash/task identity failures, and all
+106,881 historical external provider records now link to current source IDs
+and hashes while remaining candidate-only.
+
+`phase5_semantic_engine.py` now provides a source-SQLite-backed indexed ledger
+at `cache/semantic_phase5/semantic_phase5.sqlite3`. It indexed 218,625 source
+inputs and 218,625 task rows, including 175 exact-text/context-safe
+deduplicated tasks. Results, unique evidence records, leases, external rows
+and validation states are transactional and restart-safe; the frozen source
+database and published graph were not modified.
+
+The required deterministic architecture benchmarks processed disjoint 100,
+500 and 1,000-passage batches at 2,283, 2,244 and 2,256 passages/minute,
+measured 41.86-48.18 MB resident memory, 0 model tokens and $0 estimated
+cost. Exact evidence validation passed for all benchmark evidence. Repeating a
+completed 100-task batch reused all 100 results. Self-tests passed transaction
+rollback, lease/interruption recovery, repeated execution, partial failure,
+schema-change rejection and evidence integrity. The benchmark is bounded;
+full-corpus semantic extraction and graph compilation have not started.
+
+The final machine-readable Phase 5 architecture gate is
+`reports/phase5_architecture_acceptance.json` (`status: passed`). The engine
+also exposes a configurable per-passage rate limit and a bounded
+`retry-failed` recovery command. These controls were added without changing
+the frozen source store or starting additional semantic extraction.
+
+### Phase 4 source consolidation and frozen checkpoint - 2026-12-22
+
+The extracted source layers are reconciled and frozen. The operational
+authority is now the rebuilt `data/source_store/source_store.sqlite3`, with
+`data/source_archive/` retained as the immutable extracted replay/evidence
+layer and `corpus/passages.jsonl` retained as the deterministic streaming
+export. The SQLite rebuild was performed in a temporary database, passed
+verification, and was atomically installed; it contains 26,226 pages and
+218,625 passages with zero verification failures. The prior and replacement
+store hashes are recorded in `reports/source_store_rebuild.json`.
+
+`reports/source_representation_reconciliation.json` reports passed: corpus
+and SQLite passage IDs match exactly, all 218,625 content hashes match, the
+archive and SQLite page identities match, archive verification passed, and
+source-store verification passed. The 26,226 archive/store pages reconcile to
+the 26,225 discovery-queue pages plus one catalog/navigation root page with
+zero extracted sections. Archive section counts are intentionally a verified
+direct-source subset of the merged SQLite page counts. Exact normalized text
+duplicates are preserved with their provenance locations in
+`reports/source_exact_duplicate_groups.jsonl`; no source records were
+deduplicated or deleted.
+
+The frozen checkpoint is `reports/source_freeze_manifest.json`, and
+`corpus/source_checkpoint.json` records its SHA-256 and source authority.
+Coverage is recorded in `reports/source_coverage.json`: 26,226 pages,
+218,625 passages, 27 works with passages, 40,551 hierarchy nodes, and 40,077
+distinct canonical references. Translation, purport, synonyms, original and
+transliteration sections are all present. The final storage audit reports
+4,617,278,589 logical bytes across 53,350 files and 4,420,013,449 estimated
+physical bytes. No semantic extraction, model inference or graph compilation
+was run during this phase. No active acquisition lock or worker remains;
+historical `.source_acquisition.lock.stale-*` markers are retained as
+provenance.
+
+### Source-only acquisition complete - 2026-12-22
+
+The authoritative source queue is exhausted: 26,225 pages are completed, with
+zero pending or in-progress items. The final exhausted receipt records 218,625
+canonical passages, 438 pages in the final partial batch, zero failed pages and
+zero quarantines. Archive and SQLite source-store verification both passed;
+the graph snapshot remained `build-640f6a02ccd2db79`, and no semantic or graph
+operations were invoked. Independent verification checked 26,226 archive/index
+rows and 160,998 corpus correspondences with zero duplicate payload groups or
+records. The SQLite store reports 26,226 pages, 218,625 passages, zero
+quarantined records and zero failures. Raw HTML cleanup is complete (`0` HTML
+files), the acquisition lock is absent, and both source-only workers have
+exited.
+
+### Verified source-only recovery batch - 2026-12-22 (recovered loop batch 2)
+
+The recovered source-only loop completed another 500 pages. The durable receipt
+records 23,787 completed pages, 2,438 pending pages, and 210,704 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained `build-640f6a02ccd2db79`,
+and no semantic or graph operations were invoked. The loop has begun the next
+source-only batch.
+
+### Verified source-only recovery batch - 2026-12-22 (recovered loop batch 1)
+
+After recovering an interrupted source-only worker, the resumed loop completed
+another 500 pages. The durable receipt records 23,287 completed pages, 2,938
+pending pages, and 209,074 canonical passages. Archive and SQLite source-store
+verification both passed with zero failures or quarantines; the graph snapshot
+remained `build-640f6a02ccd2db79`, and no semantic or graph operations were
+invoked. The loop has begun the next source-only batch.
+
+### Verified source-only recovery batch - 2026-12-21 (resumed loop batch 6)
+
+The resumed source-only loop completed another 500 pages. The durable receipt
+records 22,451 completed pages, 3,774 pending pages, and 206,302 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained `build-640f6a02ccd2db79`,
+and no semantic or graph operations were invoked. The loop has begun the next
+source-only batch.
+
+### Verified source-only recovery batch - 2026-12-21 (resumed loop batch 5)
+
+The resumed source-only loop completed another 500 pages. The durable receipt
+records 21,951 completed pages, 4,274 pending pages, and 204,683 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained `build-640f6a02ccd2db79`,
+and no semantic or graph operations were invoked. The loop has begun the next
+source-only batch.
+
+### Verified source-only recovery batch - 2026-12-21 (resumed loop batch 4)
+
+The resumed source-only loop completed another 500 pages. The durable receipt
+records 21,451 completed pages, 4,774 pending pages, and 203,051 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained `build-640f6a02ccd2db79`,
+and no semantic or graph operations were invoked. The loop has begun the next
+source-only batch.
+
+### Verified source-only recovery batch - 2026-12-21 (resumed loop batch 3)
+
+The resumed source-only loop completed another 500 pages. The durable receipt
+records 20,951 completed pages, 5,274 pending pages, and 201,429 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained `build-640f6a02ccd2db79`,
+and no semantic or graph operations were invoked. The loop has begun the next
+source-only batch.
+
+### Verified source-only recovery batch - 2026-12-21 (resumed loop batch 2)
+
+The resumed source-only loop completed another 500 pages. The durable receipt
+records 20,451 completed pages, 5,774 pending pages, and 199,796 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained `build-640f6a02ccd2db79`,
+and no semantic or graph operations were invoked. The loop has begun the next
+source-only batch.
+
+### Verified source-only recovery batch - 2026-12-21 (resumed loop batch 1)
+
+The recovered source-only loop completed 500 pages from the 19,451-page
+restart state. The authoritative receipt records 19,951 completed pages,
+6,274 pending pages, and 198,191 canonical passages. Archive and SQLite
+source-store verification both passed with zero failures or quarantines; the
+graph snapshot remained `build-640f6a02ccd2db79`, and no semantic or graph
+operations were invoked. The loop has begun the next source-only batch.
+
+### Source-only recovery resumed - 2026-12-21
+
+The prior acquisition worker exited after advancing the authoritative queue to
+19,451 completed pages. A stale PID lock and one recoverable `in_progress`
+page were found; no temporary archive/store files, failures, or quarantines
+were present. Exactly one source-only loop was restarted, and its recovery
+path is processing the outstanding page without semantic or graph operations.
+The latest durable batch receipt remains 19,096 completed pages with archive
+and SQLite store verification passed; the resumed queue is advancing toward
+the next 500-page receipt.
+
+### Verified resumed source-only batch - 2026-12-21 (cumulative batch 20)
+
+The resumed source-only loop completed another 500-page batch with 15,096
+cumulative completed source pages, 11,129 pending pages, and 179,419 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-21 (cumulative batch 19)
+
+The resumed source-only loop completed another 500-page batch with 14,596
+cumulative completed source pages, 11,629 pending pages, and 177,240 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-21 (cumulative batch 18)
+
+The resumed source-only loop completed another 500-page batch with 14,096
+cumulative completed source pages, 12,129 pending pages, and 175,029 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-20 (cumulative batch 17)
+
+The resumed source-only loop completed another 500-page batch with 13,596
+cumulative completed source pages, 12,629 pending pages, and 172,833 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-20 (cumulative batch 16)
+
+The resumed source-only loop completed another 500-page batch with 13,096
+cumulative completed source pages, 13,129 pending pages, and 170,707 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-20 (cumulative batch 15)
+
+The resumed source-only loop completed another 500-page batch with 12,596
+cumulative completed source pages, 13,629 pending pages, and 168,458 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-20 (cumulative batch 14)
+
+The resumed source-only loop completed another 500-page batch with 12,096
+cumulative completed source pages, 14,129 pending pages, and 166,303 canonical
+passages. Archive and SQLite source-store verification both passed with zero
+failures or quarantines; the graph snapshot remained unchanged and no
+semantic/graph operations were invoked. The loop has begun the next batch.
+
+### Verified resumed source-only batch - 2026-12-20 (cumulative batch 13)
+
+After the prior worker terminated, the stale lock was reconciled and the
+source-only loop resumed. Its first receipt in the new loop instance records
+500 succeeded pages, 11,596 cumulative completed source pages, 14,629 pending
+pages, and 164,066 canonical passages. Archive and SQLite source-store
+verification both passed with zero failures/quarantines; the unchanged
+`batch_number: 1` is local to the resumed loop instance, not a new source
+queue.
+
+### Verified source-only batches 7-12 - 2026-12-20 (live)
+
+The source-only loop completed six additional 500-page batches (7 through 12).
+The latest receipt records 10,832 completed source pages, 15,393 pending pages,
+160,749 canonical passages, zero failures/quarantines, and passed archive and
+SQLite source-store verification for every batch. The graph snapshot remained
+unchanged and semantic/graph operation lists remained empty. Batch 13 is now
+active; source queue closure is still open.
+
+### Verified source-only batch completion - 2026-12-20 (live, batch 6)
+
+The source-only loop completed a sixth 500-page batch. The latest receipt
+records 7,832 completed source pages, 18,393 pending pages, 147,530 canonical
+passages, zero failures/quarantines, and passed archive and SQLite source-store
+verification. The graph snapshot is unchanged and semantic/graph operation
+lists remain empty. Source queue closure is still open.
+
+### Verified source-only batch completion - 2026-12-20 (live, batch 5)
+
+The source-only loop completed a fifth 500-page batch. The latest receipt
+records 7,332 completed source pages, 18,893 pending pages, 145,205 canonical
+passages, zero failures/quarantines, and passed archive and SQLite source-store
+verification. The graph snapshot is unchanged and semantic/graph operation
+lists remain empty. Source queue closure is still open.
+
+### Verified source-only batch completion - 2026-12-20 (live, batch 4)
+
+The source-only loop completed a fourth 500-page batch. The latest receipt
+records 6,832 completed source pages, 19,393 pending pages, 142,906 canonical
+passages, zero failures/quarantines, and passed archive and SQLite source-store
+verification. The graph snapshot is unchanged and semantic/graph operation
+lists remain empty. Source queue closure is still open.
+
+### Verified source-only batch completion - 2026-12-20 (live, batch 3)
+
+The source-only loop completed a third 500-page batch. The latest receipt
+records 6,332 completed source pages, 19,893 pending pages, 140,577 canonical
+passages, zero failures/quarantines, and passed archive and SQLite source-store
+verification. The graph snapshot is unchanged and semantic/graph operation
+lists remain empty. Source queue closure is still open.
+
+### Verified source-only batch completion - 2026-12-20 (live)
+
+The source-only loop completed another 500-page batch. The latest receipt
+records 5,832 completed source pages, 20,393 pending pages, 138,272 canonical
+passages, zero failures/quarantines, and passed archive and SQLite source-store
+verification. The graph snapshot is unchanged and semantic/graph operation
+lists remain empty. Source queue closure is still open.
+
+### Verified source-only batch completion - 2026-12-19 (live)
+
+The repaired single-writer loop completed its resumed 500-page batch. Archive
+verification and SQLite source-store verification both passed with zero failures
+or quarantines. The batch receipt records 5,332 completed source pages, 20,893
+pending pages, 135,935 canonical passages, and an unchanged graph snapshot;
+semantic and graph operation lists remain empty. The worker has begun the next
+batch and the queue is still open.
+
+### Live source-only acquisition status - 2026-12-19 (worker active)
+
+The repaired single-writer loop is still active under `corpus/.source_acquisition.lock`.
+The authoritative queue currently records 5,215 completed pages, 21,009 pending
+pages, one in-progress page, zero failed pages and zero quarantined pages. The
+current batch is at 383/500. No semantic extraction, entity resolution, graph
+compilation or graph validation has been run. This is an intermediate live
+checkpoint; source-queue closure and final archive/store reconciliation remain
+incomplete.
+
+### Queue-write retry repair and resumed acquisition - 2026-12-19 (live)
+
+The source-only loop encountered a second Windows `WinError 5` while promoting
+`discovery_queue.json.tmp`. The temp queue contained no newly completed page,
+only a pre-fetch in-progress marker, so the authoritative queue was retained
+and the temp file was preserved under `reports/`. `_write_json` and
+`_write_jsonl_atomic` now flush and fsync before using a shared bounded
+`_atomic_replace` helper with exponential retry/backoff for transient sharing
+locks. The modules compile successfully, and one loop was restarted to exercise
+the repair in production.
+
+The resumed queue records 4,836 completed pages, 21,389 pending/in-progress
+pages, zero failed pages and zero quarantined pages. Semantic and graph
+operations remain disabled in this source-only track.
+
+### Source-only acquisition continuation and queue-save recovery - 2026-12-19 (live)
+
+The source-only loop recovered a Windows atomic-queue-write interruption without
+losing or duplicating a source page. The failed writer left a newer parsed
+`discovery_queue.json.tmp`; its additional `sb/11/28/6-7` page was independently
+verified in the extracted archive, canonical corpus and SQLite source store.
+The pre-recovery queue was backed up, the temp queue passed non-regression
+checks, and `reports/source_acquisition_queue_recovery.json` records the
+promotion. A single resumable source-only loop is active again under the
+acquisition lock.
+
+The live queue after recovery records 4,646 completed pages, 21,584 pending or
+in-progress pages, zero failed pages and zero quarantined pages. No semantic,
+entity, graph or validation operation was run. The source archive/store remains
+the durable replay layer; raw HTML cleanup and provenance checks remain gated by
+successful storage verification.
+
+### Independent source-only acquisition and indexed source store - 2026-12-19 (current)
+
+The acquisition workflow is now decoupled from semantic and graph stages.
+`source_acquisition.py` completed 20-, 50-, 20-, 20- and 20-page source-only batches:
+130 pages and 612 canonical sections were acquired, with zero failures or
+quarantines. The queue now records 3,727 completed / 22,498 pending / 0 failed
+pages and the source checkpoint contains 128,486
+canonical passages. The graph snapshot remains `build-640f6a02ccd2db79` before
+and after all five runs; graph and semantic operation lists are empty.
+
+Every acquired page was archive-verified, committed to the transactional source
+store, read back and then purged from raw HTML. The archive now contains 3,728
+pages and 70,859 sections. Raw `.html`/`.html.gz` counts remain zero. No pages
+were quarantined. The source store contains 15,834 indexed page identities,
+128,486 passages, 123,946 unique text records, 755 meaningful non-passage
+blocks and 82,746 navigation links; full source-store verification passed with
+zero failures.
+
+The indexed store preserves Chroma-derived and directly acquired rows by their
+original IDs. Direct-page updates replace only previous direct rows and never
+discard upstream provenance. This source checkpoint is intentionally newer
+than the last published graph checkpoint and does not trigger a graph rebuild.
+
+### Bounded CC/SB acquisition and automatic archive-backed publication - 2026-12-19 (current)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 62 and 92
+canonical passages respectively, with zero failures. The queue now records
+3,597 completed / 22,628 pending / 0 failed pages and the corpus contains
+127,874 passages.
+
+Incremental seed discovery selected the 154 new passage IDs and merged 212
+candidate rows. All 643/643 evidence checks passed; registry validation reports
+116 accepted seeds, 33,043 normalized candidates and 13,687 unresolved
+candidates. No new semantic candidate was promoted.
+
+Snapshot `build-640f6a02ccd2db79` published 127,874 passages, 128,044 entities
+and 260,435 assertions. All assertions passed validation with zero failures;
+15 unchanged graph artifacts were reused and 23 rollback files were hard-linked.
+The archive contains 3,598 pages and 70,227 sections. The automatic lifecycle
+verified and removed all 40 raw payloads, reclaiming 3,422,462 bytes. Raw
+`.html`/`.html.gz` counts are zero.
+
+The storage catalog now indexes 7,958 artifacts and 27 dependencies; catalog
+verification and restoration verification pass with zero changes or missing
+artifacts. The project remains incomplete only because source inventory closure
+and qualified semantic adjudication are still open.
+
+### Bounded CC/SB acquisition and automatic archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 67 and 91
+canonical passages respectively, with zero failures. The queue now records
+3,557 completed / 22,668 pending / 0 failed pages and the corpus contains
+127,720 passages.
+
+Incremental seed discovery selected exactly the 158 new passage IDs and merged
+201 candidate rows. All 615/615 evidence checks passed; registry validation
+reports 116 accepted seeds, 33,041 normalized candidates and 13,687 unresolved
+candidates. No new semantic candidate was promoted.
+
+Snapshot `build-c90e2e2013c69bef` published 127,720 passages, 127,890 entities
+and 260,127 assertions. All assertions passed validation with zero failures; 16
+unchanged graph artifacts were reused and 23 rollback files were hard-linked.
+The archive contains 3,558 pages and 70,073 sections. The automatic lifecycle
+verified and removed all 40 raw payloads, reclaiming 3,309,094 bytes. Raw
+`.html`/`.html.gz` counts are zero. Storage catalog and restoration verification
+pass with 7,878 artifacts and 27 dependencies.
+
+The current clean-build comparison also passed (`equivalent: true`) in 807.897
+seconds. Its isolated 23-artifact stage was removed; the published snapshot
+remained `build-c90e2e2013c69bef`, with no extra rollback generation. The
+incremental checkpoint was restored to 127,695 reused passages, 25 alias reuses
+and 0 reprocessed passages.
+
+### Bounded CC/SB acquisition and automatic archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 10 CC pages and 10 SB pages, adding 31 and 45
+canonical passages respectively, with zero failures. The queue now records
+3,517 completed / 22,708 pending / 0 failed pages and the corpus contains
+127,562 passages.
+
+Incremental seed discovery selected 2,012 previously unmanifested passages and
+merged 1,750 candidate records. All 6,844/6,844 evidence checks passed;
+registry validation now reports 116 accepted seeds, 33,041 normalized
+candidates and 13,687 unresolved candidates. No new semantic candidate was
+promoted.
+
+Snapshot `build-84a9e7c73b85cd64` published 127,562 passages, 127,732 entities
+and 259,809 assertions. All 259,809 assertions passed validation with zero
+failures; 16 unchanged graph artifacts were reused and 23 rollback files were
+hard-linked. The archive contains 3,518 pages and 69,915 sections. The new
+automatic lifecycle archived and verified all 20 new raw payloads, removed
+them, and reclaimed 1,707,373 bytes. Raw `.html`/`.html.gz` counts are zero.
+Storage catalog and restoration verification pass with 7,798 artifacts and 27
+dependencies.
+
+The forced clean-build comparison completed in 738.296 seconds with
+`equivalent: true`. Its 23-artifact staging directory was removed after hash
+comparison; the published snapshot remained `build-84a9e7c73b85cd64` and the
+rollback set remained unchanged.
+
+The clean-compare code now restores the ordinary incremental extraction
+checkpoint after its forced pass instead of leaving a cold-run report behind;
+the focused test covers that behavior. The latest restored extraction report
+reused 127,537 passages, reused 25 source-identity aliases, and reprocessed 0.
+
+### Automatic extracted-source retention lifecycle - 2026-12-19
+
+Normal graph publication now performs the source lifecycle automatically. After
+the staged graph passes validation, `pipeline.py` builds/reuses the durable
+`data/source_archive/` records, verifies archive-to-corpus correspondence and
+only then calls the existing raw-hash/integrity-gated cleanup. Raw `.html` and
+`.html.gz` payloads are therefore disposable; metadata JSON, canonical section
+text, raw-page hashes, text hashes, parser provenance, links and archive-only
+replay remain. If archive verification or cleanup fails, the graph remains
+published and the cleanup status is recorded as `deferred` for a safe retry.
+`build-clean-compare` explicitly skips this mutation so clean/incremental
+equivalence remains a read-only comparison of the same source inputs.
+
+Focused lifecycle tests pass for successful purge and archive-verification
+deferral; no existing extracted data was removed by this code change.
+
+### Bounded CC/SB acquisition and archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 65 and
+89 canonical passages respectively, with zero failures. The queue now records
+3,497 completed / 22,728 pending / 0 failed pages and the corpus contains
+127,486 passages.
+
+The extracted archive now contains 3,498 pages and 69,839 sections; archive
+verification passed. Incremental extraction reused 127,332 records and
+reprocessed only the 154 new passages. Snapshot `build-7194fff88d4aa026`
+published 127,486 passages, 127,656 entities and 259,657 assertions; all
+assertions passed validation. Staged validation peak RSS was 1,837.30 MB and
+build peak RSS was 3,366.61 MB. Fifteen unchanged artifacts were reused and 23
+rollback files were hard-linked.
+
+The guarded raw-source purge removed the 40 new HTML payloads and reclaimed
+3,407,360 bytes. Raw `.html` and `.html.gz` counts are zero. Archive replay,
+restoration verification and catalog verification pass; the catalog now has
+7,758 artifacts and 27 dependencies. No semantic candidates were promoted.
+
+### Bounded CC/SB acquisition and archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 64 and
+98 canonical passages respectively, with zero failures. The queue now records
+3,457 completed / 22,768 pending / 0 failed pages and the corpus contains
+127,332 passages.
+
+The extracted archive now contains 3,458 pages and 69,685 sections; archive
+verification passed. Incremental extraction reused 127,170 records and
+reprocessed only the 162 new passages. Snapshot `build-e045eaa13ec937e7`
+published 127,332 passages, 127,502 entities and 259,347 assertions; all
+assertions passed validation. Staged validation peak RSS was 1,836.08 MB and
+build peak RSS was 3,129.23 MB. Fifteen unchanged artifacts were reused and 23
+rollback files were hard-linked.
+
+The guarded raw-source purge removed the 40 new HTML payloads and reclaimed
+3,378,401 bytes. Raw `.html` and `.html.gz` counts are zero. Archive replay,
+restoration verification and catalog verification pass; the catalog now has
+7,678 artifacts and 27 dependencies. No semantic candidates were promoted.
+
+### Bounded CC/SB acquisition and archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 65 and
+89 canonical passages respectively, with zero failures. The queue now records
+3,417 completed / 22,808 pending / 0 failed pages and the corpus contains
+127,170 passages.
+
+The extracted archive now contains 3,418 pages and 69,523 sections; archive
+verification passed. Incremental extraction reused 127,016 records and
+reprocessed only the 154 new passages. Snapshot `build-4b8d6823bc5a37cd`
+published 127,170 passages, 127,340 entities and 259,023 assertions; all
+assertions passed validation. Staged validation peak RSS was 1,870.95 MB and
+build peak RSS was 3,360.66 MB. Fifteen unchanged artifacts were reused and 23
+rollback files were hard-linked.
+
+The guarded raw-source purge removed the 40 new HTML payloads and reclaimed
+3,392,863 bytes. Raw `.html` and `.html.gz` counts are zero. Archive replay,
+restoration verification and catalog verification pass; the catalog now has
+7,598 artifacts and 27 dependencies. No semantic candidates were promoted.
+
+### Bounded CC/SB acquisition and archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 64 and
+85 canonical passages respectively, with zero failures. The queue now records
+3,377 completed / 22,848 pending / 0 failed pages and the corpus contains
+127,016 passages.
+
+The extracted archive now contains 3,378 pages and 69,369 sections; archive
+verification passed. Incremental extraction reused 126,867 records and
+reprocessed only the 149 new passages. Snapshot `build-745c907c98c4fa8e`
+published 127,016 passages, 127,186 entities and 258,715 assertions; all
+assertions passed validation. Staged validation peak RSS was 1,887.36 MB and
+build peak RSS was 3,325.32 MB. Fifteen unchanged artifacts were reused and 23
+rollback files were hard-linked.
+
+The guarded raw-source purge removed the 40 new HTML payloads and reclaimed
+3,407,693 bytes. Raw `.html` and `.html.gz` counts are zero. Archive replay,
+restoration verification and catalog verification pass; the catalog now has
+7,518 artifacts and 27 dependencies. No semantic candidates were promoted.
+
+### Bounded CC/SB acquisition and archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 65 and
+88 canonical passages respectively, with zero failures. The queue now records
+3,337 completed / 22,888 pending / 0 failed pages and the corpus contains
+126,867 passages.
+
+The extracted archive now contains 3,338 pages and 69,220 sections; archive
+verification passed. Incremental extraction reused 126,714 records and
+reprocessed only the 153 new passages. Snapshot `build-4228f60b409f264f`
+published 126,867 passages, 127,037 entities and 258,417 assertions; all
+assertions passed validation. Staged validation peak RSS was 1,843.57 MB and
+build peak RSS was 3,323.63 MB. Fifteen unchanged artifacts were reused and 23
+rollback files were hard-linked.
+
+The guarded raw-source purge removed the 40 new HTML payloads and reclaimed
+3,369,053 bytes. Raw `.html` and `.html.gz` counts are zero. Archive replay,
+restoration verification and catalog verification pass; the catalog now has
+7,438 artifacts and 27 dependencies. No semantic candidates were promoted.
+
+### Bounded CC/SB acquisition and archive-backed publication - 2026-12-19 (latest)
+
+The latest bounded pair acquired 20 CC pages and 20 SB pages, adding 70 and
+88 canonical passages respectively, with zero failures. The queue now records
+3,297 completed / 22,928 pending / 0 failed pages and the corpus contains
+126,714 passages.
+
+The extracted archive now contains 3,298 pages and 69,067 sections; archive
+verification passed. Incremental extraction reused 126,556 records and
+reprocessed only the 158 new passages. Snapshot `build-1fa14743ce29af0a`
+published 126,714 passages, 126,884 entities and 258,111 assertions; all
+assertions passed validation. Staged validation peak RSS was 1,862.26 MB and
+build peak RSS was 3,218.69 MB. Fifteen unchanged artifacts were reused and 23
+rollback files were hard-linked.
+
+The guarded raw-source purge removed the 40 new HTML payloads and reclaimed
+3,613,681 bytes. Raw `.html` and `.html.gz` counts are zero. Archive replay,
+restoration verification and catalog verification pass; the catalog now has
+7,358 artifacts and 27 dependencies. No semantic candidates were promoted.
+The focused storage/archive/pipeline regression set passed 25 tests in 40.30s.
+
+### Verified extracted-source lifecycle and bounded CC/SB publication - 2026-12-19 (current)
+
+The current bounded acquisition added 65 CC passages and 90 SB passages with
+zero page failures. The authoritative queue now records 3,257 completed,
+22,968 pending and 0 failed source pages; the canonical corpus contains
+126,556 passages. The extracted source archive contains 3,258 content-addressed
+pages and 68,909 sections, and archive verification passed with zero failures.
+
+Incremental extraction reused the existing records and reprocessed only the
+155 newly acquired passages across the two deltas. The single validated
+publication is snapshot `build-f486107af72bb98d` with 126,556 passages,
+126,726 entities and 257,795 assertions; all assertions passed validation.
+Build peak RSS was 3,318.03 MB and staged validation peak RSS was 1,869.45 MB.
+No semantic candidate was promoted.
+
+After archive and graph gates, the guarded raw-source purge removed the 40
+newly acquired HTML payloads and reclaimed 3,443,461 bytes. There are now zero
+`.html` and `.html.gz` files. The retained metadata and extracted archive pass
+source replay, restoration verification and catalog verification; the catalog
+contains 7,278 artifacts and 27 dependencies. Exact original HTML bytes are
+not retained; raw-page hashes, URLs, parser provenance, canonical passages and
+the archive-backed replay representation remain available for verification
+without another download.
+
+### Batched CC/SB acquisition and single graph publication - 2026-12-19 (batch 2)
+
+Two bounded source batches were acquired before graph publication: 20 CC pages
+added 62 passages and 20 SB pages added 96 passages, with zero failures in
+either batch. The queue is now 3,217 completed / 23,008 pending / 0 failed.
+The extracted archive verifies 3,218 pages and 68,754 sections with zero
+failures.
+
+Each source delta was archived and passed incremental extraction; 126,305
+existing records were reused and only 158 new passages were processed. One
+graph publication then produced snapshot `build-38d8105a4ce1d066` with
+126,401 passages, 126,571 entities and 257,485 assertions; all assertions
+passed validation. Staged validation took 340.271 seconds, with 1,837.35 MB
+peak staged RSS and 3,315.77 MB peak build RSS. Publication reused 15
+byte-identical artifacts and hard-linked all 23 rollback files.
+
+After publication, the guarded purge removed 40 raw HTML files (3,539,514
+bytes reclaimed). No raw HTML/gzip files remain; archive-only replay and
+restoration verification still pass.
+
+### Batched CC/SB acquisition and single graph publication - 2026-12-19
+
+Two bounded source batches were acquired before graph publication: 20 CC pages
+added 66 passages and 20 SB pages added 95 passages, with zero failures in
+either batch. The queue is now 3,177 completed / 23,048 pending / 0 failed.
+The extracted archive verifies 3,178 pages and 68,596 sections with zero
+failures.
+
+Each source delta was archived and passed incremental extraction; 126,148
+existing records were reused and only 161 new passages were processed. One
+graph publication then produced snapshot `build-88ab121b47624a2d` with
+126,243 passages, 126,413 entities and 257,169 assertions; all assertions
+passed validation. Staged validation took 152.107 seconds, with 1,822.46 MB
+peak staged RSS and 3,304.30 MB peak build RSS. Publication reused 16
+byte-identical artifacts and hard-linked all 23 rollback files.
+
+After publication, the guarded purge removed 40 raw HTML files (3,353,736
+bytes reclaimed). No raw HTML/gzip files remain; archive-only replay and
+restoration verification still pass.
+
+### Bounded SB acquisition and incremental graph publication - 2026-12-19 (batch 2)
+
+The resumable source queue processed 20 Śrīmad-Bhāgavatam pages with zero
+failures and added 98 canonical passages. The queue is now 3,137 completed /
+23,088 pending / 0 failed. The extracted source archive verifies 3,138 pages
+and 68,435 sections with zero failures.
+
+Incremental extraction reused 125,984 records and processed only the 98 new
+passages. The graph compiler published snapshot `build-862843db4142d0dd` with
+126,082 passages, 126,252 entities and 256,847 assertions; all assertions
+passed validation. Publication reused 15 byte-identical artifacts and
+hard-linked all 23 rollback files. Build peak RSS was 3,313.81 MB; staged
+validation peak RSS was 1,870.97 MB. No candidate promotion occurred.
+
+The guarded source purge then removed the 20 raw HTML files from this batch
+(1,787,929 bytes reclaimed). The archive, metadata, source hashes and graph
+remain available for archive-only replay.
+
+### Bounded CC acquisition and incremental graph publication - 2026-12-19 (batch 3)
+
+The resumable source queue processed 20 Caitanya-caritāmṛta pages with zero
+failures and added 64 canonical passages. The queue is now 3,117 completed /
+23,108 pending / 0 failed. The extracted source archive verifies 3,118 pages
+and 68,337 sections with zero failures.
+
+Incremental extraction reused 125,920 records and processed only the 64 new
+passages. The graph compiler published snapshot `build-f6f25fa8b844c0ad` with
+125,984 passages, 126,154 entities and 256,651 assertions; all assertions
+passed validation. Publication reused 15 byte-identical artifacts and
+hard-linked all 23 rollback files. Build peak RSS was 3,295.05 MB; staged
+validation peak RSS was 1,811.85 MB. No candidate promotion occurred.
+
+The guarded source purge then removed the 20 raw HTML files from this batch
+(1,621,303 bytes reclaimed). The archive, metadata, source hashes and graph
+remain available for archive-only replay.
+
+### Bounded CC acquisition and incremental graph publication - 2026-12-19
+
+The resumable source queue processed 20 Caitanya-caritāmṛta pages with zero
+failures and added 63 canonical passages. The queue is now 3,097 completed /
+23,128 pending / 0 failed. The extracted source archive now verifies 3,098
+pages and 68,273 sections with zero failures.
+
+Incremental extraction reused all 125,857 existing records and processed only
+the 63 new passages. The graph compiler published snapshot
+`build-d8ba67937ca336c9` with 125,920 passages, 126,090 entities and 256,523
+assertions; all assertions passed validation. Publication reused 16
+byte-identical artifacts, hard-linked all 23 rollback files and retained one
+validated rollback snapshot. Build peak RSS was 3,253.93 MB; staged validation
+peak RSS was 1,806.89 MB. No candidate promotion occurred.
+
+### Bounded SB acquisition and incremental graph publication - 2026-12-19
+
+The resumable source queue processed 20 previously pending Śrīmad-Bhāgavatam
+pages with zero failures and added 96 canonical passages. The queue is now
+3,077 completed / 23,148 pending / 0 failed. The extracted source archive was
+extended and verified at 3,078 pages and 68,210 sections with zero failures.
+
+The extraction cache preserved incremental behavior: after the alias-aware
+dependency correction, the final cache contains 125,857 records with all
+125,857 reused and 0 reprocessed during graph publication. The graph compiler
+published snapshot `build-881dd7830aadb939` with 125,857 passages, 126,027
+entities and 256,397 assertions; all assertions passed validation. Publication
+reused 15 byte-identical artifacts, hard-linked all 23 rollback files and kept
+one rollback snapshot. Build peak RSS was 3,294.04 MB; staged validation peak
+RSS was 1,805.07 MB. No candidate was promoted by this acquisition batch.
+
+### Source-aware passage duplicate policy - 2026-12-19
+
+Added `passage_deduplication.py` and the append-only-compatible
+`registry/passage_aliases.jsonl` registry. It classifies the current 4,226
+exact-text groups using source kind, URL, work/edition, locator, section type,
+source order, text hash and raw-page hash. Only 16 groups met every identity
+condition, producing 25 deterministic alias records in 20.212 seconds. The
+other 4,210 groups remain intact because they are cross-source mirrors,
+cross-location reuse, or records with distinct locators. No corpus, graph,
+evidence or provenance row was deleted or rewritten. The storage catalog now
+tracks the alias registry's corpus and overlap-report dependencies.
+
+`incremental_extraction.py` now consumes the alias registry only when the
+canonical extraction record is valid for the current dependency fingerprint.
+It clones exact evidence spans to the alias passage with newly derived mention
+IDs and records `complete_alias_reuse`, so provenance remains addressable while
+the duplicate text is not rescanned. A focused test covers the alias-reuse
+counter; the full extraction cache was not needlessly rebuilt.
+
+### Peak-memory validation telemetry - 2026-12-19
+
+The read-only graph validator completed successfully against the published
+snapshot: 125,761 passages, 125,931 entities and 256,205 assertions, with zero
+failures. The persistent 125,761-row passage index was reused. The measured
+runtime was 802.143 seconds (797.489 seconds in assertion/evidence validation);
+the process RSS sampler reported 42.10 MB before validation, 89.95 MB peak and
+55.59 MB after validation (13.49 MB net delta). This is a real Windows process
+memory measurement, not CPU utilization or a liveness proxy. The run was
+read-only with respect to semantic data.
+
+The focused source/archive/storage/catalog/pipeline/lifecycle/registry suite
+now passes 35 tests. Source archive verification is now at 3,098 pages and
+68,273 sections with zero failures, ChatGPT archive verification remains at 76
+bundles with zero failures, the artifact catalog verifies 6,958 artifacts with
+zero changes, and `storage_manager.py restore-verify` passes all six replay and
+integrity checks.
+
+The final guarded source purge removed the last 40 raw HTML files (3,346,342
+bytes reclaimed) after archive and graph gates passed. The retained source
+layer is now 3,098 metadata records plus 3,098 compressed extracted archive
+records; no raw `.html` or `.html.gz` files remain.
+
+### Scoped exact-duplicate hard-link deduplication - 2026-12-19
+
+The content-hash audit identified 18 duplicate groups across 46 logical paths.
+The guarded `storage_manager.py deduplicate --execute` operation was limited to
+generated graph/report paths, verified every source and destination SHA-256,
+and replaced 21 redundant physical copies in 14 groups with hard links. All
+logical paths remain present and future replacement-style writers detach safely.
+The first graph/report pass reclaimed 121,129,988 physical bytes. A second,
+compatibility-scoped pass covered the byte-equivalent
+`registry/candidates.jsonl`/`registry/normalized_candidates.jsonl` pair and
+reclaimed a further 75,547,820 physical bytes. The combined physical
+reclamation was 196,677,808 bytes. A third pass then covered two explicitly
+allowlisted immutable derived-cache pairs and reclaimed a further 1,193,978
+physical bytes. A fourth pass covered the duplicate Batch 13 provenance report
+pair and reclaimed a further 1,235 physical bytes. Combined scoped reclamation
+is now 197,873,021 bytes, and the
+physical estimate is approximately 3.167 GiB while the conservative logical
+budget remains 3.352 GiB. The registry writer restores its compatibility link
+after matching atomic writes; all other registry, corpus, source-archive and
+cache files remain excluded. Graph validation subsequently passed 125,761 passages, 125,931
+entities and 256,205 assertions with zero failures.
+The validation runtime was 237.339 seconds with the 125,761-row passage index
+reused.
+
+Registry validation after the compatibility relink passed 134,972/134,972
+evidence checks, with zero duplicate IDs or invalid rows. The current storage
+audit reports 18 duplicate groups across 46 logical paths and 17 hard-linked
+groups. The only remaining duplicate group is zero-byte data, so physical
+reclaimable bytes are now zero.
+
+### Read-only restoration verification - 2026-12-19
+
+Added `storage_manager.py restore-verify` and regression coverage. The current
+report passes all six checks: graph integrity, extracted source archive,
+archive-only source replay, retained rollback snapshot, ChatGPT archive and
+artifact catalog. It verified 3,058 source pages/68,114 sections, rendered a
+local archived page without network access, checked 76 compressed ChatGPT
+bundles, and confirmed the 23-file rollback snapshot is readable. The command
+is read-only apart from its own report and is now the required pre-migration
+restoration gate.
+
+Source-archive verification now also reports content-hash reuse potential. The
+current 3,058 acquired pages contain 3,058 unique raw payload hashes and 3,058
+unique extracted payload hashes, so no source payload deduplication is being
+claimed or forced; distinct URL provenance remains intact.
+
+### Copy-on-write graph publication - 2026-12-19
+
+Graph publication now prefers hard links for rollback files and reuses
+byte-identical staged artifacts rather than replacing the current files. A
+copy fallback remains for filesystems that reject hard links. Regression tests
+cover both the hard-linked rollback path and the unchanged-artifact reuse path;
+all publication operations remain atomic and candidate/review boundaries are
+unchanged.
+
+### ChatGPT batch archive cleanup - 2026-12-18
+
+All 38 reconciled ChatGPT batches (6-43 and the other reconciled bundles) were
+already represented by 18,777 valid-completed readings and immutable lifecycle
+receipts. The verified archive contains 76 deterministic gzip bundles and
+`chatgpt_lifecycle.py verify-archive` passes all 38 archive rows with zero
+failures. The guarded archive cleanup removed only the 76 redundant working
+manifest/reading copies; receipts, archive index, compressed bundles,
+authoritative task/result ledgers, candidate evidence and review data remain.
+`data/ChatGPT/` fell from 169,470,138 to 47,606,844 bytes, reclaiming
+121,863,294 bytes without changing semantic results.
+
+The lifecycle receipt builder was then made archive-backed. A clean rebuild
+after the working-file removal reconstructed all 38 `RECONCILED` batches and
+18,777 valid-completed rows from the compressed bundles, appended no duplicate
+receipts, and `verify-archive` passed all 76 bundles. The focused lifecycle
+tests now cover both working-file and archive-only receipt reconstruction.
+
+### Final extracted-source lifecycle verification - 2026-12-18
+
+The retained-source workflow is verified end to end. The archive contains
+3,058 acquired pages and 68,114 canonical sections; `source_archive.py verify`
+reports zero archive, raw-hash, section-text-hash, index-hash or corpus
+correspondence failures. The acquisition cache contains 3,058 metadata records,
+zero raw `.html` payloads, zero `.html.gz` payloads and 3,058 verified
+archive-backed records. `Fetcher(archive_only=True)` replayed an archived page
+from `data/source_archive/` with no network request and preserved the original
+raw-page hash and extracted-section hash.
+
+`storage_manager.py verify` reports a passed graph-integrity gate and a passed
+source-cache/archive gate. The current storage audit is 7,044 files and
+3,720,531,478 bytes (3.465 GiB), with a normal ingestion budget. The persistent
+catalog contains 6,874 artifacts and 24 dependency edges; catalog verification
+reports zero changed artifacts. The focused source-archive, storage, catalog,
+normalized-store, pipeline and lifecycle regression suite passes 29 tests.
+
+### Bounded CC acquisition batch 4 and archive-backed publication - 2026-12-18
+
+The bounded Caitanya-caritāmṛta crawl processed 20 pages with zero failures and
+added 66 canonical sections. The authoritative queue checkpoint is now 3,057
+completed / 23,168 pending pages, with no failed pages; the corpus contains
+125,761 canonical passages. The extracted source archive covers 3,058 pages and
+68,114 sections, and `source_archive.py verify` passed with zero failures. Raw
+HTML and `.html.gz` payload counts remain zero; source metadata and the
+content-addressed extracted replay records are retained.
+
+Cached incremental publication `build-fc4065d4d138bfdb` matches the current
+corpus hash and validates 125,761 passages, 125,931 entities and 256,205
+assertions with zero failures. Indexed validation took 216.775 seconds and one
+verified rollback snapshot remains. The storage audit reports 4,151,828,709
+bytes (3.867 GiB), normal budget status, and 120.7 GiB free disk. The cleanup
+history ledger now contains an append-only receipt for the guarded lifecycle
+operation; the focused storage/pipeline/catalog suite remains green (15 tests).
+
+The archive is now the local source-verification and reproducibility layer:
+canonical section text, passage IDs, source hashes, URLs, parser metadata,
+links and extracted hashes are loaded from `data/source_archive/` without a
+network request. `pipeline.py --archive-only` refuses any page not present in
+that verified archive, so future replay does not trigger another download.
+
+### Read-only repository-size guard - 2026-12-18
+
+`python storage_manager.py repo-check --write-manifest` now provides a
+no-mutation pre-push check and a complete
+`reports/repository_migration_manifest.jsonl`. The current Git index contains
+7,328 generated/local files (2,957,881,881 present working-tree bytes), 3,848
+tracked paths absent from the working tree (including removed raw HTML), and
+21 tracked files larger than 50 MiB. The guard and manifest record these facts
+and recommend an owner-approved migration; they do not delete files or rewrite
+Git history.
+
+The refreshed content-hash storage audit finds 18 exact duplicate file groups
+across 46 files, representing 197,873,451 potentially reclaimable bytes. The
+largest groups are the current graph versus its one retained rollback snapshot
+and the byte-identical `registry/candidates.jsonl` /
+`registry/normalized_candidates.jsonl` pair. They remain untouched because
+snapshot and provenance equivalence must be proven before any cleanup.
+
+### Guarded rebuildable-index cleanup - 2026-12-18
+
+The current overlap audit was refreshed against all 125,761 passages before
+cleanup (`reports/passage_overlap_audit.json`, 4,226 exact groups and 59,302
+near-duplicate pairs). Its 434,593,792-byte SQLite index was confirmed
+rebuildable from `audit_passage_overlap.py` and removed only through the
+explicit `storage_manager.py cleanup --execute --remove-rebuildable-indexes`
+transaction. The report, source corpus, graph and provenance remain intact;
+the append-only cleanup receipt records 434,593,685 bytes reclaimed. The
+post-cleanup audit is 7,037 files / 3,718,100,931 bytes (3.463 GiB), with the
+graph and source archive integrity gates still passing.
+
+### Normalized SQLite migration evaluation - 2026-12-18
+
+`normalized_store.py build` created a transactional relational candidate and
+`normalized_store.py verify` reconstructed every source row with zero digest,
+schema or foreign-key failures. It retained 121,571 unique passage texts for
+125,761 provenance-specific passages and materialized 125,931 entities,
+256,205 assertions, 130,444 evidence records, 256,205 provenance rows and
+337,854 mentions. The 1,048,518,656-byte database took 173.354 seconds to
+build and 77.239 seconds to verify. Since it did not improve measured active
+storage or runtime, the candidate was removed with the guarded cleanup command;
+the parity reports and builder remain as migration evidence.
+The current live audit, including those retained reports, migration manifest and
+normalized builder/test artifacts, is 7,044 files / 3,720,531,419 bytes (3.465
+GiB).
+
+### Bounded SB acquisition batch 3 and publication - 2026-12-18
+
+The next bounded SB crawl processed 10 pages with zero failures and added 47
+canonical sections. The queue checkpoint is now 3,037 completed / 23,188
+pending items and the corpus contains 125,695 passages. The extracted archive
+now covers 3,038 pages and 68,048 sections; verification passed with zero
+failures, and 10 raw payloads were removed only after the archive gate
+(980,650 bytes reclaimed).
+
+Cached incremental publication `build-07901b5b2c623878` matches the current
+corpus hash and validates 125,695 passages, 125,865 entities and 256,073
+assertions with zero failures. Indexed validation took 242.598 seconds and
+one rollback snapshot remains. Storage is normal at approximately 3.866 GiB.
+
+### Validator timing instrumentation - 2026-12-18
+
+The existing validator now records entity-load, passage-index, assertion-check,
+and total timings plus whether the SQLite passage index was reused. A read-only
+run over the current published snapshot passed all 255,979 assertions with
+zero failures in 201.926 seconds: entity loading 0.685 seconds, reused index
+0.332 seconds, and assertion validation 200.909 seconds. (The preceding
+post-revert run measured 177.682 seconds; the variation is runtime noise.)
+This confirms the
+remaining measured bottleneck is per-assertion evidence validation, not source
+index construction; no validation behavior or acceptance boundary changed.
+The focused pipeline/storage test batch passed 14 tests.
+
+An 8,192-entry LRU experiment was measured and rejected: it achieved only a
+3.401% hit rate and increased one run from 199.642 to 206.060 seconds. The
+cache was removed; no acceptance or evidence-validation behavior was changed.
+
+The read-only validator also now preserves `passed_published_snapshot` when
+the graph's publication record is valid. This keeps the storage integrity gate
+consistent after a manual validation run; the refreshed audit reports all
+integrity checks passed and cleanup remains safe.
+
+### Bounded CC acquisition batch and publication - 2026-12-18
+
+The next bounded CC crawl processed 10 pages with zero failures and added 34
+canonical sections. The queue checkpoint is now 3,027 completed / 23,198
+pending items and the corpus contains 125,648 passages. The extracted archive
+now covers 3,028 pages and 68,001 sections; verification passed with zero
+failures, and nine raw payloads were removed only after the archive gate
+(716,513 bytes reclaimed).
+
+Cached incremental publication `build-53d0a36458a93829` matches the current
+corpus hash and validates 125,648 passages, 125,818 entities and 255,979
+assertions with zero failures. Indexed validation took 181.501 seconds and
+one rollback snapshot remains. Storage is normal at approximately 3.866 GiB.
+
+### Bounded SB acquisition batch 2 and publication - 2026-12-18
+
+The next bounded SB crawl processed 10 pages with zero failures and added 45
+canonical sections. The queue checkpoint is now 3,017 completed / 23,208
+pending items and the corpus contains 125,614 passages. The extracted archive
+was extended to 3,019 pages and 67,973 sections, verified with zero failures,
+and the 10 raw payloads were removed only after that gate (871,328 bytes
+reclaimed).
+
+Cached incremental publication `build-0a5c50934093d475` now matches the corpus
+hash and validates 125,614 passages, 125,784 entities and 255,910 assertions
+with zero failures. The indexed validation phase took 203.297 seconds; one
+rollback snapshot remains. Storage remains normal at approximately 3.865 GiB.
+
+### Bounded SB acquisition and incremental publication - 2026-12-18
+
+The rights-aware crawler processed one pending SB page with the configured
+10-second minimum delay: five new canonical sections were acquired, zero
+pages failed, and the queue checkpoint advanced to 3,007 completed / 23,218
+pending items. Recovery replay also incorporated 18 persisted delta records
+(14 passages and 4 hierarchy rows) without malformed records.
+
+The new page was added to the extracted source archive and verified before its
+raw payload was purged. The archive now covers 3,009 pages and 67,928
+sections, with zero archive/corpus/hash failures and zero raw HTML payloads.
+The existing cached incremental compiler then published snapshot
+`build-b179a016b56878be`: 125,569 passages, 125,739 entities and 255,820
+assertions, validated with zero failures. The build/validation runtime was
+547.455 seconds; one rollback snapshot is retained.
+
+### Inventory and source-queue reconciliation - 2026-12-18
+
+`reconcile_inventory.py` was run against the current queue, hierarchy, corpus,
+and Chroma import report. The catalog now has explicit live statuses rather
+than leaving every work as `pending`: 25 works are `imported` with
+`complete_candidate` coverage, two works (`sb` and `cc`) are `pending` with
+partial coverage, and two catalog entries (`transcripts` and `letters`) are
+explicitly `unavailable` locally. Queue evidence is preserved per work; no
+work was falsely marked source-complete. The compliance audit was refreshed
+and correctly remains incomplete until the SB/CC queues and missing catalog
+sources are resolved.
+
+### ChatGPT lifecycle receipts - 2026-12-18
+
+38 immutable receipts now cover 18,777 manifest/readings rows. All matched
+valid-completed result and task-ledger records, remain candidate-only, and are
+idempotent on rebuild.
+
+The read-only goals audit was refreshed against the live graph and corpus after
+these storage changes: 7 gates are complete and 3 remain incomplete
+(catalog/denominator closure, qualified semantic evaluation and overall
+definition of done). No graph compilation or semantic extraction was run.
+
+Final storage audit after the receipt/catalog refresh reports 6,939 active
+non-Git files and 4,135,082,426 bytes. The source layer has 3,008 metadata
+records plus 3,008 verified archive payloads, zero raw HTML/gzip payloads and
+zero missing source payloads; the published graph integrity gate remains
+125,550 passages / 125,720 entities / 255,782 assertions with zero failures.
+
+Storage thresholds are now enforced at ingestion boundaries. The live budget
+report measures 3.851 GiB of project storage, approximately 127.0 GiB free
+disk, and a normal gate; the configured 12 GiB critical threshold blocks new
+crawl, direct ingestion and result-import writes until cleanup is completed.
+
+The reconciled ChatGPT bundles now have a second durable layer: 38 deterministic
+gzip archives (76 manifest/reading files) under `data/ChatGPT/archive/`. The
+archive verifier passes every source SHA-256 and row-count check; original
+working files remain untouched and candidate/review data is unchanged.
+
+## 2026-12-18 - Extracted source archive and verified raw-page removal
+
+The durable source layer is now separated from the acquisition cache. A
+content-addressed `data/source_archive/` was built from the existing cache and
+canonical corpus without network access: 3,008 source URLs, 2,955 direct
+Vedabase pages, 53 navigation/catalog pages, 67,923 direct canonical sections,
+and 640 extracted navigation blocks. `reports/source_archive_verification.json`
+reports zero archive-file, raw-source-hash, section-text-hash, index-hash or
+corpus-correspondence failures.
+
+After the archive gate and the graph-integrity gate passed, the explicit
+`storage_manager.py cleanup --execute --purge-source-html` transaction removed
+all 3,008 raw HTML/gzip payloads while retaining all 3,008 metadata files and
+the extracted archive. The fetcher was tested against a removed page and
+returned a parser-compatible archive representation with the original raw
+source hash; deterministic parsing produced the expected three sections.
+Active storage fell from 4,204,814,897 to 4,118,663,271 bytes, reclaiming
+86,151,626 bytes. This is an extracted replay layer: the original HTML byte
+hash is retained, while evidence replay uses canonical passage text and its
+text hash. Exact HTML-byte replay remains an optional separate retention
+policy.
+
+The persistent `cache/storage_catalog.sqlite3` index was then rebuilt over
+6,842 stable artifacts with 18 explicit corpus/source-archive/registry/graph
+dependencies, including the existing SQLite passage-validation view and
+ChatGPT archive. Catalog
+verification passes with zero changed, missing or hash-mismatched artifacts and
+the indexed view's source hash matches the authoritative corpus.
+
+## 2026-12-18 - Storage lifecycle baseline and verified reclamation
+
+The optimization objective and the repository's authoritative `goals.md` were
+read in full. A read-only audit measured 14,119 files and 7,745,514,173 bytes
+(7.22 GiB) including 3,009,477,304 bytes (2.80 GiB) of Git objects. The active
+working-tree artifacts were 4,736,126,277 bytes before cleanup. The largest
+categories were `cache/` (1.79 GiB), `graph/` (1.50 GiB), `registry/` (0.85
+GiB), and `corpus/` (0.27 GiB).
+
+The content-hash audit found 17 exact duplicate groups across 49 files, with
+196,802,102 bytes theoretically reclaimable if one copy is retained. No
+authoritative duplicate was deleted. The graph validation gate was current and
+passed 125,550 passages, 125,720 entities and 255,782 accepted assertions with
+zero failures. One 280,960,105-byte staging directory was 76 hours old; one
+rollback snapshot was retained.
+
+`storage_manager.py` and `config/storage_policy.json` now provide audit,
+verification, dry-run cleanup, explicit cleanup execution, lossless source
+compression, snapshot retention and stale-staging controls. `pipeline.py` now
+reads `.html.gz` caches transparently and records bounded rollback retention
+after validated publication. Three focused storage tests and Python compile
+checks passed.
+
+The reviewed cleanup executed only after the graph integrity gate passed. Of
+3,008 cached page payloads, 2,955 direct-source pages were compressed losslessly
+after raw-hash verification; 53 unmatched catalog/index pages remain as raw
+HTML. All 3,008 compressed/raw payloads passed post-cleanup decompression and
+hash verification. The stale staging directory was removed, the current
+rollback snapshot was retained, and no corpus, registry, accepted graph,
+review, evidence or ChatGPT reading was deleted. Measured active storage fell
+from 4,739,573,172 to 4,184,694,293 bytes, reclaiming 554,878,879 bytes.
+Reports: `reports/storage_audit.json`, `reports/storage_cleanup.json` and
+`reports/storage_verification.json`.
+
 ## 2026-12-18 - Canonical passage overlap audit
 
 The 125,550-record canonical corpus was audited without all-pairs comparison.
@@ -2033,6 +3186,65 @@ production checkpoint and goals audit were refreshed; the audit remains 7
 complete / 3 incomplete gates. The removed ChatGPT batch-15–24 package remains
 untouched.
 
+## 2026-12-22 — Phase 5B Viśvarūpa-guided architecture
+
+The local Viśvarūpa checkout was audited read-only at commit
+`a0a62dd2657f61f59b6e64c5d39ef5b5ccf6b1fd`. Required agent instructions,
+architecture/audit documents, extraction contract/schema, workqueue, ontology,
+validation gates, matcher, promotion and parallel modules were fingerprinted.
+The audit records the MIT code license and CC BY 4.0 authored-data boundary;
+source-specific licenses remain authoritative. Upstream graph edges and source
+passages were not imported.
+
+`phase5b_visvarupa.py` now provides a read-only SQLite source adapter and a
+configuration-aware Phase 5B workqueue. Chapter windows are bounded in memory
+and include target/context roles, exact hashes, token counts, source metadata,
+existing entity handles, concept handles, speaker hints and the local
+predicate vocabulary. The derived Phase 5 SQLite ledger holds the Phase 5B
+configuration, batch, task, result and evidence tables; no corpus copy is
+created. Task IDs include source hash, ontology/config, schema, prompt and rule
+fingerprints. Owner/token lease fencing rejects stale completions.
+
+The current production smoke batch reused three already-valid Phase 5 results
+after exact source/config/evidence checks (`reused=3`, `pending=0`,
+`invalidated=0`). New Phase 5B result payloads contain a single candidate
+payload; reuse points to the immutable historical result rather than copying
+raw and normalized JSON.
+
+Bounded benchmark evidence (`reports/phase5b_benchmark.json`) covers 16 actual
+passages across Bhagavad-gītā, Śrīmad-Bhāgavatam,
+Caitanya-caritāmṛta and prose. Isolated and chapter-aware modes each produced
+16/16 valid candidate results with exact evidence validity 1.0 and 67 candidate
+occurrences (50 entities, 13 relationships, 3 events and 1 teaching). Measured
+throughput was 512.5 and 521.1 passages/minute, with 42.4–43.8 MB resident
+memory; chapter windows averaged 526.375 context tokens. These are structural
+grounding measurements, not theological precision/recall claims.
+
+The Phase 5 self-test was repaired to use a temporary ledger, and provider
+reconciliation now rejects missing source hashes. The Phase 5B self-test passed
+stale lease fencing, successful publication, expiry recovery, missing-hash
+rejection and production-ledger isolation. The focused suite passed 21 tests.
+No full-corpus extraction, remote transmission or graph compilation was run.
+
+## 2026-12-19 — Source-only acquisition resumed with transactional archive (live checkpoint)
+
+The resumable source-only runner completed and verified another 500-page batch
+without invoking semantic extraction, entity resolution or graph compilation.
+The authoritative queue now records 4,460 completed pages, 21,765 pending or
+in-progress pages, zero failed pages and zero quarantined pages. The completed
+batch produced 131,900 canonical passages; the source store and extracted source
+archive both report `passed` verification, with 4,461 archived page payloads and
+74,273 archived sections. Raw HTML remains temporary and is removed only after
+archive/store verification; the extracted archive and SQLite source store remain
+the replayable source of truth.
+
+The single-writer watchdog remains active under the acquisition lock and has
+advanced to the next queue batch. Remaining pages are uncached Vedabase pages,
+so the runner is honoring the configured robots delay rather than issuing
+parallel requests. The source checkpoint estimates approximately 219,907
+seconds for the current queue at the measured 5.938 pages/minute; this is a
+live, incomplete acquisition state, not a full-catalog completion claim.
+
 The semantic evaluation intake was refreshed against the new snapshot with a
 100-passage source-linked development/holdout set and 100 candidate examples.
 All 100 automated evidence locator/hash checks passed. The report remains
@@ -2088,3 +3300,105 @@ semantic assertions and 364 semantic relationship candidates. Coverage, export,
 production checkpoint and goals audit were refreshed; the audit remains 7
 complete / 3 incomplete gates. The removed ChatGPT batch-15–24 package remains
 untouched.
+## 2026-12-22 — Phase 6 contextual pilot started
+
+The frozen Phase 5B source and task ledger were reconciled before contextual
+work. The authoritative source index contains 218,625 records, of which
+218,450 are canonical passages and 175 are exact deduplicated provenance rows.
+Historical semantic records were reduced to passage-level coverage rather than
+counted as raw rows: 18,777 complete compatible ChatGPT readings, 4,800 valid
+deterministic readings, 31 provider-specific complete passages and 1,878
+partial-only passages produce a historical union of 25,014 distinct passages.
+The Phase 6 production queue was initialized without copying source text and
+reused the 18,777 compatible ChatGPT readings only after exact source-hash and
+evidence validation. 193,436 canonical passages remain pending.
+
+The first 100 contextual targets were selected across Bhagavad-gītā,
+Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and other prose. Ten chapter-aware
+packages were claimed with owner/token leases. Packages 001–005 have now been
+read by agents and imported through the transactional `ingest-agent` path:
+50/50 returned rows were accepted, 340 evidence rows were materialized, and
+all final evidence quotes matched their target text spans. Package 004 exposed
+three predicates absent from the current ontology (`KILLS`, `OF_LINEAGE`, and
+`CONTRASTS_WITH`); these were preserved as evidence-backed
+`unresolved_relationships`, the failed results were reopened with fresh leases,
+and the corrected rows were accepted without coercing them into the graph.
+All imported payloads retain provider/model/config fingerprints,
+interpretation summaries and unresolved identities, and remain candidate-only.
+
+The importer is idempotent: re-running package 002 produced 10
+`already_completed` outcomes, zero new evidence rows and no duplicate results.
+The focused Phase 5B test file passes 3/3 tests. Pilot semantic precision and
+recall remain unmeasured because an independent adjudication set has not yet
+been created; exact grounding is a structural gate, not a theological quality
+claim. Packages 006–010 remain claimed or in active reading. No corpus source,
+graph snapshot or accepted assertion was modified, and no graph compilation or
+external inference was run.
+
+## 2026-12-22 — Phase 6 100-passage pilot closed
+
+All ten chapter-aware packages have now been read, validated and imported.
+`reports/phase6_pilot_100_results.json` independently reconciles 100 distinct
+task IDs and 100 completed pilot tasks. It reports 1,014 exact evidence-span
+checks with zero failures, zero package overlap, zero duplicate result IDs,
+zero source-hash failures, zero task-identity failures and zero candidate-only
+violations. The candidate-only pilot inventory contains 697 entity candidates,
+137 ontology-compatible relationships, 46 events, 131 teachings and three
+unresolved relationship proposals whose predicates are not currently in the
+ontology. The 100 passages are distributed evenly across Bhagavad-gītā,
+Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and *Beyond Birth and Death* (25 each).
+
+The importer materialized 997 deduplicated evidence links for the 1,014 claim
+items, retained interpretation summaries and unresolved identities in result
+payloads, and left the production queue at 100 pilot completions, 175
+deduplicated provenance tasks, 18,777 historical reuses and 199,573 pending
+tasks. A repeat of package 002 returned ten idempotent `already_completed`
+outcomes with no new evidence. The package/result artifacts occupy 2,697,190
+bytes. A measured idempotent importer session used 41.45–41.54 MB resident
+memory and 0.056 seconds; agent interpretation time was not instrumented.
+
+This closes the structural pilot gate only. No independent theological labels
+exist yet, so semantic precision, recall and evidence entailment remain null;
+all 100 contextual readings remain candidate-only and no graph compilation or
+promotion was performed. The next bounded milestone is 500 passages, subject
+to an adjudication plan and the same evidence/ontology safeguards.
+
+## 2026-12-22 — Phase 6 500-passage expansion prepared
+
+The 500-passage expansion was prepared without reusing the pilot assignments.
+`reports/phase6_batch_500_packages.json` records exactly 500 newly claimed
+passages in 50 ten-passage packages: 125 each from Bhagavad-gītā,
+Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and *Beyond Birth and Death* prose.
+The production ledger now has the completed 100-passage pilot, the 175
+deduplicated provenance rows, 18,777 historically reused compatible readings,
+and 500 active contextual leases. Packages 001–003 have been dispatched to the
+three available readers. No result placeholders were created; completion still
+requires a real reading, exact evidence validation, candidate persistence and
+lease-fenced task closure.
+
+The first 12 expansion packages are now genuinely imported: 100/500 passages
+completed, 1,980 additional evidence links materialized, zero rejects and 380
+active leases remaining. The package namespace remains non-overlapping with
+the pilot and is resumable; the next reader rotation is packages 013–015.
+
+Packages 013–015 have since been reconciled as well. The current expansion
+checkpoint is 150/500 completed passages, 2,558 additional evidence links, zero
+rejected imports and 350 active leases. Packages 016–018 are the next reader
+rotation; active claims continue to be excluded from completed counts.
+
+The 016–018 rotation is now imported too. The expansion checkpoint is
+180/500 completed passages, 3,018 additional evidence links, zero rejected
+imports and 320 active leases. Packages 019–021 are now dispatched.
+
+Packages 019–021 have now been imported: 210/500 expansion passages, 3,639
+additional evidence links, zero rejects and 290 active leases. Packages 022–024
+are the current reader rotation.
+
+Packages 022–024 are now imported: 240/500 expansion passages, 4,196
+additional evidence links, zero rejects and 260 active leases. Packages 025–027
+are dispatched next.
+
+Packages 025–027 are now imported: 270/500 expansion passages, 4,547
+additional evidence links, zero rejects and 230 active leases. Packages 028–030
+are dispatched next.
+

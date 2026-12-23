@@ -1,5 +1,309 @@
 # Blocker register
 
+## Phase 5 architecture checkpoint - 2026-12-22
+
+The architecture and bounded benchmark gates are complete. No source or graph
+integrity blocker remains. Full-corpus semantic extraction is intentionally
+pending a provider-quality/adjudication gate: the deterministic benchmark
+proves throughput, exact evidence validation and recovery behavior, but it
+does not establish qualified theological precision or recall. Those metrics
+remain explicitly unqualified until independent labels are available.
+
+The published graph snapshot predates the frozen source expansion, as required
+by the Phase 5 constraint not to rebuild the graph. The Phase 5 ledger keeps
+that distinction explicit and does not promote or overwrite historical
+semantic artifacts. Current ledger status is 218,625 source/task rows, 4,800
+completed deterministic benchmark tasks, 175 deduplicated tasks, 3
+intentionally invalidated self-test tasks, and 213,647 pending tasks.
+
+The architecture gate itself is passed in
+`reports/phase5_architecture_acceptance.json`. Remaining work is a semantic
+quality/adjudication decision for any provider-specific full-corpus run, not a
+source, persistence, recovery or evidence-integrity failure. Rate limiting and
+failed-task retry controls are available for that future run.
+
+## Phase 4 source consolidation completed - 2026-12-22
+
+No active source-consolidation blocker remains. The source archive, canonical
+JSONL export, and rebuilt SQLite store reconcile successfully and are frozen
+by `reports/source_freeze_manifest.json`. One catalog/navigation root page is
+present in the archive/store but not the 26,225-item acquisition queue; it has
+zero extracted sections and is documented as an expected denominator
+difference. Twenty-one source-cache metadata entries still have no raw payload,
+but the extracted archive manifest has no missing payloads and independent
+archive verification passed, so they do not represent lost extracted evidence.
+
+Exact normalized-text duplicates are intentionally retained with source
+locations for provenance review. No canonical source representation was
+deleted. No active acquisition lock or worker remains; historical
+`.source_acquisition.lock.stale-*` markers are retained as provenance. The
+semantic graph remains a separate, unfrozen workstream and was not modified
+by this phase.
+
+## Source-only acquisition completed - 2026-12-22
+
+No active acquisition blocker remains. The authoritative queue is exhausted at
+26,225 completed pages with zero pending or in-progress items. The final
+receipt reports 218,625 canonical passages, zero failures and zero quarantines;
+archive and SQLite store verification passed independently. Raw HTML cleanup is
+complete, the acquisition lock is absent, and both workers have exited. The
+semantic/graph pipeline was intentionally left untouched; any remaining graph
+work is outside this source-acquisition objective.
+
+## Verified source-only recovery batch checkpoint - 2026-12-22 (recovered loop batch 2)
+
+The recovered source-only worker completed another 500-page batch. The durable
+receipt records 23,787 completed pages, 2,438 pending pages, 210,704 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-22 (recovered loop batch 1)
+
+After recovering an interrupted source-only worker, the resumed loop completed
+another 500-page batch. The durable receipt records 23,287 completed pages,
+2,938 pending pages, 209,074 canonical passages, and zero failures or
+quarantines; archive and SQLite store verification passed and the graph
+snapshot remained unchanged. The remaining blocker is the unfinished source
+coverage queue, not a detected integrity failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-21 (resumed loop batch 6)
+
+The resumed source-only worker completed another 500-page batch. The durable
+receipt records 22,451 completed pages, 3,774 pending pages, 206,302 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-21 (resumed loop batch 5)
+
+The resumed source-only worker completed another 500-page batch. The durable
+receipt records 21,951 completed pages, 4,274 pending pages, 204,683 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-21 (resumed loop batch 4)
+
+The resumed source-only worker completed another 500-page batch. The durable
+receipt records 21,451 completed pages, 4,774 pending pages, 203,051 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-21 (resumed loop batch 3)
+
+The resumed source-only worker completed another 500-page batch. The durable
+receipt records 20,951 completed pages, 5,274 pending pages, 201,429 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-21 (resumed loop batch 2)
+
+The resumed source-only worker completed another 500-page batch. The durable
+receipt records 20,451 completed pages, 5,774 pending pages, 199,796 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Verified source-only recovery batch checkpoint - 2026-12-21 (resumed loop batch 1)
+
+The resumed source-only worker completed another 500-page batch. The durable
+receipt records 19,951 completed pages, 6,274 pending pages, 198,191 canonical
+passages, and zero failures or quarantines; archive and SQLite store
+verification passed and the graph snapshot remained unchanged. The remaining
+blocker is the unfinished source coverage queue, not a detected integrity
+failure.
+
+## Source-only worker recovery - 2026-12-21
+
+The acquisition worker exited after the queue reached 19,451 completed pages,
+leaving one recoverable `in_progress` page and a stale PID lock. No failure,
+quarantine, or temporary archive/store file was found. Exactly one source-only
+loop has been resumed and is progressing; the remaining blocker is still the
+unfinished source coverage queue, not an integrity failure. The last durable
+500-page receipt (19,096 completed) passed archive and SQLite store verification.
+
+## Verified resumed source-only batch checkpoint - 2026-12-21 (cumulative batch 20)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 15,096
+completed and 11,129 pending pages, 179,419 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-21 (cumulative batch 19)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 14,596
+completed and 11,629 pending pages, 177,240 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-21 (cumulative batch 18)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 14,096
+completed and 12,129 pending pages, 175,029 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-20 (cumulative batch 17)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 13,596
+completed and 12,629 pending pages, 172,833 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-20 (cumulative batch 16)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 13,096
+completed and 13,129 pending pages, 170,707 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-20 (cumulative batch 15)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 12,596
+completed and 13,629 pending pages, 168,458 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-20 (cumulative batch 14)
+
+The resumed source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The authoritative queue records 12,096
+completed and 14,129 pending pages, 166,303 canonical passages, and zero
+failures/quarantines. The loop has begun the next batch; the remaining blocker
+is the open source coverage queue, not a detected integrity failure.
+
+## Verified resumed source-only batch checkpoint - 2026-12-20 (cumulative batch 13)
+
+The worker was safely resumed after its prior process terminated. The resumed
+loop completed 500 pages with archive and SQLite store verification passed.
+The authoritative queue records 11,596 completed and 14,629 pending pages,
+164,066 canonical passages, and zero failures/quarantines. The remaining
+blocker is the open source coverage queue, not a detected integrity failure.
+
+## Verified source-only batches 7-12 checkpoint - 2026-12-20
+
+The source-only worker completed six additional 500-page batches with archive
+and SQLite store verification passed for each. The latest receipt records
+10,832 completed and 15,393 pending pages, with zero failures/quarantines.
+Batch 13 is active; the remaining blocker is the open source coverage queue,
+not a detected integrity failure.
+
+## Verified source-only batch checkpoint - 2026-12-20 (batch 6)
+
+The source-only worker completed a sixth 500-page batch with archive and
+SQLite store verification passed. The queue records 7,832 completed and
+18,393 pending pages, with zero failures/quarantines. The remaining blocker is
+the open source coverage queue, not a detected integrity failure.
+
+## Verified source-only batch checkpoint - 2026-12-20 (batch 5)
+
+The source-only worker completed a fifth 500-page batch with archive and
+SQLite store verification passed. The queue records 7,332 completed and
+18,893 pending pages, with zero failures/quarantines. The remaining blocker is
+the open source coverage queue, not a detected integrity failure.
+
+## Verified source-only batch checkpoint - 2026-12-20 (batch 4)
+
+The source-only worker completed a fourth 500-page batch with archive and
+SQLite store verification passed. The queue records 6,832 completed and
+19,393 pending pages, with zero failures/quarantines. The remaining blocker is
+the open source coverage queue, not a detected integrity failure.
+
+## Verified source-only batch checkpoint - 2026-12-20 (batch 3)
+
+The source-only worker completed a third 500-page batch with archive and
+SQLite store verification passed. The queue records 6,332 completed and
+19,893 pending pages, with zero failures/quarantines. The remaining blocker is
+the open source coverage queue, not a detected integrity failure.
+
+## Verified source-only batch checkpoint - 2026-12-20
+
+The source-only worker completed another 500-page batch with archive and SQLite
+store verification passed. The queue records 5,832 completed and 20,393 pending
+pages, with zero failures/quarantines. The remaining blocker is the open source
+coverage queue, not a detected integrity failure.
+
+## Verified source-only batch checkpoint - 2026-12-19
+
+The repaired source-only worker completed another 500-page batch with archive
+and SQLite store verification passed. The queue records 5,332 completed and
+20,893 pending pages, with zero failures/quarantines; the next batch is active.
+The remaining blocker is coverage volume, not a detected integrity failure.
+
+## Live source-only acquisition status - 2026-12-19
+
+The repaired source-only worker remains active. The authoritative queue records
+5,215 completed pages, 21,009 pending pages, one in progress, and zero failures
+or quarantines. The remaining blocker is the still-open authorized source queue;
+semantic and graph work remains intentionally untouched until this acquisition
+track is complete.
+
+## Queue-write retry repair - 2026-12-19
+
+| ID | Issue | Impact | Current handling / resolution needed |
+|---|---|---|---|
+| B105 | A second source-only writer hit `PermissionError: [WinError 5]` during atomic queue replacement. | The writer stopped before fetching the next page; repeated interruptions would make the long acquisition run unreliable. | Repaired `_write_json`/`_write_jsonl_atomic` with fsync and bounded exponential retry/backoff in `_atomic_replace`; preserved the temp artifact and restarted one loop. Monitor the repaired run for recurrence. |
+
+## Live source-only continuation - 2026-12-19
+
+The prior source-only writer terminated during an atomic Windows queue-file
+replacement. The newer temp queue was parseable and contained the completed
+page that had already been persisted to the archive, corpus and source store.
+The queue was promoted only after checking that all existing item IDs and
+completed IDs were preserved and that failure/quarantine counts did not regress.
+One resumable loop is active again.
+
+| ID | Issue | Impact | Current handling / resolution needed |
+|---|---|---|---|
+| B103 | A source-only writer hit `PermissionError: [WinError 5]` during `os.replace(discovery_queue.json.tmp, discovery_queue.json)`. | The process stopped after durable page publication but before the queue rename; an unguarded restart could have reprocessed the page or discarded the newer queue state. | Resolved for this interruption by promoting the validated temp queue, preserving a pre-recovery backup and writing `reports/source_acquisition_queue_recovery.json`. Continue the single locked loop and monitor for recurrence. |
+| B104 | The authorized source queue remains open after recovery. | 4,646 pages are complete and 21,584 remain pending/in-progress; full source-corpus closure is not yet achieved. | Keep the source-only loop active under the robots delay; do not invoke semantic extraction or graph compilation from this checkpoint. |
+
+## Source-only checkpoint - 2026-12-19
+
+The source acquisition track is now independent of semantic and graph work.
+After 130 source-only pages, 3,727 pages are completed and 22,498 remain
+pending; zero pages failed or were quarantined. The source archive and indexed
+store verify cleanly, while the last graph snapshot remains unchanged. The
+remaining source blocker is coverage volume, not graph integrity.
+
+| B102-S | Authorized source queue remains open. | 22,498 discovered pages remain pending after 3,727 completed pages; no failed pages are present. | Continue restart-safe bounded source-only acquisition; do not trigger graph builds from source checkpoints. |
+
+| B102-G | Semantic quality remains provisional and unadjudicated. | This source-only initiative intentionally performs no semantic extraction or promotion. | Preserve the existing candidate/review lifecycle and evaluate semantics in a separate future stage. |
+
+## Current-state update - 2026-12-19
+
+The latest validated checkpoint contains 127,874 canonical passages from 3,597
+completed source pages, with 22,628 pages pending and zero failed pages. The
+extracted source archive contains 3,598 pages and 70,227 sections; raw HTML has
+been removed after hash/archive/graph gates, and archive-only replay and
+restoration verification pass. The remaining blockers are source inventory
+closure and qualified semantic adjudication, not raw-page retention.
+
+| B101 | The authoritative source queue remains open after the latest bounded SB/CC acquisitions. | The current checkpoint contains 127,874 passages from 3,597 completed pages, with 22,628 pages still pending and zero failed pages; SB and CC remain partial, while `transcripts` and `letters` are explicitly unavailable locally. | Continue the existing restart-safe, rights-aware acquisition in bounded batches and reconcile each source delta through archive verification, incremental extraction and one validated graph publication. |
+
+| B102 | Semantic quality is still provisional and unadjudicated. | Structural evidence/hash validation is clean, but the 100-row evaluation intake has no independent qualified labels; precision, recall, entailment, identity, modality and event metrics remain null. | Keep all model/in-agent semantic outputs candidate-only and obtain independent qualified development/held-out annotations before promotion or quality claims. |
+
+| B100 | Existing Git history/index still contains large generated artifacts. | The read-only repository guard and complete migration manifest report 7,328 tracked generated/local files (2,957,881,881 present working-tree bytes), 3,848 tracked paths absent from the working tree after guarded cleanup, and 21 tracked files over 50 MiB. Removing or rewriting them is a repository-history operation and is not safe to perform implicitly. | Keep the guard and `reports/repository_migration_manifest.jsonl` active; perform an owner-approved migration or history rewrite separately, with a verified local backup. |
+
+| B98 | Storage lifecycle migration is only partially complete. | The extracted source archive, guarded raw-page removal, persistent artifact/dependency catalog and ChatGPT receipt/archive are verified. A normalized SQLite candidate now passes exact parity, but its 1.048 GiB footprint and measured build/verification cost provide no current benefit, so JSONL remains authoritative. | Preserve the parity reports and revisit a SQLite cutover only when a measured workload/storage advantage and rollback plan exist. |
+
+| B99 | Historical derived reports were not synchronized to the current graph snapshot. | `goals_compliance_audit.py` was rerun read-only after storage changes; the current audit now reports 7 complete and 3 incomplete gates against the live 125,550-passage validation. Older milestone reports remain historical rather than authoritative. | Resolved for the current compliance audit; retain older reports as historical and do not treat them as live baselines. |
+
 | B97 | The overlap audit found 54 same-source, same-URL exact duplicate record groups in the canonical corpus. | These rows share normalized and raw text hashes but have distinct passage IDs; deleting or merging them without confirming canonical section identity could alter evidence lineage and graph counts. The other exact/near overlaps are provenance-classified mirrors or intentional scriptural reuse. | Keep the 54 groups unchanged until a source-aware deduplication policy identifies the canonical record, preserves aliases/evidence, and proves graph-output equivalence. |
 
 | B96 | ChatGPT batches 6–43 are structurally integrated, but their semantic assertions remain candidate-only. | 18,777 readings are source/hash/ontology-valid and fully ledger-completed, yet no qualified reviewer has adjudicated entailment, entity identity, relation direction, event interpretation or theological distinctions; accepted graph counts therefore exclude model assertions. | Preserve all evidence and provenance in the candidate/review lifecycle; obtain independent semantic adjudication before any promotion. This is separate from the open source acquisition and rights/coverage blockers below. |
@@ -178,3 +482,24 @@ retained for historical audit. The authoritative current baseline is now:
 | B88 | The bounded CC queue remains open after the latest acquisition pass. | The authoritative corpus now has 122,462 passages and 2,219 completed pages, but 24,006 queue items remain pending; CC remains partial and strict catalog denominators are unavailable. | Continue the existing restart-safe, rights-aware SB/CC acquisition in bounded batches. Reconcile each source delta through incremental discovery and one validated publication; do not claim full catalog coverage. |
 
 | B89 | The bounded SB queue remains open after the latest acquisition pass. | The authoritative corpus now has 122,929 passages and 2,319 completed pages, but 23,906 queue items remain pending; SB remains partial and strict catalog denominators are unavailable. | Continue the existing restart-safe, rights-aware SB/CC acquisition in bounded batches. Reconcile each source delta through incremental discovery and one validated publication; do not claim full catalog coverage. |
+
+| B90 | Inventory status metadata had not been reconciled with the live queue and corpus after the storage lifecycle work. | The catalog previously showed all 29 works as pending even though local evidence supports 25 imported works, two partial works, and two unavailable works. This obscured acquisition state without changing source data. | Resolved as a metadata correction by running `reconcile_inventory.py`; `reports/inventory_reconciliation.json` now records per-work queue, navigation, corpus, and Chroma evidence. The inventory gate remains open because SB/CC are partial and strict catalog denominators/missing sources are unresolved. |
+
+| B91 | A bounded SB acquisition temporarily advanced the corpus beyond the published graph snapshot. | The checkpoint reached 125,569 passages while the prior graph remained at 125,550; source/archive verification was valid but graph-bound validation was intentionally stale during the incremental build. | Resolved by the cached incremental publication `build-b179a016b56878be`; graph validation now matches the current corpus hash with 125,569 passages, 125,739 entities, 255,820 assertions, and zero failures. |
+| B92 | The authoritative source queue is still open after the latest source-only checkpoint. | 4,460 pages are complete and 21,765 remain pending/in-progress; the current measured throughput is 5.938 pages/minute under the configured robots delay, so full closure is not yet achieved. | The single-writer watchdog remains active. Continue checkpointed acquisition; preserve the extracted archive and source store, and do not treat this live checkpoint as full-catalog completion. |
+
+| B93 | Phase 5B structural validation is complete, but deterministic schema/grounding checks do not establish theological precision or recall. | The bounded BG/SB/CC/prose benchmark produced valid candidate payloads and exact evidence, but no independent adjudication labels exist for qualified semantic metrics. | Keep all Phase 5B outputs candidate-only; create an independently reviewed development/holdout set before semantic promotion or 95% quality claims. |
+| B94 | Full-corpus Phase 5B extraction and graph publication remain intentionally unrun. | The read-only adapter, configuration-aware queue, strict hash/evidence checks, reuse, fencing and recovery are verified on bounded samples only. | Select an authorized provider/configuration through the existing quality gate, then process bounded batches; do not transmit source text or compile the graph from this architecture benchmark alone. |
+| B99 | The Phase 6 100-passage pilot is structurally complete but not semantically adjudicated. | All 100 tasks passed exact evidence/hash/task/ontology checks, yet semantic precision, recall and theological entailment remain unmeasured. | Resolved the pilot-return blocker; proceed to the bounded 500-passage batch only with an independent review set planned, retaining every result candidate-only. |
+| B100 | The current ontology does not contain every semantically useful predicate proposed by contextual readers. | Package 004 proposed `KILLS`, `OF_LINEAGE`, and `CONTRASTS_WITH`; accepting them directly would violate the ontology gate, while coercing them would distort meaning. | Preserve unsupported predicates in candidate-only `unresolved_relationships` with exact evidence and an explicit proposed predicate; require a separately reviewed ontology change before promotion. |
+| B101 | Structural evidence validity is not semantic adjudication. | The imported 100-passage pilot has exact quote/span/hash validity and ontology-domain checks, but no independent labels for theological precision, recall or entailment. | Build an independently reviewed development/holdout set before any semantic promotion; keep all contextual outputs candidate-only and do not claim quality targets. |
+| B102 | The 500-passage expansion has been claimed but only its first packages are under contextual reading. | 500 unique tasks are reserved in 50 packages; no placeholders or inferred completions exist, and the ledger correctly shows them as claimed until actual readings are imported. | Continue bounded reader rotation and import each package through `ingest-agent`; preserve all claims and recover leases if the session stops. |
+| B103 | The 500-passage expansion is partially processed. | 100/500 passages are imported and 400 remain claimed; this is genuine progress but not the 500-passage milestone. | Continue packages 013 onward through the same contextual read/validate/persist workflow; do not count active claims as completed readings. |
+| B104 | The 500-passage expansion remains in progress after a third bounded import round. | 300/500 passages are now accepted with 4,506 exact evidence checks and zero structural failures; 200 tasks remain claimed, so the expansion gate is not complete. | Continue packages 031 onward through the same contextual read/validate/persist workflow. Preserve candidate-only status and do not count active claims as completed readings. |
+| B105 | The 500-passage expansion remains in progress after packages 031–035. | 350/500 passages are accepted with 5,388 exact evidence checks and zero structural failures; 150 tasks remain claimed, so the expansion gate is not complete. | Continue packages 036 onward through the same contextual read/validate/persist workflow. Preserve candidate-only status and do not count active claims as completed readings. |
+| B106 | Structural completion of the 500-passage contextual expansion does not establish semantic precision or theological entailment. | All 500 rows pass task/hash/span/candidate-only checks, but no independent qualified adjudication has measured entity resolution, relationship precision/recall or teaching correctness. | Keep all 5,332 entity, 1,033 relationship, 373 event and 675 teaching candidates candidate-only. Build an independently labeled development/holdout set before any promotion or quality claim. |
+| B107 | The completed 500-passage expansion produced no reference, causal-claim or cross-text-link rows, and no explicit speaker/listener metadata rows. | The arrays are supported by the importer and the package audit records zero values for these fields; this is a semantic coverage gap, not evidence that the corpus contains no such material. | Future package instructions now explicitly require these arrays and attribution metadata when source-supported. Treat the current zero counts as an unresolved extraction-quality limitation and do not infer absence. |
+| B108 | The 1,000-passage expansion and full-corpus semantic run have not started. | The 500-passage structural gate passed, but independent semantic adjudication is still missing; starting another large batch before quality review would scale unmeasured errors. | Keep the 500-passage checkpoint as the production baseline. Build and adjudicate a labeled development/holdout set, then authorize the next bounded batch without graph publication or automatic promotion. |
+| B109 | The 1,000-passage expansion is prepared but not yet semantically processed. | 1,000 new tasks are claimed in 100 packages; only packages 001–003 are currently dispatched, so active claims are not completed readings. | Continue bounded contextual reading/import with the same source/hash/evidence gates. Do not count leases as completed and do not publish or promote candidates. |
+| B110 | The 1,000-passage expansion is only partially processed; comparison adjudication is complete but not qualified theological review. | 250/1,000 new passages are accepted with zero structural failures. All 20 comparison rows have independent agent labels, but recall is null and the labels are development signals rather than qualified scholarly judgments. | Continue bounded imports. Preserve the comparison artifact, build an exhaustive/qualified evaluation set before quality claims, and keep all candidates unpromoted. |
+| B111 | The 1,000-passage expansion remains in progress after the latest reconciliations. | 480/1,000 new passages are accepted with zero structural failures; 520 remain claimed. The independent comparison remains a development signal with null recall, not qualified theological adjudication. | Continue the existing non-overlapping reader/import rotation. Keep candidate-only outputs, preserve exact evidence, and do not compile or promote until the batch and qualified review gates are complete. |

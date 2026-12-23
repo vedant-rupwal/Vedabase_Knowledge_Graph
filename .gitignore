@@ -3,3 +3,27 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.pyc
+
+# Generated knowledge artifacts are managed by the local storage lifecycle
+# and published through rights-aware artifact snapshots, not ordinary source
+# commits. Existing tracked files are intentionally not removed by this rule.
+cache/**
+corpus/**
+graph/**
+registry/**
+data/ChatGPT/**
+data/source_archive/**
+data/source_store/**
+data/source_quarantine/**
+reports/**
+
+# Keep small policy/configuration and documentation under version control.
+!cache/.gitkeep
+!corpus/.gitkeep
+!graph/.gitkeep
+!registry/.gitkeep
+!data/ChatGPT/.gitkeep
+!data/source_archive/.gitkeep
+!data/source_store/.gitkeep
+!data/source_quarantine/.gitkeep
+!reports/.gitkeep

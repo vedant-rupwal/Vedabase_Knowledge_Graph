@@ -1,5 +1,435 @@
 # Vedabase graph implementation tracker
 
+## Phase 6 Viśvarūpa-guided contextual semantic extraction (2026-12-22)
+
+| Acceptance criterion | Status | Evidence |
+|---|---|---|
+| Historical semantic reconciliation at passage level | Complete | `reports/phase6_historical_semantic_reconciliation.json`: 218,450 canonical eligible passages; 18,777 compatible ChatGPT rows; 4,800 valid deterministic rows; 25,014 historical-union passages; 193,436 remaining eligible pending. |
+| Production Phase 6 queue initialized | Complete | `cache/semantic_phase5/semantic_phase5.sqlite3`: 218,625 source-indexed task rows (218,450 canonical, 175 exact deduplicated), with 18,777 compatible historical results reused after strict hash/evidence checks. |
+| Contextual configuration and local Viśvarūpa reuse | Complete | `phase5b_visvarupa.py`, `PHASE6_CONTEXT_CONFIG`, read-only source adapter, chapter windows, ontology fingerprints, lease fencing and candidate-only result boundary. |
+| 100-passage representative pilot packages | Complete | Ten 10-passage packages were read and imported. `reports/phase6_pilot_100_results.json` records 100/100 completed pilot passages and no overlap. |
+| Actual contextual readings and exact evidence | Passed structurally | The pilot produced 1,014 exact evidence checks with zero failures, 997 deduplicated evidence links, and no source/task/hash violations. Package 004's unsupported predicates were retained as `unresolved_relationships` and retried, not coerced into accepted graph predicates. |
+| Transactional agent-result importer | Complete | `ingest-agent` CLI in `phase5b_visvarupa.py`; claim owner/token fencing, source/hash checks, required arrays, ontology/evidence validation, candidate-only metadata preservation, idempotent retry and failed-result reopening. `tests/test_phase5b_visvarupa.py`: 3 passed. |
+| Independent quality adjudication | Pending | Exact grounding and ontology checks pass; no independently labeled theological precision/recall set has yet been adjudicated. No promotion or graph compilation has occurred. |
+| 500/1,000 contextual batches | Complete (500/500) | `reports/phase6_batch_500_results.json` independently reconciles all 50 packages: 500/500 unique rows accepted, 7,444 exact evidence checks, zero hash/task/span/candidate-only failures, zero active or invalidated tasks, and a successful idempotent retry. |
+| 1,000-passage contextual batch | 480/1,000 imported; processing continues | `reports/phase6_batch_1000_packages.json` records 1,000 new, non-overlapping canonical assignments in 100 ten-passage packages. 480 new passages are accepted with zero rejects; 520 leases remain active. Packages 001-026, 029-051 are reconciled; all outputs remain candidate-only. |
+| Contextual vs deterministic comparison | Complete development adjudication | `reports/phase6_semantic_comparison.json` contains 20/20 independently reviewed rows from three reviewers with zero malformed/mismatched labels. Contextual relationship precision among labeled claims is 0.856 versus deterministic 0.344; recall remains null and no promotion is authorized. |
+
+### Phase 6 pilot gate result
+
+The 100-passage pilot is now complete and passed structural acceptance:
+`reports/phase6_pilot_100_results.json` records 100/100 distinct package rows,
+100/100 completed pilot tasks, no package overlap, no duplicate result task IDs,
+1,014 exact evidence-span checks with zero failures, zero source-hash or task
+identity failures, and zero candidate-only violations. The pilot produced 697
+entity candidates, 137 ontology-compatible relationship candidates, 46 event
+candidates, 131 teaching candidates and 3 unresolved ontology-predicate
+relationship proposals. Work distribution is 25 Bhagavad-gītā, 25
+Śrīmad-Bhāgavatam, 25 Caitanya-caritāmṛta and 25 *Beyond Birth and Death*
+prose passages. All 100 remain candidate-only; no graph compilation or
+promotion occurred. Import artifacts occupy 2,697,190 bytes. Agent reading
+time and semantic precision/recall remain unmeasured until independent
+adjudication; structural grounding is not a theological quality claim.
+
+### Phase 6 500-passage expansion checkpoint
+
+Prepared as a separate namespace with
+`python phase5b_visvarupa.py prepare-expansion --limit 500 --batch-size 10
+--batch-prefix phase6_batch_500`. The report
+`reports/phase6_batch_500_packages.json` records exactly 500 selected and
+claimed passages in 50 independent packages (125 each from Bhagavad-gītā,
+Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and other prose), with no reuse of the
+completed pilot task IDs. Packages 001–003 are dispatched to the three
+contextual readers. No readings are fabricated and no task is marked complete
+until its candidate payload and exact evidence are persisted.
+
+The first 12 expansion packages are now imported (100/500 passages), with
+1,980 new evidence links, zero rejects and 380 active leases. Packages 013–015
+are the next dispatched reader set; all remaining assignments remain
+recoverable claims rather than completed semantic work.
+
+Packages 013–015 are now imported too: 150/500 expansion passages completed,
+2,558 additional evidence links and zero rejected imports. Packages 016–018 are
+dispatched next, while 350 assignments remain active leases.
+
+Packages 001–030 are now imported: 300/500 expansion passages completed,
+4,506 exact evidence checks and zero rejected imports. The independent report
+`reports/phase6_batch_500_results.json` records 3,249 entity candidates, 596
+relationship candidates, 179 event candidates, 465 teaching candidates and 17
+unresolved relationship proposals. Packages 031–033 are dispatched next; 200
+assignments remain active leases. All results remain candidate-only and no graph
+compilation or promotion has run.
+
+Packages 001–035 are now imported: 350/500 expansion passages completed,
+5,388 exact evidence checks and zero rejected imports. The queue has 150 active
+leases; packages 036–038 are the next bounded reader round. The independent
+report currently records 3,872 entity candidates, 750 relationship candidates,
+241 event candidates, 508 teaching candidates and 17 unresolved relationship
+proposals. All results remain candidate-only.
+
+All 50 packages are now imported and reconciled. The final
+`reports/phase6_batch_500_results.json` audit records 500/500 unique result rows,
+7,444 exact evidence checks, zero source-hash/task-identity/span/candidate-only
+failures, zero duplicate or unexpected tasks, zero active/invalidated tasks and
+13,767,110 bytes of bounded package/result artifacts. Candidate counts are 5,332
+entities, 1,033 relationships, 373 events, 675 teachings and 31 unresolved
+relationship proposals. Distribution is 125 passages each from Bhagavad-gītā,
+Śrīmad-Bhāgavatam, Caitanya-caritāmṛta and Beyond Birth and Death prose. A
+re-import of package 049 returned 10 `already_completed` rows without changing
+the ledger. All outputs remain candidate-only; semantic adjudication and graph
+publication are still pending.
+
+## Phase 5 scalable semantic extraction architecture (2026-12-22)
+
+| Acceptance criterion | Status | Evidence |
+|---|---|---|
+| Phase 4 evidence gate | Passed | `reports/phase5_phase4_acceptance.json`: restoration, ordered row parity, cache exceptions, semantic artifacts, catalog and ChatGPT 6-43 checks all pass. |
+| Direct authoritative source consumption | Complete | Engine indexes `data/source_store/source_store.sqlite3` and verifies the frozen source hash before opening work. |
+| Existing semantic reconciliation | Complete | `reports/phase5_semantic_reconciliation.json`: 106,881 external rows, 106,881 valid source links, zero mismatches, zero candidate-only violations. |
+| Indexed/resumable task ledger | Complete | `cache/semantic_phase5/semantic_phase5.sqlite3` contains source inputs, leased tasks, results, evidence references and external records with transactional commits. |
+| Candidate ontology arrays | Complete | Deterministic extraction persists entities, relationships, events and evidence-backed review-only teaching clauses; existing three-array results remain backward compatible. |
+| Duplicate extraction avoidance | Complete | 218,625 tasks indexed; 175 exact-text plus equivalent-context rows are deduplicated while retaining provenance task rows. |
+| Evidence deduplication | Complete | Evidence is stored once by passage/hash/span/quote and linked through `result_evidence`; benchmark evidence passed exact local validation. |
+| Session-scoped initialization | Passed | Benchmark report records one matcher/provider session for each run and no per-passage initialization. |
+| 100/500/1,000 benchmarks | Passed | `reports/phase5_architecture_benchmark.json` records throughput, memory, disk growth, validation time, candidate counts and zero tokens/cost. |
+| Recovery and failure tests | Passed | `reports/phase5_engine_self_test.json` covers rollback, expired leases, repeated reuse, invalid-result persistence, schema rejection and evidence checks. |
+| Rate limits and retry recovery | Passed | `phase5_semantic_engine.py` exposes `--rate-limit-per-minute` and `retry-failed`; failed-task requeue is bounded and leaves invalidated evidence untouched. |
+| Candidate-only boundary | Passed | Existing artifacts and Phase 5 results retain candidate-only status; no graph compilation or promotion occurred. |
+| Architecture acceptance gate | Passed | `reports/phase5_architecture_acceptance.json` aggregates all Phase 4, reconciliation, benchmark, recovery, evidence and isolation checks. |
+| Full-corpus semantic extraction | Pending quality gate | Architecture is ready; full-corpus processing is intentionally not started until provider/quality acceptance is approved. |
+
+## Phase 5 implementation files
+
+- `phase5_acceptance.py`
+- `phase5_semantic_engine.py`
+- `docs/phase5-semantic-extraction.md`
+- `tests/test_phase5_semantic_engine.py`
+
+## Phase 4 source consolidation and frozen checkpoint (2026-12-22)
+
+| Acceptance criterion | Status | Evidence |
+|---|---|---|
+| Storage baseline | Complete | `reports/source_storage_audit.json`: 53,350 files, 4,617,278,589 logical bytes, 4,420,013,449 estimated physical bytes; raw HTML count is zero. |
+| Operational source authority | Complete | `data/source_store/source_store.sqlite3` is the verified operational store; `data/source_archive/` is the immutable replay layer; `corpus/passages.jsonl` remains the deterministic export. |
+| Representation reconciliation | Passed | `reports/source_representation_reconciliation.json` reports exact corpus/SQLite passage-ID parity, 218,625 matching content hashes, matching archive/store page identities, and passed archive/store verification. |
+| SQLite stale metadata repair | Complete | `reports/source_store_rebuild.json` records temporary and final verification success and the old/new store hashes. |
+| Queue/page denominator reconciliation | Passed | 26,225 queue pages plus one catalog/navigation root page account for all 26,226 archive/store pages. |
+| Coverage report | Complete | `reports/source_coverage.json` records 26,226 pages, 218,625 passages, 27 acquired works, hierarchy/reference counts, and section-type coverage. |
+| Duplicate preservation | Complete | Full normalized exact-duplicate groups and source locations are persisted in `reports/source_exact_duplicate_groups.jsonl`; duplicates remain separate provenance records. |
+| Frozen checkpoint | Complete | `reports/source_freeze_manifest.json` is hash-pinned in `corpus/source_checkpoint.json`. |
+| Semantic/graph isolation | Verified | No semantic extraction, model inference, entity resolution, or graph compilation was run during Phase 4. |
+
+## Source-only acquisition completion (2026-12-22)
+
+| Acceptance criterion | Status | Evidence |
+|---|---|---|
+| Full source queue closure | Complete | `discovery_queue.json` records 26,225 completed pages and zero pending/in-progress items; final loop receipt is `status: exhausted`. |
+| Canonical source persistence | Complete | Final receipt and checkpoint record 218,625 canonical passages. |
+| Archive integrity | Passed | Independent archive verification checked 26,226 archive/index rows and 160,998 corpus correspondences; zero duplicate payload groups/records and zero failures. |
+| SQLite source-store integrity | Passed | Independent store verification reports 26,226 pages, 218,625 passages, zero quarantined records, zero failures, and `status: passed`. |
+| Temporary raw HTML cleanup | Complete | Recursive corpus scan found `0` `.html` files after archive/store verification. |
+| Source-only isolation | Verified | Final receipt graph snapshot before/after is `build-640f6a02ccd2db79`; no semantic or graph operations were invoked. |
+| Worker/lock cleanup | Complete | Acquisition lock is absent and both source-only worker PIDs have exited. |
+
+## Verified source-only recovery batch (2026-12-22, recovered loop batch 2)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 23,787 completed and 2,438 pending pages, with 210,704 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-22, recovered loop batch 1)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 23,287 completed and 2,938 pending pages, with 209,074 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-21, resumed loop batch 6)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 22,451 completed and 3,774 pending pages, with 206,302 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-21, resumed loop batch 5)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 21,951 completed and 4,274 pending pages, with 204,683 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-21, resumed loop batch 4)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 21,451 completed and 4,774 pending pages, with 203,051 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-21, resumed loop batch 3)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 20,951 completed and 5,274 pending pages, with 201,429 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-21, resumed loop batch 2)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; the authoritative queue records 20,451 completed and 5,774 pending pages, with 199,796 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified source-only recovery batch (2026-12-21, resumed loop batch 1)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe 500-page batch | Complete | Durable loop receipt records 500 succeeded pages; the queue records 19,951 completed and 6,274 pending pages, with 198,191 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; semantic and graph operation lists are empty. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Source-only recovery resumed (2026-12-21)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Recovery after worker exit | Verified | No acquisition process was alive; the stale PID lock and one recoverable `in_progress` queue item were identified, with no temporary files, failures, or quarantines. |
+| Single-writer restart | In progress | Exactly one `source_acquisition_loop.py` parent/worker pair is running; the built-in recovery path is processing the outstanding item. |
+| Durable integrity baseline | Passed through last receipt | The latest durable receipt records 19,096 completed pages with archive/store verification passed and the graph snapshot unchanged. |
+| Full source queue closure | Incomplete | Continue the resumed source-only loop until pending and in-progress counts reach zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-21, cumulative batch 20)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 15,096 completed and 11,129 pending pages, with 179,419 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-21, cumulative batch 19)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 14,596 completed and 11,629 pending pages, with 177,240 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-21, cumulative batch 18)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 14,096 completed and 12,129 pending pages, with 175,029 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-20, cumulative batch 17)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 13,596 completed and 12,629 pending pages, with 172,833 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-20, cumulative batch 16)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 13,096 completed and 13,129 pending pages, with 170,707 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-20, cumulative batch 15)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 12,596 completed and 13,629 pending pages, with 168,458 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-20, cumulative batch 14)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 12,096 completed and 14,129 pending pages, with 166,303 canonical passages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | The loop has begun the next source-only batch; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified resumed source-only batch (2026-12-20, cumulative batch 13)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Restart-safe resumed 500-page batch | Complete | New loop receipt records 500 succeeded pages; authoritative queue records 11,596 completed and 14,629 pending pages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remains `build-640f6a02ccd2db79`; no semantic/graph operations were invoked. |
+| Full source queue closure | Incomplete | Continue the resumed source-only loop until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batches 7-12 (2026-12-20)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Six resumed 500-page batches | Complete | Receipts for batches 7-12 each record 500 succeeded pages; latest receipt records 10,832 completed and 15,393 pending pages. |
+| Archive/store integrity | Passed | Every receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after remained `build-640f6a02ccd2db79`; semantic/graph operation lists remained empty. |
+| Full source queue closure | Incomplete | Batch 13 is active; continue until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batch completion (2026-12-20, batch 6)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Resumed 500-page batch | Complete | Latest loop receipt records 7,832 completed pages, 18,393 pending pages, and 500 succeeded pages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after is unchanged and semantic/graph operation lists are empty. |
+| Full source queue closure | Incomplete | Continue the source-only loop until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batch completion (2026-12-20, batch 5)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Resumed 500-page batch | Complete | Latest loop receipt records 7,332 completed pages, 18,893 pending pages, and 500 succeeded pages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after is unchanged and semantic/graph operation lists are empty. |
+| Full source queue closure | Incomplete | Continue the source-only loop until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batch completion (2026-12-20, batch 4)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Resumed 500-page batch | Complete | Latest loop receipt records 6,832 completed pages, 19,393 pending pages, and 500 succeeded pages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after is unchanged and semantic/graph operation lists are empty. |
+| Full source queue closure | Incomplete | Continue the source-only loop until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batch completion (2026-12-20, batch 3)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Resumed 500-page batch | Complete | Latest loop receipt records 6,332 completed pages, 19,893 pending pages, and 500 succeeded pages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after is unchanged and semantic/graph operation lists are empty. |
+| Full source queue closure | Incomplete | Continue the source-only loop until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batch completion (2026-12-20)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Resumed 500-page batch | Complete | Latest loop receipt records 5,832 completed pages, 20,393 pending pages, and 500 succeeded pages. |
+| Archive/store integrity | Passed | Receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after is unchanged and semantic/graph operation lists are empty. |
+| Full source queue closure | Incomplete | Continue the source-only loop until pending reaches zero, then perform final reconciliation. |
+
+## Verified source-only batch completion (2026-12-19)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Resumed 500-page batch | Complete | Latest `reports/source_acquisition_loop.jsonl` receipt records 5,332 completed pages, 20,893 pending pages, and 500 succeeded pages. |
+| Archive/store integrity | Passed | The receipt reports `archive_verification: passed` and `store_verification: passed`, with zero failed/quarantined pages. |
+| Source-only isolation | Verified | Graph snapshot before/after is unchanged and semantic/graph operation lists are empty. |
+| Full source queue closure | Incomplete | The next batch is active; continue until pending reaches zero, then run final reconciliation. |
+
+## Live source-only acquisition status (2026-12-19)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Repaired single-writer loop | In progress | The locked worker remains active; queue snapshot: 5,215 completed, 21,009 pending, one in progress, zero failed/quarantined. |
+| Source-only isolation | Verified for live run | No semantic extraction, entity resolution, graph compilation or graph validation was invoked. |
+| Full source queue closure | Incomplete | Continue the existing worker until pending reaches zero, then run final archive/store verification and reconciliation. |
+
+## Queue-write retry repair (2026-12-19)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Atomic queue persistence under transient Windows locks | Implemented and compiled | `source_acquisition._atomic_replace` now retries `PermissionError` with bounded exponential backoff; JSON writes flush/fsync first. |
+| Second queue-save interruption recovery | Complete for this incident | `reports/source_acquisition_queue_save_failure_2.json` preserves the temp queue and records that it contained no additional completed page. |
+| Resumed source-only processing | In progress | One loop is active again; the queue records 4,836 completed pages, 21,389 pending/in-progress pages and zero failures/quarantines. |
+| Full source queue closure | Incomplete | Continue the repaired loop until pending reaches zero and then run final archive/store verification. |
+
+## Live source-only continuation after queue-save recovery (2026-12-19)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Queue-save recovery | Complete for the interruption | `reports/source_acquisition_queue_recovery.json` records the guarded promotion of the newer parsed temp queue, the pre-recovery backup, preserved item/completed IDs and zero status regressions. |
+| Single-writer source loop | In progress | One `source_acquisition_loop.py` process is active under the acquisition lock; the queue records 4,646 completed pages and 21,584 pending/in-progress pages. |
+| Source integrity after recovery | Verified for recovered page | `sb/11/28/6-7` is present in the archive, canonical corpus and SQLite source store; no semantic or graph operation was invoked. |
+| Full source queue closure | Incomplete | Continue the resumable source-only loop until pending reaches zero, then perform final archive/store verification and completion reconciliation. |
+
+## Current source-only acquisition checkpoint - 2026-12-19
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Independent source acquisition | Implemented and exercised | `source_acquisition.py` completed 130 pages / 612 sections with zero failures or quarantines and explicitly records empty graph/semantic operation lists. |
+| Source/graph separation | Verified for current batches | Graph snapshot `build-640f6a02ccd2db79` is identical before and after source-only runs; no graph compilation or validation was invoked. |
+| Durable extracted source layer | Complete for current acquired pages | `data/source_archive/` contains 3,728 verified pages and 70,859 sections; raw HTML is temporary and currently absent. |
+| Transactional indexed source store | Complete for current corpus | `data/source_store/source_store.sqlite3` contains 128,486 passages, 123,946 unique texts, 755 blocks and 82,746 links; verification passed with zero failures. |
+| Provenance-preserving deduplication | Complete for current store | Text is deduplicated by hash while passage IDs remain distinct; direct-page updates preserve Chroma-derived rows sharing a URL. |
+| Source checkpoint separation | Complete | `reports/source_acquisition_checkpoint.json` and `corpus/source_checkpoint.json` are newer than the graph snapshot and remain separate from graph publication. |
+| Remaining acquisition | Open | 22,498 authorized discovered pages remain pending; continue bounded source-only batches under the existing robots/delay policy. |
+
+The graph definition of done remains separate and is not advanced by this
+source-only checkpoint.
+
+## Current verified extracted-source state - 2026-12-19
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Durable extracted source layer | Complete for acquired cache | `data/source_archive/` contains 3,598 content-addressed compressed records with 70,227 canonical sections, URL/raw hash/parser provenance and an index/manifest. |
+| Archive verification before removal | Complete | `reports/source_archive_verification.json`: 3,598 files and 70,227 corpus sections checked; zero failures. |
+| Raw HTML removal without redownload | Complete for current cache | The 40 newly acquired raw HTML payloads were removed only after archive and graph-integrity gates; current `.html` and `.html.gz` counts are zero. Metadata JSON remains and archive-only replay passes. |
+| Automatic archive-before-purge lifecycle | Implemented | Normal `pipeline.py build` now builds/reuses and verifies the extracted archive after validated graph publication, then invokes the existing guarded purge. Failures defer cleanup without invalidating the graph; clean-build comparison opts out. |
+| Evidence/reproducibility safeguards | Complete for extracted replay | Canonical content/text hashes, raw-page hashes, source URLs, parser version and section IDs remain. Exact original HTML bytes are not retained; this is an explicit policy boundary. |
+| Measured storage impact | Complete for this batch | The publication receipt in `reports/graph_validation.json` records 40 purged payloads and 3,422,462 reclaimed bytes; the current `reports/storage_cleanup.json` receipt confirms no raw payloads remain. `reports/storage_audit.json` records the current post-publication storage state. |
+| Persistent dependency catalog | Complete for current index | `cache/storage_catalog.sqlite3` contains 7,958 stable artifacts and 27 dependencies; catalog verification and restoration verification passed with zero missing or changed artifacts. |
+| Current graph publication | Complete and validated | Snapshot `build-640f6a02ccd2db79` contains 127,874 passages, 128,044 entities and 260,435 assertions; validation passed with zero failures. |
+
+The overall project remains incomplete because source inventory closure and
+qualified semantic adjudication are still open; this tracker does not declare
+the goals definition of done.
+
+## Extracted source archive lifecycle - 2026-12-18
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Durable extracted source layer | Complete for acquired cache | `data/source_archive/` contains 3,218 content-addressed compressed records with 68,754 canonical sections, URL/raw hash/parser provenance and an index/manifest. |
+| Archive verification before removal | Complete | `reports/source_archive_verification.json`: 3,218 files and 68,754 corpus sections checked; zero failures. |
+| Raw HTML removal without redownload | Complete for current cache | All 3,218 `.html`/`.html.gz` payloads were removed only after archive and graph-integrity gates. Metadata JSON remains; `pipeline.Fetcher` replays a parser-compatible representation from the archive. |
+| Evidence/reproducibility safeguards | Complete for extracted replay | Canonical content/text hashes, raw-page hashes, source URLs, parser version and section IDs remain. Exact original HTML bytes are not retained; this is documented as an explicit policy boundary. |
+| Measured storage impact | Complete for this batch | Current audit is approximately 3.359 GiB logical and 3.176 GiB estimated physical bytes; the scoped hard-link deduplication reclaimed 197,875,470 physical bytes and leaves zero physical reclaimable bytes in its allowlist. The latest guarded raw-source purge reclaimed 3,539,514 additional logical bytes. |
+| Persistent dependency catalog | Complete for current index | `cache/storage_catalog.sqlite3` indexes 7,198 stable artifacts and 27 explicit dependencies, including the SQLite passage-validation view, source-aware passage aliases, normalized-store parity inputs, storage-dedup reports and ChatGPT archive. Verification passed with zero changes/missing/hash mismatches and matching source hashes. |
+| ChatGPT lifecycle receipts/archive | Complete for reconciled bundles | 38 immutable receipts cover 18,777 rows; deterministic gzip archives under `data/ChatGPT/archive/` pass all 76 source-hash/row-count checks. The 76 redundant working files were cleaned after verification (121,863,294 bytes reclaimed), and receipt reconstruction now works from the archive. |
+| Storage budget enforcement | Complete for current policy | `storage_manager.py budget` reports approximately 3.355 GiB active storage, 121.4 GiB free disk and a normal/allowed gate. Crawl, direct ingestion and result import refuse new writes at the 12 GiB critical threshold; the gate has a focused regression test. |
+
+## Storage/lifecycle optimization batch - 2026-12-18
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Repository baseline | Complete for initial audit | `docs/optimization/storage-baseline.md` and `reports/storage_audit.json` record disk usage, Git objects, largest files, duplicate groups, cache, graph snapshots, staging, and current validation state. |
+| Exact duplicate file audit | Complete for initial audit | 17 groups / 49 files / 196,802,102 potentially reclaimable bytes; no authoritative record or Git history was removed. |
+| Lossless source cache lifecycle | Superseded by extracted archive | The raw cache was compressed and verified, then all 3,008 payloads were removed after archive verification. Metadata and archive-backed replay remain; `pipeline.py` reads `.html.gz` when present and the extracted archive when raw payloads are absent. |
+| Snapshot retention | Implemented and verified | `config/storage_policy.json` keeps one rollback snapshot; current `graph/.previous/build-655eaddeeb1c6fed` remains. Publication hook records retention results. |
+| Abandoned staging cleanup | Complete for identified directory | The 76-hour, 280,960,105-byte `graph/.staging/build-c7012f4deaaebe73` was removed only after the graph integrity gate passed. |
+| Cleanup accounting | Complete for this batch | Before 4,739,573,172 bytes; after 4,184,694,293 bytes; 554,878,879 bytes reclaimed. `reports/storage_cleanup.json` records actions and postconditions. |
+| Normalized storage / batch receipts | Pending | Existing JSONL remains authoritative during migration; implement immutable ChatGPT receipts and stable indexed views before removing duplicate artifacts. |
+
 ## Canonical passage overlap audit - 2026-12-18
 
 | Acceptance criterion | Status | Evidence / next work |
@@ -14,7 +444,7 @@
 
 | Acceptance criterion | Status | Evidence / next work |
 |---|---|---|
-| Bundle inventory and identity reconciliation | Complete | 38 batch pairs in `data/ChatGPT` were matched to 18,777 unique task IDs/readings; all manifests and readings are present, including reconstructed batch 6 and the 288/489-row batches 41/43. |
+| Bundle inventory and identity reconciliation | Complete | 38 batch pairs represented by the archive index in `data/ChatGPT/archive/` were matched to 18,777 unique task IDs/readings; reconstructed batch 6 and the 288/489-row batches 41/43 remain available in compressed form. |
 | Source and ontology validation | Complete | 18,777/18,777 rows passed current-passage lookup, source-hash, task identity, schema/prompt and ontology domain/range checks; exact evidence validation passed; zero rejected, duplicate or missing-passage rows. |
 | Durable result/task-ledger integration | Complete | `cache/task_exchange/results.jsonl` has 18,777 valid completed rows for these batches (20,989 overall); all 18,777 matching `cache/in_agent_semantic/task_ledger.jsonl` rows are completed. A post-crash repair updated ledger state without re-importing candidates. |
 | Candidate materialization and checkpoints | Complete | 28 durable staged chunks account for 13,777 rows; a separately durable 500-row first chunk plus the earlier 4,500 valid rows complete the 14,277-row reconciliation. Candidate files retain 6,387 relationships, 55,030 entities and 5,641 events. `reports/chatgpt_batches_6_43_integration.json` preserves the audit, chunk paths, provenance and candidate-only boundary. |
@@ -527,6 +957,15 @@ agree. This does not imply full catalog completion or semantic adjudication.
 | Derived artifacts | Complete | Coverage, graph export, production checkpoint, acquisition report and goals compliance audit refreshed. |
 | Full goals definition of done | Incomplete | SB remains partial because navigation discovery expanded its queue; CC, strict catalog denominators, qualified semantic evaluation and rights/edition scope remain open. |
 
+## Source acquisition lifecycle checkpoint (2026-12-19)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Source-only acquisition | In progress | The locked watchdog is active; 4,460 pages are completed and 21,765 remain pending/in-progress. No semantic or graph operations are run by this track. |
+| Durable extracted source retention | Complete for acquired pages | `data/source_archive` and `data/source_store/source_store.sqlite3` are the replayable stores; the latest archive and store verification reports both pass. |
+| Failure quarantine boundary | Clean at checkpoint | 0 failed and 0 quarantined pages. A failed page is not silently marked complete; retry/quarantine state remains in `discovery_queue.json`. |
+| Full source queue closure | Incomplete | Continue the existing single-writer acquisition loop until pending reaches zero, then run final archive/store verification and reconcile the completion manifest. |
+
 ## ChatGPT batch 13 import (2026-12-16)
 
 | Acceptance criterion | Status | Evidence / next work |
@@ -547,6 +986,21 @@ agree. This does not imply full catalog completion or semantic adjudication.
 | Incremental graph publication | Complete and validated | Snapshot `build-bcd60f1ba5c6653b` contains 120,326 entities, 330,240 mentions, 244,991 accepted assertions and 22,003 candidate assertions; all accepted assertions validate with zero failures. |
 | Derived artifacts | Complete | Coverage, graph export, production checkpoint, acquisition report and goals compliance audit refreshed. |
 | Full goals definition of done | Incomplete | SB/CC queues, strict catalog denominators, qualified independent semantic evaluation and rights/edition scope remain open. |
+
+## Phase 5B — Viśvarūpa-guided semantic extraction architecture (2026-12-22)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Audit local Viśvarūpa checkout and attribution | Complete | `reports/phase5b_upstream_audit.json` records clean commit `a0a62dd2657f61f59b6e64c5d39ef5b5ccf6b1fd`, required instructions/contracts/gates, MIT code license and CC BY 4.0 authored-data policy. |
+| Reuse/crosswalk boundary | Complete | Existing `reports/visvarupa_reuse_matrix.*`, `reports/visvarupa_ontology_crosswalk.*` and `registry/upstream_reconciliation.jsonl` remain candidate/provenance-only; no upstream edges or passages imported. |
+| Read-only source adapter | Complete | `phase5b_visvarupa.py::VisvarupaSQLiteAdapter` opens the frozen source SQLite in `mode=ro`, builds bounded chapter windows in memory and retains canonical IDs/hashes, section types, context/target roles and handles. |
+| Configuration-aware transactional workqueue | Complete | `phase5b_configs`, `phase5b_batches`, `phase5b_tasks`, `phase5b_results` and evidence tables share the derived Phase 5 ledger; config fingerprints are part of task identity, leases use owner/token fencing, and candidate persistence precedes completion. |
+| Historical reuse and strict evidence | Complete | Three valid Phase 5 results were reused in a production smoke batch only after exact source/config/evidence validation; missing source hashes, unsupported arrays/types/predicates, stale leases and quote/span mismatches are rejected. |
+| Legacy correctness repairs | Complete | Phase 5 provider reconciliation now requires exact source hashes; Phase 5 self-tests run in an isolated temporary ledger; three historical invalidated self-test rows are reconciled without mutation in `reports/phase5b_legacy_self_test_reconciliation.json`. |
+| Bounded isolated/chapter-aware benchmark | Complete | `reports/phase5b_benchmark.json`: 16 BG/SB/CC/prose passages, 16/16 valid in each mode, 1.0 exact-evidence validity, 67 candidate occurrences, 512.5 vs 521.1 passages/minute, 42.4–43.8 MB memory; no graph compile/transmission. |
+| Recovery and lease tests | Complete | `reports/phase5b_self_test.json` passes stale completion rejection, valid completion, expired-lease recovery, missing-hash rejection and production-ledger isolation. |
+| Focused regression tests | Complete | 21 tests pass across Phase 5B, Phase 5, source store/archive, task exchange and Viśvarūpa reuse adapters. |
+| Semantic quality and full-corpus extraction | Pending by design | Deterministic schema/grounding checks are not theological precision/recall. No full-corpus extraction, remote inference or graph publication was run; independent adjudication and authorization remain required. |
 
 ## ChatGPT batches 15–24 assignment preparation (2026-12-16)
 
