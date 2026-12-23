@@ -1,7 +1,0 @@
-{
-  "candidate_records_repaired": 0,
-  "invalid_evidence_records": 0,
-  "source": "persisted_spans_and_local_corpus",
-  "status": "evidence_repair_complete",
-  "valid_evidence_rows": 239532
-}
