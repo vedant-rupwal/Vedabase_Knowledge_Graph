@@ -195,6 +195,22 @@ class VisvarupaSQLiteAdapter:
         self._entities: list[dict[str, Any]] | None = None
         self._aliases: dict[str, list[dict[str, Any]]] | None = None
         self._matcher: MultiPatternMatcher | None = None
+        # A runner session repeatedly asks for neighbouring passages and hints.
+        # Keep these read-only caches on the adapter so retries and microbatches
+        # do not reopen the frozen SQLite store or rebuild the matcher.
+        self._passage_cache: dict[str, dict[str, Any]] = {}
+        self._chapter_cache: dict[str, list[dict[str, Any]]] = {}
+        self._hint_cache: dict[str, list[dict[str, Any]]] = {}
+        self._chapter_cache_limit = 64
+        self._passage_cache_limit = 10000
+
+    def _trim_read_caches(self) -> None:
+        # Keep the benefit of reuse without allowing an until-complete run to
+        # retain every chapter and passage in process memory.
+        while len(self._chapter_cache) > self._chapter_cache_limit:
+            self._chapter_cache.pop(next(iter(self._chapter_cache)))
+        if len(self._passage_cache) > self._passage_cache_limit:
+            self._passage_cache.clear()
 
     def _connect(self) -> sqlite3.Connection:
         if not self.db_path.exists():
@@ -226,29 +242,40 @@ class VisvarupaSQLiteAdapter:
         result: dict[str, dict[str, Any]] = {}
         if not ids:
             return result
+        missing_ids = [item for item in ids if item not in self._passage_cache]
+        if not missing_ids:
+            return {item: self._passage_cache[item] for item in ids}
         connection = self._connect()
         try:
-            for offset in range(0, len(ids), 300):
-                batch = ids[offset:offset + 300]
+            for offset in range(0, len(missing_ids), 300):
+                batch = missing_ids[offset:offset + 300]
                 marks = ",".join("?" for _ in batch)
                 rows = connection.execute(
                     f"SELECT p.*,t.content FROM passages p JOIN texts t ON t.text_hash=p.text_hash WHERE p.id IN ({marks})", batch
                 ).fetchall()
                 for row in rows:
                     value = self._row_to_dict(row)
-                    result[str(value["id"])] = value
+                    self._passage_cache[str(value["id"])] = value
         finally:
             connection.close()
-        return result
+        return {item: self._passage_cache[item] for item in ids if item in self._passage_cache}
 
     def _chapter_rows(self, passage: dict[str, Any]) -> list[dict[str, Any]]:
+        chapter_key = str(passage.get("chapter_key") or self._chapter_key(passage))
+        if chapter_key in self._chapter_cache:
+            return self._chapter_cache[chapter_key]
         connection = self._connect()
         try:
             rows = connection.execute(
                 "SELECT p.*,t.content FROM passages p JOIN texts t ON t.text_hash=p.text_hash WHERE p.page_url=? ORDER BY COALESCE(p.source_order,0),p.id",
                 (passage["url"],),
             ).fetchall()
-            return [self._row_to_dict(row) for row in rows]
+            values = [self._row_to_dict(row) for row in rows]
+            self._chapter_cache[chapter_key] = values
+            for value in values:
+                self._passage_cache.setdefault(str(value["id"]), value)
+            self._trim_read_caches()
+            return values
         finally:
             connection.close()
 
@@ -259,6 +286,9 @@ class VisvarupaSQLiteAdapter:
         self._matcher = MultiPatternMatcher([(key, key) for key in self._aliases])
 
     def _hints(self, text: str) -> list[dict[str, Any]]:
+        text_key = hashlib.sha256((text or "").encode("utf-8")).hexdigest()
+        if text_key in self._hint_cache:
+            return [dict(row, candidate_ids=list(row.get("candidate_ids") or []), candidate_types=list(row.get("candidate_types") or [])) for row in self._hint_cache[text_key]]
         self._registry()
         assert self._matcher is not None and self._aliases is not None and self._entities is not None
         rows: list[dict[str, Any]] = []
@@ -270,7 +300,8 @@ class VisvarupaSQLiteAdapter:
                 "candidate_types": sorted({str(item.get("type") or "Term") for item in candidates}),
                 "resolution": "resolved" if len(candidates) == 1 else "ambiguous",
             })
-        return rows
+        self._hint_cache[text_key] = rows
+        return [dict(row, candidate_ids=list(row.get("candidate_ids") or []), candidate_types=list(row.get("candidate_types") or [])) for row in rows]
 
     def build_window(self, passage_id: str, *, config: Phase5BConfig | None = None) -> dict[str, Any] | None:
         config = config or Phase5BConfig()

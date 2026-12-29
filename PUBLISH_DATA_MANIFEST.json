@@ -1,30 +1,89 @@
 {
   "version": "github-publish-snapshot-v4",
-  "generated_at": "2026-12-23T06:42:00Z",
+  "generated_at": "2026-12-29T00:08:49.648842+00:00",
   "destination": "vedant-rupwal/Vedabase_Knowledge_Graph",
   "branch": "phase6-publish",
-  "base_remote_commit": "30433dfaca43b5a99bd9b6a583bf7b26f175dd31",
   "content_policy": {
     "code_docs_tests_and_small_indexes": "stored at their original paths",
     "large_generated_payload": "stored as a compressed restorable archive",
-    "credentials": "excluded"
+    "credentials": "filename exclusions applied; review required"
   },
   "generated_payload": {
     "archive_format": "tar.gz",
-    "archive_sha256": "d8daf87a8ae4c01b904d107c4fcefcad246da0a886bc82cc95ecfb261cbf8d92",
-    "archive_bytes": 929589510,
-    "uncompressed_source_bytes": 4947253201,
-    "source_roots": ["cache", "registry", "data", "graph", "corpus", "reports"],
+    "archive_sha256": "e936349e4e53fe39373996d5a9e961178c1261797173035481875b88a95f331c",
+    "archive_bytes": 908594628,
+    "uncompressed_source_bytes": 4851349491,
+    "source_roots": [
+      "cache",
+      "registry",
+      "data",
+      "graph",
+      "corpus",
+      "reports"
+    ],
     "part_directory": "published_bundles",
     "part_prefix": "generated-data.tar.gz.part",
     "part_count": 11,
     "max_part_bytes": 90000000,
-    "restore_command": "python restore_published_bundle.py"
+    "restore_command": "python restore_published_bundle.py",
+    "parts": [
+      {
+        "name": "generated-data.tar.gz.part000",
+        "bytes": 90000000,
+        "sha256": "b5831bde328a4e9e80072ae13a864acd5e75fe4d419d3977d6c60c85fb54bb4b"
+      },
+      {
+        "name": "generated-data.tar.gz.part001",
+        "bytes": 90000000,
+        "sha256": "cd7a331679af21d3a8167e675c5120d5b7a06cc66870f8471f3ef4747ebaacb6"
+      },
+      {
+        "name": "generated-data.tar.gz.part002",
+        "bytes": 90000000,
+        "sha256": "475403ea35dbfa5c5bfa851b30ee457b10a0a97360c83e95025051cd1016b9ce"
+      },
+      {
+        "name": "generated-data.tar.gz.part003",
+        "bytes": 90000000,
+        "sha256": "e5aad6a77a6b90a78002964380e8029b4c5d0888e1573986fb95dbdf668eada4"
+      },
+      {
+        "name": "generated-data.tar.gz.part004",
+        "bytes": 90000000,
+        "sha256": "c88296c4efac035732a223ec54d71e0c336f0a1ec4ad0debe51c6a4eb5c3dfd9"
+      },
+      {
+        "name": "generated-data.tar.gz.part005",
+        "bytes": 90000000,
+        "sha256": "b2fdb1b12f65fb993e21cd59cc35b98dd0173d7a3d34a4dafd60beba1904dee8"
+      },
+      {
+        "name": "generated-data.tar.gz.part006",
+        "bytes": 90000000,
+        "sha256": "7738cbd5a5c71ae9446b70927b317287b22c2ea35dfd397e751a3ebec40ceca9"
+      },
+      {
+        "name": "generated-data.tar.gz.part007",
+        "bytes": 90000000,
+        "sha256": "46fec588bc908706ed4af14b3aa87c68bb241ec67653f43f7f18b3d21180bcf3"
+      },
+      {
+        "name": "generated-data.tar.gz.part008",
+        "bytes": 90000000,
+        "sha256": "5c3a2e72afeeaaf266c596d11e6cc20cc718745ea2724677e2125e72b99b499d"
+      },
+      {
+        "name": "generated-data.tar.gz.part009",
+        "bytes": 90000000,
+        "sha256": "9fb13ed5b99bb6fa37b6b45f3c1562106487bd17bac85f5b342f5ef83f2a2010"
+      },
+      {
+        "name": "generated-data.tar.gz.part010",
+        "bytes": 8594628,
+        "sha256": "76ba024ffd89be82b951bc3e7c62e49a04752b7ca89b27cd514564537bf5cb70"
+      }
+    ]
   },
   "historical_manifest": "PUBLISH_DATA_MANIFEST.v3.json",
-  "notes": [
-    "The archive contains the complete current generated-data tree under the listed source roots.",
-    "Parts must be concatenated in lexical order before extracting.",
-    "The existing master branch was not overwritten."
-  ]
+  "snapshot_inventory": "PUBLISH_SNAPSHOT_INVENTORY.json"
 }

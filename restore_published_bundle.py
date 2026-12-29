@@ -34,7 +34,7 @@ def main() -> None:
         raise SystemExit("archive SHA-256 mismatch; refusing to extract")
 
     with tarfile.open(archive, mode="r:gz") as bundle:
-        bundle.extractall(ROOT)
+        bundle.extractall(ROOT, filter="data")
     print(f"restored {len(parts)} parts ({payload['archive_bytes']} bytes) under {ROOT}")
 
 

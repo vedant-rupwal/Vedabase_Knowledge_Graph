@@ -517,6 +517,22 @@ the goals definition of done.
 | Derived artifacts | Complete | Coverage, graph export, production checkpoint and goals compliance audit refreshed against the new snapshot. |
 | Full goals definition of done | Incomplete | SB/CC queues, strict catalog denominators, qualified semantic evaluation and rights/edition scope remain open. |
 
+## P0-P1 semantic runner runtime optimization (2026-12-23)
+
+| Acceptance criterion | Status | Evidence / next work |
+|---|---|---|
+| Shared-context request serialization | Complete | `semantic_runtime.py` deduplicates chapter contexts, entity hints, and compatible ontology vocabulary; exact reconstruction is asserted per target. |
+| Token-aware adaptive microbatching | Complete | `AdaptiveMicrobatchScheduler` uses provider context windows, conservative token estimates, output reservation, chapter grouping, and safe single-target rejection. |
+| Independent failure recovery | Complete | `semantic_runner.py` validates each result independently, retries malformed/invalid rows with corrective errors, falls back to single passages, and leaves exhausted work pending. |
+| Structured response and evidence contract | Complete | Task identity, source hash, eight extraction arrays, ontology validation, exact quote/span grounding, and candidate-only status are enforced before persistence. |
+| Reproducible model configuration | Complete | `ExtractionConfig` fingerprints provider/model/reasoning/prompt/schema/ontology/context/token settings; `reports/semantic_runner_config.json` records the active configuration. |
+| Provider-independent runtime | Complete for adapters | Codex CLI, Groq/OpenAI-compatible, and Ollama/llama.cpp-compatible providers share the same controller and validation lifecycle. |
+| Session-scoped source/registry reuse | Complete | `VisvarupaSQLiteAdapter` caches passage rows, chapter rows, entity matcher, and hints without modifying the frozen source database. |
+| Runtime benchmark | Complete | Deterministic scheduling records 52.52% input-byte reduction at batch sizes 10/20/40; the repaired Codex contract benchmark validates bounded rows with exact reconstruction and zero structural failures. |
+| Model-backed benchmark | Complete for bounded Codex validation | The non-writing Codex sequence records 10/10 and 80/80 validated rows, with zero provider failures/deferred rows and zero writes; `reports/semantic_runner_benchmark.json` records the latest run. Independent semantic precision/recall remains unmeasured. |
+| Provider reliability and adaptive scheduling | Implemented and regression-tested | Shared circuit breaker, bounded jittered backoff, retry-after handling, failure-class diagnostics (including elapsed subprocess time), provider-limit pausing, durable deferred-task accounting, and min/max adaptive concurrency are implemented in `semantic_runtime.py`/`semantic_runner.py`; focused reliability tests pass. The sustained 500-passage result is recorded only after the already-running bounded command completes. |
+| Production extraction | Not started | Stop at the bounded benchmark gate; run only the documented command after authorization and compatibility review. |
+
 ## Viśvarūpa maximum-reuse audit (2026-12-15)
 
 | Acceptance criterion | Status | Evidence / next action |

@@ -11,6 +11,58 @@ ontology, or evidence-span failures; 520 tasks remain claimed and none are
 invalidated. All results are candidate-only and
 have not been graph-compiled or promoted.
 
+### P0-P1 semantic runner optimization - 2026-12-23
+
+Implemented `semantic_runner.py` with shared-context compression, exact target
+reconstruction, token-aware chapter microbatching, independent retries and
+single-passage fallback, strict candidate-only validation, atomic checkpoints,
+and Codex/Groq/OpenAI-compatible/local provider adapters. Ten real pending
+windows measured 52.52% serialized input-byte reduction at batch sizes 10/20/40
+(189,028 to 89,758 bytes) with exact reconstruction. Compression took
+89.062–99.848 ms for the tested grouped plans; resident-memory deltas were not
+available because `psutil` is not installed. The frozen source remains
+read-only; no model-backed source call, graph compilation, promotion, or
+ingestion restart was performed. See
+`reports/semantic_runner_runtime_benchmark.json` for the measured gate and
+authorization blocker.
+
+### P0-P1 response-contract repair and bounded live validation - 2026-12-23
+
+The optimized Codex adapter now resolves the working npm `codex.cmd` (0.180.0),
+passes a strict JSON Schema, supplies the complete extraction instructions,
+records shape-only diagnostics, and classifies provider/schema/missing/evidence/
+ontology/identity failures separately. Synthetic contract tests pass 12/12.
+The non-Hugging-Face regression set passes 159/159; two legacy HF tests remain
+environment-gated on `HF_MODEL`.
+The non-writing live sequence validated 1/1, 3/3 and 10/10 Codex passages; the
+ten-passage run used two requests, completed in 266.061 seconds (2.255 validated
+passages/minute), and had zero retries, fallbacks, schema failures, evidence
+failures or production writes. Ollama health confirmed `qwen3:4b` at
+`127.0.0.1:11434`; its bounded inference call timed out at 120 seconds and
+accepted no result. See `reports/semantic_runner_contract_regression.json`.
+
+### P0 provider reliability and sustained-throughput repair - 2026-12-23
+
+The 500-passage failure path was repaired without changing the extraction
+contract: Codex nonzero exits now retain bounded exit/status, elapsed-time,
+stderr hash/length, sanitized explicit error lines and a classified cause.
+Authentication and usage-limit failures are non-recoverable pauses; rate limits,
+timeouts, network failures and transient subprocess failures use bounded
+exponential backoff with jitter and retry-after support. A shared circuit
+breaker, durable deferred-task accounting and adaptive min/max concurrency stop
+new scheduling when the provider is unavailable while preserving recoverability.
+
+Synthetic reliability tests now pass, including distinct authentication,
+usage-limit, rate-limit, network, timeout and subprocess-failure classes,
+circuit recovery and duplicate-safe deferred handling. The live non-writing
+10-passage and 80-passage runs completed 10/10 and 80/80 respectively without
+provider failures or deferred rows; the 80-passage run achieved 10.209 validated
+passages/minute and recovered two initial evidence failures through the existing
+single-passage fallback. A 500-passage run is being monitored separately; its
+final attempted/validated/failed/deferred/unattempted counts will be recorded
+only after the existing process exits. No source, graph or candidate writes are
+performed by these benchmarks.
+
 ### Phase 6 contextual semantic production checkpoint - 2026-12-22
 
 The first 30 of 50 bounded expansion packages have been read, validated and
