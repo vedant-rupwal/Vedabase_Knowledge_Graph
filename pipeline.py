@@ -6,12 +6,15 @@ Source HTML and canonical text are local-only until distribution rights are reco
 from __future__ import annotations
 
 import argparse
+import ctypes
+import gzip
 import hashlib
 import json
 import os
 import re
 import sqlite3
 import shutil
+import threading
 import time
 import unicodedata
 from collections import Counter
@@ -33,10 +36,99 @@ AGENT = "VedabaseKnowledgeGraph/0.1 (book inventory; respectful crawl)"
 QUEUE_VERSION = 1
 Crawl_PERSIST_INTERVAL = 20
 Crawl_DELTA_PATH = ROOT / "corpus" / ".crawl_delta.jsonl"
-SECTION_TYPES = {"av-devanagari": "original", "av-verse_text": "transliteration",
+SECTION_TYPES = {"av-devanagari": "original", "av-bengali": "bengali", "av-verse_text": "transliteration",
                  "av-synonyms": "synonyms", "av-translation": "translation", "av-purport": "purport"}
 WORK_TITLE_ALIASES = {"bg": ["Bhagavad-gītā"]}
 EXCLUDED_PREFIXES = ("/en/library/transcripts/", "/en/library/letters/")
+
+
+def _resident_memory_mb() -> float | None:
+    """Return current process RSS when psutil is available."""
+    try:
+        import psutil
+        return round(psutil.Process(os.getpid()).memory_info().rss / (1024 * 1024), 2)
+    except Exception:
+        pass
+    if os.name == "nt":
+        try:
+            import ctypes.wintypes
+            class _ProcessMemoryCounters(ctypes.Structure):
+                _fields_ = [
+                    ("cb", ctypes.wintypes.DWORD),
+                    ("page_fault_count", ctypes.wintypes.DWORD),
+                    ("peak_working_set_size", ctypes.c_size_t),
+                    ("working_set_size", ctypes.c_size_t),
+                    ("quota_peak_paged_pool_usage", ctypes.c_size_t),
+                    ("quota_paged_pool_usage", ctypes.c_size_t),
+                    ("quota_peak_non_paged_pool_usage", ctypes.c_size_t),
+                    ("quota_non_paged_pool_usage", ctypes.c_size_t),
+                    ("pagefile_usage", ctypes.c_size_t),
+                    ("peak_pagefile_usage", ctypes.c_size_t),
+                ]
+            counters = _ProcessMemoryCounters()
+            counters.cb = ctypes.sizeof(counters)
+            process = ctypes.windll.kernel32.GetCurrentProcess()
+            get_memory_info = ctypes.windll.psapi.GetProcessMemoryInfo
+            get_memory_info.argtypes = [ctypes.wintypes.HANDLE,
+                                        ctypes.POINTER(_ProcessMemoryCounters),
+                                        ctypes.wintypes.DWORD]
+            get_memory_info.restype = ctypes.wintypes.BOOL
+            if get_memory_info(process, ctypes.byref(counters), counters.cb):
+                return round(counters.working_set_size / (1024 * 1024), 2)
+        except Exception:
+            pass
+    else:
+        try:
+            import resource
+            value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            # Linux reports KiB; macOS reports bytes.
+            return round(value / (1024 * 1024) if value > 1024 * 1024 else value / 1024, 2)
+        except Exception:
+            pass
+    return None
+
+
+class _ResourceMonitor:
+    """Small bounded-overhead RSS sampler for ingestion telemetry."""
+
+    def __init__(self, interval_seconds: float = 1.0):
+        self.interval_seconds = interval_seconds
+        self.before = None
+        self.after = None
+        self.peak = None
+        self._stop = threading.Event()
+        self._thread = None
+
+    def _sample(self) -> None:
+        while not self._stop.wait(self.interval_seconds):
+            value = _resident_memory_mb()
+            if value is not None and (self.peak is None or value > self.peak):
+                self.peak = value
+
+    def start(self) -> None:
+        self.before = _resident_memory_mb()
+        self.peak = self.before
+        if self.before is None:
+            return
+        self._thread = threading.Thread(target=self._sample, name="kg-rss-sampler", daemon=True)
+        self._thread.start()
+
+    def stop(self) -> dict:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=max(0.2, self.interval_seconds * 4))
+        self.after = _resident_memory_mb()
+        if self.after is not None and (self.peak is None or self.after > self.peak):
+            self.peak = self.after
+        return {
+            "rss_before_mb": self.before,
+            "rss_after_mb": self.after,
+            "peak_rss_mb": self.peak,
+            "rss_delta_mb": round(self.after - self.before, 2)
+            if self.after is not None and self.before is not None else None,
+            "sampling_interval_ms": round(self.interval_seconds * 1000, 1),
+            "sampler_available": self.before is not None,
+        }
 
 # High-precision aliases. These records are intentionally conservative: a
 # surface form is retained as a mention even when it cannot be resolved to one
@@ -511,9 +603,19 @@ def semantic_candidates(passages: list[dict], entities: list[dict], mentions: li
 
 
 class Fetcher:
-    def __init__(self) -> None:
+    def __init__(self, *, archive_only: bool = False) -> None:
         self.session = requests.Session()
         self.session.headers["User-Agent"] = AGENT
+        self.archive_only = archive_only
+        if archive_only:
+            # Archive-only operations are explicitly local.  The URL safety
+            # check in get() still restricts requests to Vedabase, while no
+            # robots or page request is made.
+            self.robots = RobotFileParser()
+            self.robots.parse(["User-agent: *", "Allow: /"])
+            self.delay = 0.0
+            self.last_request = 0.0
+            return
         robots_response = self.session.get(BASE + "/robots.txt", timeout=20)
         robots_response.raise_for_status()
         self.robots = RobotFileParser()
@@ -526,9 +628,39 @@ class Fetcher:
             raise ValueError(f"URL outside permitted Vedabase paths: {url}")
         key = sha(url)
         cache = ROOT / "cache" / f"{key}.html"
+        compressed_cache = ROOT / "cache" / f"{key}.html.gz"
         meta = ROOT / "cache" / f"{key}.json"
         if cache.exists() and meta.exists():
             return cache.read_bytes(), json.loads(meta.read_text(encoding="utf-8"))
+        if compressed_cache.exists() and meta.exists():
+            # Source-cache compression is lossless. Keep the original page
+            # hash in metadata and transparently restore bytes for the parser
+            # without another network request.
+            return gzip.decompress(compressed_cache.read_bytes()), json.loads(meta.read_text(encoding="utf-8"))
+        # Once the extracted source archive has been verified, the raw HTML
+        # payload may be intentionally removed.  Reconstruct a parser-
+        # compatible local representation from the archived canonical sections
+        # instead of issuing another network request.  The original raw page
+        # hash remains in the returned metadata for provenance checks.
+        try:
+            from source_archive import load_archived_page, render_archived_html
+            archived = load_archived_page(url)
+        except (ImportError, OSError, ValueError):
+            archived = None
+        if archived is not None:
+            info = {
+                "url": url,
+                "retrieved_at": archived.get("retrieved_at"),
+                "sha256": archived.get("raw_sha256"),
+                "etag": archived.get("etag"),
+                "last_modified": archived.get("last_modified"),
+                "storage_format": "extracted_archive",
+                "storage_path": f"data/source_archive/pages/{archived.get('archive_key')}.json.gz",
+                "extracted_sha256": archived.get("extracted_sha256"),
+            }
+            return render_archived_html(archived), info
+        if self.archive_only:
+            raise FileNotFoundError(f"source is not present in the verified extracted archive: {url}")
         for attempt in range(3):
             wait = self.delay - (time.monotonic() - self.last_request)
             if wait > 0:
@@ -773,6 +905,8 @@ def crawl(max_pages: int = 100, work_slug: str | None = None,
 
     if persist_interval < 1:
         raise ValueError("persist_interval must be positive")
+    from storage_manager import assert_ingestion_allowed
+    storage_budget = assert_ingestion_allowed()
     seed_discovery_queue(work_slug)
     queue = _load_queue()
     # A process interruption can leave a page marked ``in_progress`` after its
@@ -880,7 +1014,7 @@ def crawl(max_pages: int = 100, work_slug: str | None = None,
     return {"processed_pages": processed, "new_navigation_items": discovered,
             "passages_added": passage_added, "failed_pages": failed,
             "recovered_in_progress": recovered_in_progress,
-            "recovered_delta": recovered_delta,
+            "recovered_delta": recovered_delta, "storage_budget": storage_budget,
             "queue_stats": queue["stats"], "elapsed_seconds": round(time.monotonic() - started, 2)}
 
 
@@ -915,7 +1049,8 @@ def parse_page(raw: bytes, url: str, work: dict, retrieved: dict) -> list[dict]:
             row = dict(common, id=f"passage:vedabase:{work['slug']}:{page_key}:{kind}",
                        section_type=kind, source_order=order, anchor=body.get("id"),
                        content=content, text_sha256=sha(content))
-            row["language"] = "sa" if kind in ("original", "transliteration") else "en"
+            row["language"] = ("sa" if kind in ("original", "transliteration")
+                               else "bn" if kind == "bengali" else "en")
             rows.append(row)
     else:
         for order, body in enumerate(main.select("div.copy[id]"), 1):
@@ -941,6 +1076,8 @@ def parse_page(raw: bytes, url: str, work: dict, retrieved: dict) -> list[dict]:
 
 
 def ingest(fetcher: Fetcher, urls: list[str]) -> dict:
+    from storage_manager import assert_ingestion_allowed
+    storage_budget = assert_ingestion_allowed()
     inv = json.loads((ROOT / "inventory.json").read_text(encoding="utf-8"))
     works = {w["slug"]: w for w in inv["works"]}
     path = ROOT / "corpus" / "passages.jsonl"
@@ -958,7 +1095,7 @@ def ingest(fetcher: Fetcher, urls: list[str]) -> dict:
     write_jsonl(path, list(rows.values()))
     write_json(ROOT / "corpus" / "checkpoint.json", {"parser_version": PARSER_VERSION,
                                                         "outcomes": outcomes, "passage_count": len(rows)})
-    return {"passages": len(rows), "outcomes": outcomes}
+    return {"passages": len(rows), "outcomes": outcomes, "storage_budget": storage_budget}
 
 
 def reclassify_summaries() -> dict:
@@ -985,6 +1122,9 @@ def _publish_graph_stage(stage: Path, graph_root: Path) -> dict:
     backup_root.mkdir(parents=True, exist_ok=True)
     staged_files = [path for path in stage.rglob("*") if path.is_file()]
     replaced = []
+    reused_files = []
+    rollback_hardlinked = 0
+    rollback_copied = 0
     try:
         for source in staged_files:
             relative = source.relative_to(stage)
@@ -993,22 +1133,65 @@ def _publish_graph_stage(stage: Path, graph_root: Path) -> dict:
             if target.exists():
                 backup = backup_root / relative
                 backup.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(target, backup)
+                # The current graph file is immutable for this publication.
+                # Link it into the rollback snapshot when possible; atomic
+                # replacement below detaches the new graph path. Fall back to
+                # a byte-for-byte copy on filesystems that reject hard links.
+                temporary_backup = backup.with_name(backup.name + ".tmp")
+                temporary_backup.unlink(missing_ok=True)
+                try:
+                    os.link(target, temporary_backup)
+                    rollback_hardlinked += 1
+                except OSError:
+                    shutil.copy2(target, temporary_backup)
+                    rollback_copied += 1
+                os.replace(temporary_backup, backup)
         # Each file replacement is atomic. The validated manifest/checkpoint are
         # replaced last so readers never mistake a failed stage for a snapshot.
         staged_files.sort(key=lambda path: (path.name in {"manifest.json", "build_checkpoint.json"}, str(path)))
         for source in staged_files:
             relative = source.relative_to(stage)
             target = graph_root / relative
+            if target.exists() and _file_sha256(source) == _file_sha256(target):
+                # The validated staged artifact is byte-identical to the
+                # published one.  Keep the existing inode and discard only
+                # the temporary copy; this avoids needless writes and keeps
+                # downstream mtimes stable for dependency-aware consumers.
+                source.unlink()
+                reused_files.append(str(relative).replace("\\", "/"))
+                continue
             os.replace(source, target)
             replaced.append(relative)
-        write_json(graph_root / "publication.json", {
+        publication = {
             "status": "published_validated_snapshot", "snapshot_id": snapshot_id,
-            "artifact_count": len(staged_files), "rollback_path": str(backup_root.relative_to(ROOT))
-        })
+            "artifact_count": len(staged_files), "rollback_path": str(backup_root.relative_to(ROOT)),
+            "reused_files": reused_files,
+            "reused_file_count": len(reused_files),
+            "rollback_storage": {
+                "hardlinked_files": rollback_hardlinked,
+                "copied_files": rollback_copied,
+                "mode": "hardlink_preferred_copy_fallback",
+            },
+        }
+        # Snapshot retention is deliberately post-publication and bounded. A
+        # failure to prune old derived backups must not invalidate the already
+        # validated publication; it is reported for the next cleanup run.
+        try:
+            from storage_manager import _policy, prune_graph_snapshots
+            retention = int((_policy().get("snapshot_retention") or {}).get("rollback_snapshots", 1))
+            publication["retention"] = prune_graph_snapshots(
+                keep=retention, dry_run=False, protected=[snapshot_id]
+            )
+        except Exception as exc:  # pragma: no cover - defensive cleanup path
+            publication["retention"] = {"status": "deferred", "error": str(exc)}
+        write_json(graph_root / "publication.json", publication)
         shutil.rmtree(stage, ignore_errors=True)
         return {"status": "published_validated_snapshot", "snapshot_id": snapshot_id,
-                "artifact_count": len(staged_files), "rollback_path": str(backup_root.relative_to(ROOT))}
+                "artifact_count": len(staged_files), "rollback_path": str(backup_root.relative_to(ROOT)),
+                "reused_files": reused_files,
+                "reused_file_count": len(reused_files),
+                "rollback_storage": publication.get("rollback_storage"),
+                "retention": publication.get("retention")}
     except Exception:
         # Restore every replaced file for which a prior copy exists. Files with
         # no prior copy are removed so a failed first build cannot leave a
@@ -1023,7 +1206,91 @@ def _publish_graph_stage(stage: Path, graph_root: Path) -> dict:
         raise
 
 
-def build(use_extraction_cache: bool = False, force_extraction: bool = False) -> dict:
+def _post_publication_source_cleanup() -> dict:
+    """Archive and safely remove raw source payloads after graph publication.
+
+    The extracted source archive is the durable source layer.  Raw HTML is
+    removed only after the archive has been built and independently verified;
+    ``storage_manager.cleanup`` performs the final raw-hash and graph-integrity
+    gates before unlinking anything.  Any failure is reported as deferred so a
+    valid graph publication is never rolled back merely because disposable
+    source-cache cleanup needs a later retry.
+    """
+    cache_root = ROOT / "cache"
+    raw_paths = sorted([*cache_root.glob("*.html"), *cache_root.glob("*.html.gz")])
+    result: dict[str, Any] = {
+        "version": "post-publication-source-cleanup-v1",
+        "raw_payload_count_before": len(raw_paths),
+        "raw_payload_bytes_before": sum(path.stat().st_size for path in raw_paths if path.exists()),
+    }
+    if not raw_paths:
+        result.update({"status": "not_needed", "reason": "no_raw_source_payloads"})
+        return result
+
+    try:
+        from source_archive import build_archive, verify_archive
+        from storage_manager import _policy, cleanup
+
+        source_policy = (_policy().get("source_cache") or {})
+        if not source_policy.get("purge_raw_after_archive_verification", False):
+            result.update({"status": "disabled", "reason": "purge_raw_after_archive_verification_false"})
+            return result
+
+        archive_build = build_archive(overwrite=False)
+        archive_verification = verify_archive()
+        result["archive_build"] = {
+            "metadata_pages_seen": archive_build.get("metadata_pages_seen"),
+            "archived_pages": archive_build.get("archived_pages"),
+            "total_sections": archive_build.get("total_sections"),
+            "reused_pages": archive_build.get("reused_pages"),
+            "missing_payload_count": len(archive_build.get("missing_payloads") or []),
+            "runtime_seconds": archive_build.get("runtime_seconds"),
+        }
+        result["archive_verification"] = {
+            "status": archive_verification.get("status"),
+            "index_rows": archive_verification.get("index_rows"),
+            "corpus_correspondence_checked": archive_verification.get("corpus_correspondence_checked"),
+            "failure_count": archive_verification.get("failure_count"),
+            "runtime_seconds": archive_verification.get("runtime_seconds"),
+        }
+        if archive_verification.get("status") != "passed":
+            result.update({"status": "deferred", "reason": "source_archive_verification_failed"})
+            return result
+
+        cleanup_report = cleanup(
+            execute=True,
+            compress_source_cache=False,
+            prune_snapshots=False,
+            purge_source_cache=True,
+        )
+        # Keep the standalone cleanup receipt synchronized when publication
+        # invokes the storage manager directly (the CLI writes this file in
+        # its own command wrapper).  The graph validation report contains the
+        # same result, but this path is the canonical operator-facing receipt.
+        write_json(ROOT / "reports" / "storage_cleanup.json", cleanup_report)
+        remaining = sorted([*cache_root.glob("*.html"), *cache_root.glob("*.html.gz")])
+        purge_actions = (cleanup_report.get("actions") or {}).get("source_purge") or []
+        result.update({
+            "status": cleanup_report.get("status", "cleanup_complete"),
+            "raw_payload_count_after": len(remaining),
+            "raw_payload_bytes_after": sum(path.stat().st_size for path in remaining if path.exists()),
+            "purged_payload_count": sum(row.get("status") == "removed_after_archive_verification" for row in purge_actions),
+            "reclaimed_bytes": cleanup_report.get("reclaimed_bytes", 0),
+            "cleanup_report": "reports/storage_cleanup.json",
+            "source_cache_verification": {
+                "status": (cleanup_report.get("source_cache_verification") or {}).get("status"),
+                "failure_count": len((cleanup_report.get("source_cache_verification") or {}).get("failures") or []),
+            },
+        })
+        return result
+    except Exception as exc:  # pragma: no cover - defensive post-publication path
+        result.update({"status": "deferred", "reason": "source_cleanup_error",
+                       "error": f"{type(exc).__name__}: {exc}"})
+        return result
+
+
+def _build_impl(use_extraction_cache: bool = False, force_extraction: bool = False,
+                auto_source_cleanup: bool = True, publish: bool = True) -> dict:
     passages = read_jsonl(ROOT / "corpus" / "passages.jsonl")
     inv = json.loads((ROOT / "inventory.json").read_text(encoding="utf-8"))
     used = {p["work_id"] for p in passages}
@@ -1455,11 +1722,34 @@ def build(use_extraction_cache: bool = False, force_extraction: bool = False) ->
                    "in_agent_event_candidates": len(in_agent_events)},
     })
     validation_result = validate(graph_root=out)
-    publication = _publish_graph_stage(out, graph_root)
-    write_json(ROOT / "reports" / "graph_validation.json", {
-        **validation_result, "graph_root": str(graph_root), "publication": publication,
-        "status": "passed_published_snapshot"
-    })
+    if publish:
+        publication = _publish_graph_stage(out, graph_root)
+        graph_validation_report = {
+            **validation_result, "graph_root": str(graph_root), "publication": publication,
+            "status": "passed_published_snapshot"
+        }
+        # The graph-integrity report must exist before storage cleanup runs:
+        # the cleanup gate reads it to ensure only a validated publication can
+        # remove disposable raw HTML.
+        write_json(ROOT / "reports" / "graph_validation.json", graph_validation_report)
+        source_cleanup = (_post_publication_source_cleanup() if auto_source_cleanup else
+                          {"status": "skipped", "reason": "clean_compare_preserves_source_cache"})
+        publication["source_cleanup"] = source_cleanup
+        write_json(graph_root / "publication.json", publication)
+        graph_validation_report["publication"] = publication
+        write_json(ROOT / "reports" / "graph_validation.json", graph_validation_report)
+    else:
+        # Clean-build verification must not replace the current graph or create
+        # a rollback generation.  Keep the validated stage available to the
+        # caller for hash comparison; the caller removes it in a finally block.
+        publication = {
+            "status": "validated_unpublished_stage",
+            "snapshot_id": stage.name,
+            "artifact_count": sum(1 for path in out.rglob("*") if path.is_file()),
+            "staging_path": str(out.relative_to(ROOT)).replace("\\", "/"),
+            "source_cleanup": {"status": "skipped", "reason": "unpublished_clean_compare"},
+        }
+        source_cleanup = publication["source_cleanup"]
     return {"entities": len(entities), "semantic_entities": len(observed_entity_ids),
             "mentions": len(mentions), "accepted_assertions": len(assertions),
             "semantic_accepted_assertions": len(semantic_assertions),
@@ -1485,7 +1775,33 @@ def build(use_extraction_cache: bool = False, force_extraction: bool = False) ->
             "semantic_production_entity_candidates": len(semantic_production_entities),
             "in_agent_relationship_candidates": len(in_agent_relationships),
             "in_agent_entity_candidates": len(in_agent_entities),
-            "in_agent_event_candidates": len(in_agent_events)}
+            "in_agent_event_candidates": len(in_agent_events),
+            "source_cleanup": source_cleanup,
+            "staging_path": str(out) if not publish else None}
+
+
+def build(use_extraction_cache: bool = False, force_extraction: bool = False,
+          auto_source_cleanup: bool = True, publish: bool = True) -> dict:
+    """Run graph compilation with bounded process-resource telemetry."""
+    monitor = _ResourceMonitor()
+    monitor.start()
+    try:
+        result = _build_impl(use_extraction_cache=use_extraction_cache,
+                             force_extraction=force_extraction,
+                             auto_source_cleanup=auto_source_cleanup,
+                             publish=publish)
+    finally:
+        resource_usage = monitor.stop()
+    result["resource_usage"] = resource_usage
+    report_path = ROOT / "reports" / "graph_validation.json"
+    if publish and report_path.exists():
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            report["build_resource_usage"] = resource_usage
+            write_json(report_path, report)
+        except (OSError, json.JSONDecodeError):
+            pass
+    return result
 
 
 def build_clean_compare() -> dict:
@@ -1534,16 +1850,51 @@ def build_clean_compare() -> dict:
                      optional_in_agent_outputs)
     before = {name: sha((out / name).read_bytes()) for name in output_names}
     before_manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8")) if (out / "manifest.json").exists() else {}
-    clean_result = build(use_extraction_cache=True, force_extraction=True)
-    after = {name: sha((out / name).read_bytes()) for name in output_names}
+    clean_result = build(use_extraction_cache=True, force_extraction=True,
+                         auto_source_cleanup=False, publish=False)
+    clean_stage_value = clean_result.get("staging_path")
+    clean_stage = Path(clean_stage_value) if clean_stage_value else None
+    try:
+        if clean_stage is None or not clean_stage.is_dir():
+            raise GraphValidationError("isolated clean build did not return a staging directory")
+        after = {name: sha((clean_stage / name).read_bytes()) for name in output_names}
+    finally:
+        # The isolated clean stage is disposable only after all artifact hashes
+        # have been collected.  Never touch the current published graph here.
+        if clean_stage is not None and clean_stage.is_dir():
+            shutil.rmtree(clean_stage, ignore_errors=True)
+        clean_result["staging_removed"] = True
     equivalent = before == after
     recovery_result = None
     recovery_hashes = None
     if not equivalent:
-        recovery_result = build(use_extraction_cache=True, force_extraction=False)
+        recovery_result = build(use_extraction_cache=True, force_extraction=False,
+                                auto_source_cleanup=False, publish=True)
         recovery_hashes = {name: sha((out / name).read_bytes()) for name in output_names}
     extraction_report_path = ROOT / "reports" / "incremental_extraction.json"
-    extraction_report = json.loads(extraction_report_path.read_text(encoding="utf-8")) if extraction_report_path.exists() else {}
+    clean_extraction_report = (json.loads(extraction_report_path.read_text(encoding="utf-8"))
+                               if extraction_report_path.exists() else {})
+    extraction_restore = None
+    if equivalent:
+        # The forced clean pass intentionally exercises every passage, but its
+        # report must not become the normal incremental checkpoint.  Reuse the
+        # freshly written cache once so the persistent report records the
+        # ordinary post-compare state (and preserves the cold benchmark in its
+        # benchmark block) without rebuilding the graph.
+        try:
+            from incremental_extraction import run as run_incremental_extraction
+            restored = run_incremental_extraction(force=False)
+            extraction_restore = {
+                "status": restored.get("status"),
+                "reused_passages": restored.get("reused_passages"),
+                "alias_reused_passages": restored.get("alias_reused_passages"),
+                "reprocessed_passages": restored.get("reprocessed_passages"),
+                "runtime_seconds": restored.get("runtime_seconds"),
+            }
+        except Exception as exc:  # pragma: no cover - defensive report repair
+            extraction_restore = {"status": "deferred", "error": f"{type(exc).__name__}: {exc}"}
+    extraction_report = (json.loads(extraction_report_path.read_text(encoding="utf-8"))
+                         if extraction_report_path.exists() else {})
     report = {
         "status": "graph_clean_and_incremental_equivalent" if equivalent else "graph_clean_mismatch_recovered",
         "compile_mode": "incremental_extraction_cache",
@@ -1556,7 +1907,14 @@ def build_clean_compare() -> dict:
         "equivalent": equivalent,
         "recovery_result": recovery_result,
         "recovery_hashes": recovery_hashes,
-        "extraction_clean_compare": extraction_report.get("clean_compare"),
+        "extraction_clean_compare": clean_extraction_report.get("clean_compare"),
+        "extraction_restore": extraction_restore,
+        "extraction_checkpoint": {
+            "reused_passages": extraction_report.get("reused_passages"),
+            "alias_reused_passages": extraction_report.get("alias_reused_passages"),
+            "reprocessed_passages": extraction_report.get("reprocessed_passages"),
+            "cache_output_sha256": extraction_report.get("cache_output_sha256"),
+        },
         "runtime_seconds": round(time.perf_counter() - started, 3),
         "note": "The forced pass uses the same deterministic extraction, contextual resolver and snapshot-bound relationship review inputs; provisional semantic edges are compared as published artifacts and no new review decision is created."
     }
@@ -1595,8 +1953,12 @@ class GraphValidationError(RuntimeError):
     """Raised when a graph snapshot fails a hard integrity gate."""
 
 
+_LAST_VALIDATION_INDEX_STATS: dict[str, Any] = {}
+
+
 def _validation_passage_index() -> tuple[sqlite3.Connection, int, str]:
     """Build/reuse a disk-backed passage index for bounded-memory validation."""
+    index_started = time.perf_counter()
     source = ROOT / "corpus" / "passages.jsonl"
     index_dir = ROOT / "cache" / "validation"
     index_dir.mkdir(parents=True, exist_ok=True)
@@ -1608,7 +1970,16 @@ def _validation_passage_index() -> tuple[sqlite3.Connection, int, str]:
             if connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='metadata'").fetchone() else None
         if row and row[0] == source_hash:
             connection.row_factory = sqlite3.Row
-            return connection, connection.execute("SELECT COUNT(*) FROM passages").fetchone()[0], source_hash
+            count = connection.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+            _LAST_VALIDATION_INDEX_STATS.clear()
+            _LAST_VALIDATION_INDEX_STATS.update({
+                "reused": True,
+                "path": str(index_path.relative_to(ROOT)).replace("\\", "/"),
+                "rows": count,
+                "source_sha256": source_hash,
+                "runtime_seconds": round(time.perf_counter() - index_started, 3),
+            })
+            return connection, count, source_hash
         connection.close()
     temporary = index_path.with_name(index_path.name + ".tmp")
     if temporary.exists():
@@ -1649,13 +2020,22 @@ def _validation_passage_index() -> tuple[sqlite3.Connection, int, str]:
         raise
     connection = sqlite3.connect(str(index_path))
     connection.row_factory = sqlite3.Row
+    _LAST_VALIDATION_INDEX_STATS.clear()
+    _LAST_VALIDATION_INDEX_STATS.update({
+        "reused": False,
+        "path": str(index_path.relative_to(ROOT)).replace("\\", "/"),
+        "rows": count,
+        "source_sha256": source_hash,
+        "runtime_seconds": round(time.perf_counter() - index_started, 3),
+    })
     return connection, count, source_hash
 
 
-def validate(graph_root: Path | None = None) -> dict:
+def _validate_impl(graph_root: Path | None = None) -> dict:
     """Validate a graph snapshot against ontology constraints and exact evidence."""
     graph_root = Path(graph_root or (ROOT / "graph"))
     started = time.perf_counter()
+    entity_started = time.perf_counter()
     entity_path = graph_root / "entities.jsonl"
     assertion_path = graph_root / "assertions.jsonl"
     if not entity_path.exists() or not assertion_path.exists():
@@ -1674,8 +2054,11 @@ def validate(graph_root: Path | None = None) -> dict:
         entity_types[entity_id_value] = row.get("type")
     if duplicate_entities:
         raise GraphValidationError(f"duplicate entity IDs: {duplicate_entities[:5]}")
+    entity_loading_seconds = round(time.perf_counter() - entity_started, 3)
+    index_started = time.perf_counter()
     connection, passages_checked, corpus_hash = _validation_passage_index()
     connection.row_factory = sqlite3.Row
+    passage_index_seconds = round(time.perf_counter() - index_started, 3)
 
     def passage_lookup(passage_id: str) -> dict | None:
         row = connection.execute("SELECT * FROM passages WHERE id=?", (passage_id,)).fetchone()
@@ -1685,6 +2068,7 @@ def validate(graph_root: Path | None = None) -> dict:
     failures = []
     assertions_checked = 0
     valid_assertions = 0
+    assertion_started = time.perf_counter()
     try:
         with assertion_path.open(encoding="utf-8") as handle:
             for line_number, line in enumerate(handle, 1):
@@ -1716,13 +2100,47 @@ def validate(graph_root: Path | None = None) -> dict:
               "valid_assertions": valid_assertions, "invalid_assertions": len(failures),
               "failures": failures[:100], "failure_count": len(failures),
               "ontology_validation": "ontology_engine_v1", "runtime_seconds": round(time.perf_counter() - started, 3)}
+    report["timings"] = {
+        "entity_loading_seconds": entity_loading_seconds,
+        "passage_index_seconds": passage_index_seconds,
+        "assertion_validation_seconds": round(time.perf_counter() - assertion_started, 3),
+        "total_seconds": report["runtime_seconds"],
+        "passage_index": dict(_LAST_VALIDATION_INDEX_STATS),
+    }
     if graph_root == ROOT / "graph":
         publication_path = graph_root / "publication.json"
         if publication_path.exists():
             report["publication"] = json.loads(publication_path.read_text(encoding="utf-8"))
+            if (report["status"] == "passed"
+                    and report["publication"].get("status") == "published_validated_snapshot"):
+                # A read-only validation of the current published graph must
+                # preserve the same status contract used by the publication
+                # path; storage gates rely on this distinction.
+                report["status"] = "passed_published_snapshot"
         write_json(ROOT / "reports" / "graph_validation.json", report)
     if failures:
         raise GraphValidationError(f"graph validation failed with {len(failures)} errors; see reports/graph_validation.json")
+    return report
+
+
+def validate(graph_root: Path | None = None) -> dict:
+    """Validate a graph snapshot and record peak process RSS telemetry."""
+    monitor = _ResourceMonitor()
+    monitor.start()
+    try:
+        report = _validate_impl(graph_root=graph_root)
+    finally:
+        resource_usage = monitor.stop()
+    report["resource_usage"] = resource_usage
+    if Path(graph_root or (ROOT / "graph")) == ROOT / "graph":
+        report_path = ROOT / "reports" / "graph_validation.json"
+        if report_path.exists():
+            try:
+                persisted = json.loads(report_path.read_text(encoding="utf-8"))
+                persisted["resource_usage"] = resource_usage
+                write_json(report_path, persisted)
+            except (OSError, json.JSONDecodeError):
+                pass
     return report
 
 
@@ -2068,6 +2486,8 @@ def main() -> None:
     parser.add_argument("--max-tokens", type=int, default=1600)
     parser.add_argument("--processing-limit", type=int, default=None)
     parser.add_argument("--allow-remote-corpus", action="store_true")
+    parser.add_argument("--archive-only", action="store_true",
+                        help="use only the verified extracted source archive; never fetch robots/pages")
     parser.add_argument("--zero-cost-confirmed", action="store_true", default=None)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--model", default=None)
@@ -2085,14 +2505,21 @@ def main() -> None:
                         help="audit historical relationships without rewriting the approval/materialization artifacts")
     args = parser.parse_args()
     if args.command == "inventory":
-        result = {"works": len(inventory(Fetcher())["works"])}
+        if args.archive_only and (ROOT / "inventory.json").exists():
+            # The published inventory is already the authoritative catalog
+            # result; avoid pretending that synthetic archive navigation is a
+            # byte-identical catalog page.
+            result = {"works": len(json.loads((ROOT / "inventory.json").read_text(encoding="utf-8")).get("works", [])),
+                      "source": "inventory.json", "archive_only": True}
+        else:
+            result = {"works": len(inventory(Fetcher(archive_only=args.archive_only))["works"])}
     elif args.command == "discover":
-        result = discover(Fetcher(), args.urls)
+        result = discover(Fetcher(archive_only=args.archive_only), args.urls)
     elif args.command == "crawl":
         result = crawl(max_pages=args.max_pages, work_slug=args.work,
                        persist_interval=args.persist_interval)
     elif args.command == "ingest":
-        result = ingest(Fetcher(), args.urls)
+        result = ingest(Fetcher(archive_only=args.archive_only), args.urls)
     elif args.command == "import-chroma":
         from chroma_adapter import import_chroma
         result = import_chroma(args.db_path)

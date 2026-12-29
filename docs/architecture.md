@@ -1,6 +1,12 @@
 # Architecture and trust boundaries
 
-The local graph is built in independent stages:
+The local graph is built in independent stages, and source acquisition is now
+an upstream workflow that can run without entering the graph stages:
+
+0. `source_acquisition.py` selects authorized source URLs, extracts and
+   verifies meaningful content, commits the indexed source store/archive and
+   removes temporary HTML. It does not invoke any graph or semantic command;
+   `corpus/source_checkpoint.json` records its state separately.
 
 1. `pipeline.py` inventories Vedabase, crawls authorized book pages, parses
    canonical source sections and maintains restart-safe queue checkpoints.

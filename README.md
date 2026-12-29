@@ -244,3 +244,56 @@ machine-reviewed rows and direct-agent rows remain candidate-only; no accepted
 graph assertion or seed registry record is changed by this command.
 
 The supplied GooglePlugin ChromaDB is read in SQLite `mode=ro`; the adapter never calls `reindex.py`, writes to the source database, or regenerates embeddings. It writes an audit-preserving raw registry and normalized passages into this project's local-only `corpus/`, with reconciliation in `reports/chroma_import.json`. The source database is outside this repository and is not copied into it.
+## Extracted source retention
+
+Acquired Vedabase pages are converted into the durable extracted source
+archive under `data/source_archive/`. It stores canonical sections, evidence
+text hashes, source URLs, parser metadata and the original raw-page hash. After
+`python source_archive.py verify` passes, raw HTML payloads may be removed with
+the guarded `python storage_manager.py cleanup --execute --purge-source-html`
+command. The fetcher can then run in local archive-only mode (`--archive-only`)
+and replay acquired pages without another download. See
+`docs/optimization/source-archive.md` for the retention boundary and exact
+HTML-byte replay policy.
+
+Normal `python pipeline.py build` now performs the archive build and verification
+automatically after a validated graph publication, then invokes the same guarded
+raw-payload purge. If a verification or cleanup gate fails, cleanup is deferred
+and reported without invalidating the graph. `build-clean-compare` deliberately
+skips this mutation so it can compare equivalent builds against unchanged source
+inputs.
+
+## Independent source-only acquisition
+
+Source acquisition is available as an independent workflow. Run
+`python source_acquisition.py acquire --max-pages 50 --persist-interval 10` to
+fetch, parse, verify and transactionally retain source pages without running
+entity discovery, semantic extraction or any graph build/validation. The
+workflow updates the source queue, extracted archive and indexed store, removes
+temporary HTML only after verification, and records a source checkpoint
+separate from the last graph snapshot. See `docs/source-acquisition.md` and
+`docs/source-store.md`.
+
+Before a future commit or artifact migration, run the read-only repository
+guard:
+
+```powershell
+python storage_manager.py repo-check
+```
+
+It reports tracked generated data, missing historical working-tree paths and
+oversized tracked files without deleting data or rewriting Git history.
+
+Exact generated graph/report copies can be reviewed with
+`python storage_manager.py deduplicate` and physically deduplicated only with
+the explicit `--execute` flag. The command preserves every logical path and
+does not modify corpus or source archive files. It may hard-link only the two
+exact byte-equivalent registry compatibility paths, two explicitly allowlisted
+immutable recovery/result cache pairs, and the duplicate Batch 13 provenance
+report pair; all other registry and cache files are excluded. The exact allowlist is recorded in
+`storage_manager.py` and in the deduplication report.
+
+Before moving or backing up generated artifacts, run
+`python storage_manager.py restore-verify`. It checks the current graph,
+retained rollback snapshot, extracted source replay, ChatGPT archive and
+artifact catalog without downloading or modifying source data.

@@ -436,6 +436,8 @@ def import_results(*, result_path: str | Path, task_manifest_path: str | Path | 
                    materialization_context: Any | None = None) -> dict[str, Any]:
     """Import and validate worker results without promoting any assertion."""
 
+    from storage_manager import assert_ingestion_allowed
+    storage_budget = assert_ingestion_allowed()
     result_file = Path(result_path)
     if not result_file.is_absolute():
         result_file = ROOT / result_file
@@ -662,6 +664,7 @@ def import_results(*, result_path: str | Path, task_manifest_path: str | Path | 
         "counts": dict(counts),
         "runtime_seconds": round(runtime_seconds, 3),
         "profile": profile,
+        "storage_budget": storage_budget,
         "promotion_authorized": False,
         "accepted_graph_modified": False,
         "candidate_outputs": {

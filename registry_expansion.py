@@ -153,6 +153,40 @@ def write_jsonl(path: Path, values: list[dict]) -> None:
                                      for value in sorted(values, key=lambda value: value.get("id", ""))),
                          encoding="utf-8")
     os.replace(temporary, path)
+    _sync_normalized_candidate_link(path)
+
+
+def _sync_normalized_candidate_link(path: Path) -> None:
+    """Physically share the documented candidate compatibility snapshot.
+
+    Both registry paths remain independently addressable. Once their bytes
+    match, a hard link avoids storing the same published snapshot twice. All
+    registry writes use atomic replacement, so a later divergent write safely
+    detaches one path rather than mutating the other.
+    """
+    candidates = REGISTRY_FILES.get("candidates")
+    normalized = REGISTRY_FILES.get("normalized_candidates")
+    if path not in {candidates, normalized} or not candidates or not normalized:
+        return
+    if not candidates.exists() or not normalized.exists():
+        return
+    if candidates == normalized or _file_fingerprint(candidates) != _file_fingerprint(normalized):
+        return
+    source, target = candidates, normalized
+    try:
+        source_identity = (source.stat().st_dev, source.stat().st_ino)
+        target_identity = (target.stat().st_dev, target.stat().st_ino)
+    except OSError:
+        return
+    if source_identity == target_identity:
+        return
+    temporary = target.with_name(target.name + ".hardlink.tmp")
+    try:
+        temporary.unlink(missing_ok=True)
+        os.link(source, temporary)
+        os.replace(temporary, target)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def _registry_records(name: str) -> list[dict]:

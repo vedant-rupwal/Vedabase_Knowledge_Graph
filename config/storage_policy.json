@@ -1,0 +1,41 @@
+{
+  "version": "storage-policy-v1",
+  "snapshot_retention": {
+    "rollback_snapshots": 1,
+    "prune_only_after_validated_publication": true
+  },
+  "staging_retention": {
+    "max_age_hours": 24,
+    "require_explicit_remove_flag": true,
+    "protect_active_processes": true
+  },
+  "source_cache": {
+    "compression": "gzip",
+    "lossless": true,
+    "keep_metadata": true,
+    "purge_only_after_raw_hash_match": true,
+    "unmatched_pages": "retain",
+    "extracted_archive": "data/source_archive",
+    "purge_raw_after_archive_verification": true,
+    "archive_replay": "synthetic_parser_compatible_representation"
+  },
+  "storage_thresholds": {
+    "warning_gib": 8,
+    "critical_gib": 12,
+    "prevent_new_ingestion_at_critical": true
+  },
+  "authoritative_roots": [
+    "corpus",
+    "registry",
+    "graph",
+    "data/ChatGPT",
+    "data/source_archive",
+    "data/source_store"
+  ],
+  "derived_roots": [
+    "cache",
+    "reports",
+    "graph/.previous",
+    "graph/.staging"
+  ]
+}
